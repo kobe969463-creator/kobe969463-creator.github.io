@@ -269,4 +269,5 @@ body.lock{overflow:hidden}
   .strip-body{display:block}
   .strip{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:auto;gap:7px}
   .slot{aspect-ratio:9/16}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
