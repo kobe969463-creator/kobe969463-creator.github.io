@@ -120,8 +120,10 @@ footer a{color:var(--ink);font-weight:500}
   .strip figure{width:480px}.strip figure.tall{width:200px}
 }
 </style>
+<!--rk-bar:css--><style>.rk-bar{position:relative;z-index:5;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;box-sizing:border-box;width:100%;height:44px;margin:0;padding:0 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));background:#06082f;color:#f4f4f7;border-bottom:1px solid rgba(255,255,255,.12);font:500 14px/1 'General Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}.rk-bar *{box-sizing:border-box}.rk-bar a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}.rk-bar__name{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;height:44px;padding-right:12px;white-space:nowrap;font-weight:600}.rk-bar__role{margin-left:6px;font-weight:500;color:#b4b6cc}.rk-bar__links{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;white-space:nowrap}.rk-bar__links a{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;height:44px;padding:0 10px;color:#d6d8e6;-webkit-transition:color .2s;transition:color .2s}.rk-bar__links a:last-child{padding-right:0}.rk-bar a:hover,.rk-bar a[aria-current]{color:#fff}.rk-bar__links a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.rk-bar a:focus-visible{outline:2px solid #8ea0ff;outline-offset:-4px;border-radius:6px}@media (max-width:359px){.rk-bar__role{display:none}}@media (min-width:900px){.rk-bar{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}.rk-bar__links a{padding:0 14px}}html.rk-app{box-sizing:border-box;padding-top:44px}html.rk-app .rk-bar{position:absolute;top:0;left:0;right:0}.rk-next{display:block;box-sizing:border-box;max-width:1080px;margin:48px auto 0;padding:0 20px;font:500 15px/1.5 'General Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:0;text-align:left}main .rk-next{padding:0;max-width:none}.rk-next a{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;padding:20px 20px 20px 22px;border-radius:14px;background:#06082f;color:#f4f4f7;text-decoration:none;-webkit-tap-highlight-color:transparent}.rk-next__txt{display:block;min-width:0;padding-right:16px}.rk-next__title{display:block;font-size:18px;font-weight:600;line-height:1.35;color:#fff}.rk-next__sub{display:block;margin-top:4px;font-size:14px;color:#b4b6cc}.rk-next__go{-webkit-flex:none;flex:none;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#3f5cf3;color:#fff;-webkit-transition:-webkit-transform .3s;transition:transform .3s}.rk-next a:hover .rk-next__go{-webkit-transform:translateX(3px);transform:translateX(3px)}.rk-next a:focus-visible{outline:2px solid #3f5cf3;outline-offset:3px}.rk-next svg{display:block;width:18px;height:18px}@media (min-width:900px){.rk-next{margin-top:64px}.rk-next a{padding:26px 26px 26px 30px}.rk-next__title{font-size:22px}}@media print{.rk-bar,.rk-next{display:none}}</style><!--/rk-bar:css-->
 </head>
 <body>
+<!--rk-bar:bar--><div class="rk-bar" role="navigation" data-rk data-rk-bar aria-label="Rick 的网站"><a class="rk-bar__name" href="/" data-page-name="首页"><span translate="no">Rick</span><span class="rk-bar__role">· 独立开发者</span></a><span class="rk-bar__links"><a href="/work/" data-page-name="作品" aria-current="true">作品</a><a href="/handover/" data-page-name="交付示例">交付示例</a></span></div><!--/rk-bar:bar-->
 <header class="hero">
   <nav class="top" aria-label="案例"><a class="top__brand" href="https://kobe969463-creator.github.io/">Rick<span>的作品</span></a><span class="top__tag">公司活 · AI 工作流</span></nav>
   <div class="hero__grid">
@@ -206,7 +208,8 @@ footer a{color:var(--ink);font-weight:500}
     <p class="contact__lead">加微信，说说你们现在每天 / 每周手工在弄的是什么，按你们的流程来搭。</p>
     <p class="wx"><span data-copy-text>微信：<span translate="no">business_rick</span></span><button class="wx__btn" type="button" data-copy="business_rick" aria-label="复制微信号 business_rick">复制</button></p>
   </section>
-  <footer><span>Rick · 独立开发者</span><a href="https://kobe969463-creator.github.io/">看网站、App 等其他作品 →</a></footer>
+  <!--rk-bar:next--><div class="rk-next" data-rk><a href="/handover/" data-page-name="交付示例"><span class="rk-next__txt"><span class="rk-next__title">交付时你会拿到什么</span><span class="rk-next__sub">说明文档 + 答疑机器人，示例都能点开试</span></span><span class="rk-next__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div><!--/rk-bar:next-->
+<footer><span>Rick · 独立开发者</span><a href="https://kobe969463-creator.github.io/">看网站、App 等其他作品 →</a></footer>
 </main>
 <script>
 (function(){
@@ -239,5 +242,19 @@ footer a{color:var(--ink);font-weight:500}
       b._t=setTimeout(function(){b.textContent='复制';b.classList.remove('is-copied')},2000)})})
 })();
 </script>
+<!--rk-bar:js--><script>(function () {
+  var KEY = 'rick-transition';
+  try { sessionStorage.removeItem(KEY); } catch (e) {}
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target;
+    while (a && a.nodeType === 1 && !(a.tagName === 'A' && a.getAttribute('data-page-name'))) a = a.parentNode;
+    if (!a || a.nodeType !== 1) return;
+    var box = a;
+    while (box && box.nodeType === 1 && !box.hasAttribute('data-rk')) box = box.parentNode;
+    if (!box || box.nodeType !== 1) return;
+    try { sessionStorage.setItem(KEY, a.getAttribute('data-page-name')); } catch (err) {}
+  }, false);
+})();</script><!--/rk-bar:js-->
 </body>
 </html>
