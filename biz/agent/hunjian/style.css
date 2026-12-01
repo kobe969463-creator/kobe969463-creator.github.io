@@ -262,3 +262,11 @@ body.lock{overflow:hidden}
   .toast.show{transform:translate(-50%,0)}
 }
 .toast{pointer-events:none}
+
+/* 12-01：861～1199 宽（小笔记本、平板横屏）左栏放不下 148px 预览 + 5×72px 成片格，会压到右边表单和「一键生成」，这档照手机版排成片格 */
+@media (min-width:861px) and (max-width:1199px){
+  .latest{display:none}
+  .strip-body{display:block}
+  .strip{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:auto;gap:7px}
+  .slot{aspect-ratio:9/16}
+}
