@@ -217,7 +217,7 @@ function home(){
     '<p class="hint">演示：试试小明老师的手机号 <button type="button" data-q="'+D.DEMO.phone+'">'+D.DEMO.phone+'</button>，有一条被退回的</p></section>'+
    (mine.length?'<section class="card"><h2>我提交过的 <small>'+mine.length+' 条</small></h2><div class="mine">'+mine.map(function(r){return '<a class="it" href="#r/'+r.code+'"><b>'+E(ltitle(r))+'</b>'+pill(r)+'<small>'+r.code+' · '+D.when(r.at)+'</small></a>'}).join('')+'</div></section>':'')+
    '<section class="card"><h2>近期报送截止 <small>教务处通知</small></h2><div class="dl">'+dues.join('')+'</div></section>'+
-   '<p class="foot">演示版：学校、人名、数据都是编的，按真实做法做的，能点能试<br><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复演示数据</button></p></div>';
+   '<p class="foot">演示<br><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复演示数据</button></p></div>';
   document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('qi').value.trim();if(!v){toast('输入编号或手机号');return}go('q/'+encodeURIComponent(v))});
 }
 
@@ -234,7 +234,7 @@ function homeP(){
    (mine.length?'<section class="card"><h2>我提交过的 <small>'+mine.length+' 条</small></h2><div class="mine">'+mine.map(function(r){return '<a class="it" href="#r/'+r.code+'"><b>'+E(ltitle(r))+'</b>'+pill(r)+'<small>'+r.code+' · '+D.when(r.at)+'</small></a>'}).join('')+'</div></section>':'')+
    '<section class="card"><h2>怎么办理</h2>'+F.map(function(f){return (F.length>1?'<p class="hint" style="margin:0 0 6px;color:var(--ink);font-weight:600">'+E(f.name)+'</p>':'')+'<div class="flow" style="margin:0 0 10px">'+flowChips(f)+'</div>'}).join('')+
     '<p class="hint" style="margin-top:0">被驳回的会写明原因，在原单上改好就能重新提交，不用从头填。</p></section>'+
-   '<p class="foot">演示版：按你说的需求临时配的，单位、人名、数据都是编的，能点能试<br><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复演示数据</button></p></div>';
+   '<p class="foot">演示<br><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复演示数据</button></p></div>';
   document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('qi').value.trim();if(!v){toast('输入'+qw);return}go('q/'+encodeURIComponent(v))});
 }
 
@@ -349,7 +349,6 @@ function render(){
   else if(p[0]==='r')detail(p[1]);
   else home();
   // 带配置：顶上一行说明（后台「表单设置」里的预览框不加）；链接里的配置读不出来：提示一句，照常给默认演示
-  if(!inFrame&&(D.P||D.PERR))app.insertAdjacentHTML('afterbegin','<div class="pnote'+(D.P?'':' err')+'" role="note">'+(D.P?'这是按你说的需求临时配的演示，单位、人名、数据都是编的':'链接里的配置没读出来，先给你看默认演示')+'</div>');
   window.scrollTo(0,0);
 }
 if(D.P){document.title=ORG.name+' · '+(S.forms.length>1?'登记':S.forms[0].name)+'（演示）';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',D.THEMES[D.P.theme].b)}

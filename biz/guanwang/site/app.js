@@ -34,7 +34,7 @@ function shell(route){
   var cur = navKey(route.split('/')[0]);
   function links(){ return NAV.map(function(n){ return '<a class="' + (cur === n[0] ? 'on' : '') + '" href="#/' + n[0] + '">' + n[1] + '</a>'; }).join(''); }
   $('#shell').innerHTML =
-    '<div class="demo"><div class="wrap"><span>演示站：公司名、产品、数据都是编的</span><a href="../">返回案例介绍</a></div></div>' +
+    '<div class="demo"><div class="wrap"><span>演示</span><a href="../">返回案例介绍</a></div></div>' +
     '<div class="topbar"><div class="wrap"><span>欢迎访问 ' + CO.name + ' · 专注后段包装设备 18 年</span><div class="r"><span>' + I.phone + '服务热线：<b>' + CO.tel + '</b></span><span>' + I.mail + CO.mail + '</span></div></div></div>' +
     '<header class="hd"><div class="wrap"><a class="logo" href="#/" aria-label="A 公司 首页">' + A.LOGO + '<span><b>A 公司</b><small>' + CO.en + '</small></span></a>' +
     '<nav class="nav" aria-label="主导航">' + links() + '</nav>' + searchForm() +
@@ -54,7 +54,7 @@ function footer(){
     '<div><h4>关于我们</h4><ul><li><a href="#/about">公司简介</a></li><li><a href="#/about?s=history">发展历程</a></li><li><a href="#/about?s=honor">资质荣誉</a></li><li><a href="#/about?s=plant">厂房车间</a></li><li><a href="#/industry">应用行业</a></li></ul></div>' +
     '<div class="ft__col3"><h4>案例与资讯</h4><ul><li><a href="#/cases">客户案例</a></li><li><a href="#/news?cat=company">公司新闻</a></li><li><a href="#/news?cat=industry">行业资讯</a></li><li><a href="#/news?cat=expo">展会活动</a></li></ul></div>' +
     '<div class="ft__c"><h4>联系我们</h4><ul><li>' + I.phone + '<span>服务热线：' + CO.tel + '</span></li><li>' + I.mail + '<span>邮箱：' + CO.mail + '</span></li><li>' + I.pin + '<span>地址：' + CO.addr + '</span></li><li>' + I.clock + '<span>' + CO.hours + '</span></li></ul></div>' +
-    '</div><div class="ft__bt"><div class="wrap"><span>© 2026 ' + CO.name + '（演示） 版权所有</span><span>演示站：公司名、产品、数据都是编的，联系方式均为占位 · <a href="../">返回案例介绍</a></span></div></div></footer>';
+    '</div><div class="ft__bt"><div class="wrap"><span>© 2026 ' + CO.name + '（演示） 版权所有</span><span>演示 · <a href="../">返回案例介绍</a></span></div></div></footer>';
 }
 
 /* ---------- 小部件 ---------- */

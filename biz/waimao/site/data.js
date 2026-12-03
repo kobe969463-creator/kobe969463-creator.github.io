@@ -1,7 +1,7 @@
 /* Brand A 演示站：文案（EN / 中文 / ES）和产品数据。品牌、公司、数据都是编的。 */
 window.I18N = {
 en: {
-  demoStrip: 'Demo website by Rick · brand, products and figures are fictional',
+  demoStrip: 'Demo',
   backCase: '← Case study',
   nav_home: 'Home', nav_products: 'Products', nav_factory: 'Factory', nav_contact: 'Contact',
   cart: 'Cart', menu: 'Menu', getQuote: 'Get a quote',
@@ -39,7 +39,7 @@ en: {
   footAbout: 'Company A — manufacturer of outdoor furniture, solar lighting and pet products.',
   footAddr: 'Ningbo · Location A, China',
   footLinks: 'Quick links', footContact: 'Contact', footHours: 'Mon–Sat 8:30–18:00 (GMT+8)',
-  footNote: 'Demo site · fictional company',
+  footNote: 'Demo site',
   // products
   prodTitle: 'Products', search: 'Search products or SKU', filters: 'Filters', clear: 'Clear all', apply: 'Show {n} products',
   f_category: 'Category', f_price: 'FOB price (USD)', f_moq: 'MOQ', f_cert: 'Certification', f_ready: 'Ready to ship only',
@@ -106,7 +106,7 @@ en: {
   shows: 'Meet us at trade shows', booth: 'Booth {b}',
 },
 zh: {
-  demoStrip: 'Rick 做的演示网站 · 品牌、产品和数据都是编的',
+  demoStrip: '演示',
   backCase: '← 回到案例介绍',
   nav_home: '首页', nav_products: '产品', nav_factory: '工厂', nav_contact: '联系我们',
   cart: '购物车', menu: '菜单', getQuote: '获取报价',
@@ -144,7 +144,7 @@ zh: {
   footAbout: 'A 公司 —— 户外家具、太阳能灯具、宠物用品生产商。',
   footAddr: '宁波 · 地点 A',
   footLinks: '快速链接', footContact: '联系方式', footHours: '周一至周六 8:30–18:00（北京时间）',
-  footNote: '演示网站 · 虚构公司',
+  footNote: '演示网站',
   prodTitle: '产品', search: '搜索产品名称或型号', filters: '筛选', clear: '清空', apply: '查看 {n} 个产品',
   f_category: '分类', f_price: 'FOB 价格（美元）', f_moq: '起订量', f_cert: '认证', f_ready: '只看现货',
   pr_any: '不限', pr_1: '20 美元以下', pr_2: '20 – 80 美元', pr_3: '80 – 200 美元', pr_4: '200 美元以上',
@@ -204,7 +204,7 @@ zh: {
   shows: '展会上见', booth: '展位 {b}',
 },
 es: {
-  demoStrip: 'Sitio de demostración de Rick · marca, productos y cifras ficticios',
+  demoStrip: 'Demo',
   backCase: '← Caso de estudio',
   nav_home: 'Inicio', nav_products: 'Productos', nav_factory: 'Fábrica', nav_contact: 'Contacto',
   cart: 'Carrito', menu: 'Menú', getQuote: 'Cotizar',
@@ -242,7 +242,7 @@ es: {
   footAbout: 'Company A — fabricante de muebles de exterior, iluminación solar y productos para mascotas.',
   footAddr: 'Ningbo · Location A, China',
   footLinks: 'Enlaces', footContact: 'Contacto', footHours: 'Lun–sáb 8:30–18:00 (GMT+8)',
-  footNote: 'Sitio de demostración · empresa ficticia',
+  footNote: 'Sitio de demostración',
   prodTitle: 'Productos', search: 'Buscar producto o modelo', filters: 'Filtros', clear: 'Borrar', apply: 'Ver {n} productos',
   f_category: 'Categoría', f_price: 'Precio FOB (USD)', f_moq: 'MOQ', f_cert: 'Certificación', f_ready: 'Solo listos para enviar',
   pr_any: 'Cualquiera', pr_1: 'Menos de $20', pr_2: '$20 – $80', pr_3: '$80 – $200', pr_4: 'Más de $200',
