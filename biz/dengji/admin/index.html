@@ -334,6 +334,7 @@ if(D.P){
   document.getElementById('srch').setAttribute('placeholder','搜编号'+(FS.some(function(f){return f.phoneKey})?'、手机号':'')+'、填写的内容');
   F.form=FS.length>1?'all':FS[0].id;SF.form=FS[0].id;ST={form:FS[0].id,range:14};
 }
+if(D.PERR)document.querySelector('.main').insertAdjacentHTML('afterbegin','<div class="pnote err" role="note">页面没加载完整，先显示默认样子</div>');
 document.querySelector('.side__ft a').setAttribute('href','../app/'+D.QS);
 function gen(){return !!D.P}
 function one(){return D.P&&S.forms.length===1}

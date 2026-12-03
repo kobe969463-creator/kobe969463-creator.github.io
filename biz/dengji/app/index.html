@@ -348,7 +348,8 @@ function render(){
   else if(p[0]==='q')query(p.slice(1).join('/'));
   else if(p[0]==='r')detail(p[1]);
   else home();
-  // 带配置：顶上一行说明（后台「表单设置」里的预览框不加）；链接里的配置读不出来：提示一句，照常给默认演示
+  // 链接里的配置读不出来：顶上提示一句，照常给默认演示（后台「表单设置」里的预览框不加）
+  if(!inFrame&&D.PERR)app.insertAdjacentHTML('afterbegin','<div class="pnote err" role="note">页面没加载完整，先显示默认样子</div>');
   window.scrollTo(0,0);
 }
 if(D.P){document.title=ORG.name+' · '+(S.forms.length>1?'登记':S.forms[0].name)+'（演示）';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',D.THEMES[D.P.theme].b)}
