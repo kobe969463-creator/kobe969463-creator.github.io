@@ -1,9 +1,9 @@
 /* 登记 / 审批 / 查询演示：数据和动作（手机填报端、电脑后台共用）
-   学校「青禾实验学校」和所有人名、班级、手机号、材料都是编的。
+   学校「A 学校」和所有人名、班级、手机号、材料都是编的（12-03 起一律用一看就假的值：小明、A 学校、12345678）。
    状态存在浏览器 localStorage，读写都包 try/catch。演示数据按打开那天往前排，隔天打开整体往后挪，不会过期。 */
 (function(){
 'use strict';
-var KEY='dengji-demo-qinghe-v1';
+var KEY='dengji-demo-a-v2'; // 12-03 换成假数据后改了键，老访客浏览器里存的旧数据（旧人名、旧手机号）不再读
 var WEEK=['周日','周一','周二','周三','周四','周五','周六'];
 
 /* ---------- 日期 ---------- */
@@ -31,19 +31,22 @@ function pick(a){return a[Math.floor(rnd()*a.length)]}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 /* ---------- 学校（编的） ---------- */
-var ORG={name:'青禾实验学校',short:'青禾',sub:'九年一贯制 · 教职工 186 人',admin:'孟晓岚',adminRole:'教务处'};
+var ORG={name:'A 学校',short:'A',sub:'九年一贯制 · 教职工 186 人',admin:'小红',adminRole:'教务处'};
 var DEPTS=['语文组','数学组','英语组','理化生组','政史地组','体艺组','信息科技组','教务处','德育处','总务处','校办'];
-var HEADS={'语文组':'周文澜','数学组':'韩立言','英语组':'沈嘉','理化生组':'顾承远','政史地组':'钱悦','体艺组':'方磊','信息科技组':'陆子航',
-  '教务处':'孟晓岚','德育处':'蒋慧','总务处':'邵建国','校办':'林清'};
-var VICE='何振东'; // 分管校长
+var HEADS={'语文组':'小刚','数学组':'小李','英语组':'小王','理化生组':'小张','政史地组':'小芳','体艺组':'小华','信息科技组':'小军',
+  '教务处':'小红','德育处':'小丽','总务处':'小强','校办':'小美'};
+var VICE='小东'; // 分管校长
 var CLASSES=['七年级 1 班','七年级 2 班','七年级 3 班','七年级 4 班','八年级 1 班','八年级 2 班','八年级 3 班','八年级 4 班','九年级 1 班','九年级 2 班','九年级 3 班'];
 var UNITS=CLASSES.concat(['语文组','数学组','英语组','理化生组']);
-var SUR='张王李刘陈杨黄赵吴徐孙朱马胡郭林何高罗郑梁谢宋唐许韩冯邓曹彭曾肖田董潘袁蔡蒋余杜叶程魏苏吕丁沈任姚卢钟姜崔谭陆汪范金石廖贾夏付方邹熊白孟秦江';
-var GIVEN=['雨桐','思远','佳琪','晓峰','文静','志刚','慧敏','嘉禾','海燕','俊杰','雪梅','子涵','欣怡','建平','丽君','明哲','晨曦','亚楠','振宇','书瑶','一鸣','若琳','国庆','婉清','天宇','秀芳','宏亮','梦洁','可欣','立群'];
+// 随机人名：「小」+ 人名池里没被上面固定的人占掉的名（小杰、小雨…）；pname 照旧取两次随机数，后面生成的数据跟原来一样
+var SUR='小';
+var GIVEN=['杰','雨','龙','燕','峰','婷','斌','静','磊','敏','涛','慧','鹏','琳','宇','兰','飞','娟','勇','霞','亮','薇','超','玲','波'];
 function pname(){return SUR.charAt(Math.floor(rnd()*SUR.length))+pick(GIVEN)}
-function pphone(){return '1'+pick(['39','58','37','86','77','99','50','89'])+String(ri(10000000,99999999))}
+// 随机手机号：12345678 起的 8 位假号（一看就假）；照旧取两次随机数
+function pphone(){return String(12345678+pick([0,10,20,30,40,50,60,70])+ri(0,9))}
 // 演示用的「我」：七年级 2 班班主任，查进度时输这个手机号能看到几条（含一条被退回的）
-var DEMO={name:'张雨桐',phone:'13906571234',dept:'语文组',cls:'七年级 2 班'};
+// 手机号 12345678901：填表、查进度要过「1 开头 11 位」的校验，所以这一个用 11 位的假号
+var DEMO={name:'小明',phone:'12345678901',dept:'语文组',cls:'七年级 2 班'};
 
 /* ---------- 按链接配置的演示（?p=<base64url 的 JSON>，12-03 加） ----------
    接待按客户说的需求现拼一个链接：单位名、1～2 张表、字段、审批几级、凭证叫什么、主题色，打开就是「XX 电器 · 质保登记」。
@@ -177,7 +180,7 @@ function presetForms(){
       levels:lv.slice(),levelRule:lv.length>1?lv.length+' 级依次审批':'一级审核',fields:fields}})}
 
 /* 按字段类型和字段名编像样的演示值（名字猜得出意思的给像样的值，猜不出的给短的中性文字） */
-var CO1=['宏达','恒信','启明','诚远','华泰','鼎盛','安和','祥瑞','永佳','众联','新元','金诺'],CO2=['五金','建材','贸易','科技','食品','物流','包装','电子','纺织','印务','家居','机电'],CO3=['有限公司','有限公司','商行','实业'];
+var CO1=['B ','C ','D ','E ','F ','G ','H ','J ','K ','L ','M ','N '],CO2=['五金','建材','贸易','科技','食品','物流','包装','电子','纺织','印务','家居','机电'],CO3=['公司','公司','商行','厂'];
 var TITLES=['总经理','副总经理','董事长','销售总监','办公室主任','财务经理','创始人','合伙人','市场部经理','运营总监'];
 var GOODS=['不锈钢保温杯','电热水壶','儿童水杯','塑料收纳箱','陶瓷餐具套装','LED 台灯','移动电源','硅胶奶瓶','木质积木','纯棉毛巾'];
 var PASSN=['同意','已核对，同意','资料齐全','信息无误'];
@@ -215,15 +218,15 @@ function gtext(L,day){
   if(/位置|部位/.test(L))return pick(['厨房','卫生间','客厅','阳台','主卧','走廊']);
   if(/单位|公司|企业|机构|工厂|厂家|商家|门店|店铺|委托方|送检方|供应商/.test(L))return pick(CO1)+pick(CO2)+pick(CO3);
   if(/职务|职位|岗位|职称|头衔/.test(L))return pick(TITLES);
-  if(/地址|住址|地点/.test(L))return '临川市'+pick(['城南区','高新区','经开区','城北区','临江区'])+pick(['人民路','建设路','学府路','滨江大道','和平街','新华路'])+ri(1,299)+'号';
+  if(/地址|住址|地点/.test(L))return pick(['杭州','苏州','南京','宁波','上海'])+' · 地点 '+pick(['A','B','C','D','E','F'])+(ri(1,299),'');
   if(/批次|批号/.test(L))return 'B'+addDays(day,-ri(1,30)).replace(/-/g,'')+'-'+p2(ri(1,24));
   if(/型号/.test(L))return pick(['KX','HT','ZR','MJ','DS'])+'-'+pick(['A','B','C','S'])+ri(10,99)*10;
   if(/规格/.test(L))return pick(['500ml','1.5L','30×40cm','标准款','加大款','12 只装']);
   if(/单号|订单/.test(L))return String(ri(2000,2699))+String(ri(10000000,99999999))+String(ri(1000,9999));
   if(/编号|序列号|SN|条码|识别码|机身号|序号|编码|代码|证号/i.test(L))return 'SN'+day.slice(2,4)+day.slice(5,7)+ri(100000,999999);
   if(/样品|品名|产品名|商品|物品|货品|名称/.test(L))return pick(GOODS);
-  if(/车牌/.test(L))return pick(['浙A','浙B','苏E','沪C'])+'·'+String.fromCharCode(65+ri(0,25))+ri(1000,9999);
-  if(/身份证/.test(L))return '3302**********'+ri(1000,9999);
+  if(/车牌/.test(L))return pick(['A','B','C','D'])+'·'+(ri(0,25),'')+(ri(1000,9999),'12345');
+  if(/身份证/.test(L))return (ri(1000,9999),'123456789012345678');
   if(/邮箱|email/i.test(L))return 'demo'+ri(10,99)+'@example.com';
   if(/微信/.test(L))return 'wx_demo'+ri(100,999);
   if(/部门|科室|小组|班组/.test(L))return pick(['行政部','财务部','销售部','技术部','生产部','售后部']);
@@ -382,12 +385,12 @@ function seedData(){
     var start=kind==='病假'?cday:addDays(cday,ri(0,4)),end=addDays(start,len-1);
     var v={name:nm,phone:pphone(),dept:dept,kind:kind,start:start,end:end,reason:pick(LEAVE_REASON[kind]),
       sub:rnd()<.7?(pick(['课已和','由','请'])+pname()+(rnd()<.5?'老师代上':'老师调课')+'，作业已布置'):'',att:[]};
-    if(kind==='病假')v.att=[{n:'诊断证明.jpg',u:docImg('诊断证明书','临川市第二人民医院 · 门诊','诊断专用章')}].concat(rnd()<.4?[{n:'病历.jpg',u:docImg('门诊病历','姓名 '+nm)}]:[]);
+    if(kind==='病假')v.att=[{n:'诊断证明.jpg',u:docImg('诊断证明书','B 医院 · 门诊','诊断专用章')}].concat(rnd()<.4?[{n:'病历.jpg',u:docImg('门诊病历','姓名 '+nm)}]:[]);
     qj.push({f:'qj',day:cday,t:tm(7,21),v:v});
   }
-  // 再放两条固定的给「我」（张雨桐）：一条批了待销假、一条今天刚交待审
-  qj.push({f:'qj',day:addDays(TODAY,-3),t:'07:52',mine:1,v:{name:DEMO.name,phone:DEMO.phone,dept:DEMO.dept,kind:'事假',start:TODAY,end:TODAY,reason:'孩子幼儿园开放日，需要到场半天以上',sub:'七 2 第 3、4 节和陈思远老师对调',att:[]},force:'approved'});
-  qj.push({f:'qj',day:TODAY,t:'07:36',mine:1,v:{name:DEMO.name,phone:DEMO.phone,dept:DEMO.dept,kind:'外出培训',start:addDays(TODAY,6),end:addDays(TODAY,7),reason:'区初中语文整本书阅读教研活动（外校，两天）',sub:'两天的课已和教务处报备，由李佳琪老师代上',att:[]},force:'pending'});
+  // 再放两条固定的给「我」（小明）：一条批了待销假、一条今天刚交待审
+  qj.push({f:'qj',day:addDays(TODAY,-3),t:'07:52',mine:1,v:{name:DEMO.name,phone:DEMO.phone,dept:DEMO.dept,kind:'事假',start:TODAY,end:TODAY,reason:'孩子幼儿园开放日，需要到场半天以上',sub:'七 2 第 3、4 节和小林老师对调',att:[]},force:'approved'});
+  qj.push({f:'qj',day:TODAY,t:'07:36',mine:1,v:{name:DEMO.name,phone:DEMO.phone,dept:DEMO.dept,kind:'外出培训',start:addDays(TODAY,6),end:addDays(TODAY,7),reason:'区初中语文整本书阅读教研活动（外校，两天）',sub:'两天的课已和教务处报备，由小雪老师代上',att:[]},force:'pending'});
   qj.sort(function(a,b){return (a.day+a.t)<(b.day+b.t)?-1:1});
   qj.forEach(function(x){
     var code=mkCode('QJ',x.day,R),at=x.day+' '+x.t,v=x.v,d=days(v.start,v.end),lv=d>3?2:1;

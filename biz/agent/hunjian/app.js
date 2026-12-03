@@ -6,10 +6,10 @@ const pad = n => String(n).padStart(2, '0');
 let N = 10, SEC = 12, outputs = [], selected = null, running = false;
 
 const ACCOUNTS = [
-  {id: 'a1', name: '半山柚茶·官方', tag: '主号', color: '#ff6a28', fans: '1.2万'},
+  {id: 'a1', name: 'A 品牌·官方', tag: '主号', color: '#ff6a28', fans: '1.2万'},
   {id: 'a2', name: '柚茶小酒窝', tag: '探店号', color: '#f5458a', fans: '8,630'},
-  {id: 'a3', name: '滨江吃喝指南', tag: '本地号', color: '#3b7bff', fans: '2.4万'},
-  {id: 'a4', name: '半山柚茶·二店', tag: '分店号', color: '#18a86b', fans: '3,170'},
+  {id: 'a3', name: '地点 A 吃喝指南', tag: '本地号', color: '#3b7bff', fans: '2.4万'},
+  {id: 'a4', name: 'A 品牌·二店', tag: '分店号', color: '#18a86b', fans: '3,170'},
 ];
 // 每个号的发布时段（分钟），错开避免同一时间扎堆
 const SLOTS = {a1: [11 * 60 + 30, 17 * 60 + 10, 20 * 60 + 30], a2: [12 * 60 + 15, 18 * 60 + 5, 21 * 60 + 10],

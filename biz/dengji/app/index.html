@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>青禾实验学校 · 教职工登记（演示）</title>
+<title>A 学校 · 教职工登记（演示）</title>
 <meta name="theme-color" content="#1f7a6d">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../shared.css">
@@ -207,14 +207,14 @@ function home(){
     var k=D.DUE[it],c,t;if(k<0){c='due-over';t='已截止'}else if(k<=1){c='due-soon';t=k===0?'今天截止':'明天截止'}else{c='due-ok';t=D.mdd(D.addDays(D.TODAY,k))+' 截止'}
     return '<div><b>'+E(it)+'</b><span class="'+c+'">'+t+'</span></div>'}).slice(1);
   var ph=myPhone(),mine=S.recs.filter(function(r){return S.mine.indexOf(r.code)>=0||(ph&&r.v.phone===ph)}).slice(0,5);
-  app.innerHTML='<header class="hero"><div class="org"><i>青</i><div><b>'+E(ORG.name)+'</b><span>教职工登记 · 扫码即用</span></div></div>'+
+  app.innerHTML='<header class="hero"><div class="org"><i>A</i><div><b>'+E(ORG.name)+'</b><span>教职工登记 · 扫码即用</span></div></div>'+
    '<h1>要办什么？</h1><p>填完马上有编号和电子凭证，审批到哪一步随时查。</p></header>'+
    '<div class="wrap"><div class="entry">'+
     '<a class="ent ent--qj" href="#fill/qj"><i>'+IC.qj+'</i><b>请假销假</b><small>部门负责人审批，超 3 天报分管校长，回校销假</small><em>去请假 →</em></a>'+
     '<a class="ent ent--bs" href="#fill/bs"><i>'+IC.bs+'</i><b>材料报送</b><small>各班、教研组交材料，教务处审核，退回可重报</small><em>去报送 →</em></a>'+
    '</div>'+
    '<section class="card"><h2>查进度 <small>编号或手机号</small></h2><form class="q" id="qf"><input id="qi" type="search" inputmode="text" placeholder="如 QJ'+D.TODAY.replace(/-/g,'')+'-001 或手机号" value="'+E(lastQ)+'" aria-label="编号或手机号"><button type="submit">查询</button></form>'+
-    '<p class="hint">演示：试试张雨桐老师的手机号 <button type="button" data-q="'+D.DEMO.phone+'">'+D.DEMO.phone+'</button>，有一条被退回的</p></section>'+
+    '<p class="hint">演示：试试小明老师的手机号 <button type="button" data-q="'+D.DEMO.phone+'">'+D.DEMO.phone+'</button>，有一条被退回的</p></section>'+
    (mine.length?'<section class="card"><h2>我提交过的 <small>'+mine.length+' 条</small></h2><div class="mine">'+mine.map(function(r){return '<a class="it" href="#r/'+r.code+'"><b>'+E(ltitle(r))+'</b>'+pill(r)+'<small>'+r.code+' · '+D.when(r.at)+'</small></a>'}).join('')+'</div></section>':'')+
    '<section class="card"><h2>近期报送截止 <small>教务处通知</small></h2><div class="dl">'+dues.join('')+'</div></section>'+
    '<p class="foot">演示版：学校、人名、数据都是编的，按真实做法做的，能点能试<br><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复演示数据</button></p></div>';
@@ -241,8 +241,8 @@ function homeP(){
 /* ---------- 填表 ---------- */
 function sample(fid){var T=D.TODAY;
   if(D.P){var pv=D.sampleV(fid);if(pv)return pv}
-  if(fid==='qj')return {name:'张雨桐',phone:D.DEMO.phone,dept:'语文组',kind:'事假',start:D.addDays(T,2),end:D.addDays(T,2),reason:'父亲住院做个小手术，需要陪护一天',sub:'第 2、5 节和陈思远老师对调，作业已布置',att:[]};
-  return {item:'安全教育台账（11 月）',unit:D.DEMO.cls,name:'张雨桐',phone:D.DEMO.phone,files:[{n:'七年级2班-安全教育台账.xlsx',s:46080}],photos:[],note:''}}
+  if(fid==='qj')return {name:'小明',phone:D.DEMO.phone,dept:'语文组',kind:'事假',start:D.addDays(T,2),end:D.addDays(T,2),reason:'父亲住院做个小手术，需要陪护一天',sub:'第 2、5 节和小林老师对调，作业已布置',att:[]};
+  return {item:'安全教育台账（11 月）',unit:D.DEMO.cls,name:'小明',phone:D.DEMO.phone,files:[{n:'七年级2班-安全教育台账.xlsx',s:46080}],photos:[],note:''}}
 function blank(f){var v={};f.fields.forEach(function(x){v[x.k]=(x.type==='image'||x.type==='file')?[]:''});return v}
 function fieldHtml(x){
   var v=draft[x.k],req=x.req?'<i>*</i>':'',id='f_'+x.k,h='';

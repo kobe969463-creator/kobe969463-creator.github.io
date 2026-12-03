@@ -1,17 +1,17 @@
 /* 客户管理 CRM 演示：数据和动作（电脑后台、手机跟进页共用）
-   公司「拓禾办公」和所有客户、金额都是编的。状态存在浏览器 localStorage，读写都包 try/catch。 */
+   公司「A 公司」和所有客户、金额都是编的；人名、公司名、电话一律用一眼假的（小明、B 科技公司、12345678）。状态存在浏览器 localStorage，读写都包 try/catch。 */
 (function(){
 'use strict';
-var KEY='crm-demo-tuohe-v1';
+var KEY='crm-demo-v2';
 var TODAY='2026-11-20',NOW='09:40';
 var WEEK=['周日','周一','周二','周三','周四','周五','周六'];
 
 var SALES=[
-  {id:'s1',name:'陈立峰',team:'销售一组',lead:1},{id:'s2',name:'赵晓楠',team:'销售一组'},{id:'s4',name:'孙浩',team:'销售一组'},
-  {id:'s5',name:'吴佳怡',team:'销售一组'},{id:'s6',name:'郑凯',team:'销售一组'},{id:'s7',name:'林哲',team:'销售一组'},
-  {id:'s8',name:'何静',team:'销售二组',lead:1},{id:'s3',name:'王思雨',team:'销售二组'},{id:'s9',name:'许嘉欣',team:'销售二组'},
-  {id:'s10',name:'冯涛',team:'销售二组'},{id:'s11',name:'唐悦',team:'销售二组'},{id:'s12',name:'李卓',team:'销售二组'},
-  {id:'s13',name:'周宇航',team:'销售二组'}
+  {id:'s1',name:'小红',team:'销售一组',lead:1},{id:'s2',name:'小刚',team:'销售一组'},{id:'s4',name:'小李',team:'销售一组'},
+  {id:'s5',name:'小王',team:'销售一组'},{id:'s6',name:'小张',team:'销售一组'},{id:'s7',name:'小芳',team:'销售一组'},
+  {id:'s8',name:'小华',team:'销售二组',lead:1},{id:'s3',name:'小明',team:'销售二组'},{id:'s9',name:'小军',team:'销售二组'},
+  {id:'s10',name:'小丽',team:'销售二组'},{id:'s11',name:'小强',team:'销售二组'},{id:'s12',name:'小美',team:'销售二组'},
+  {id:'s13',name:'小东',team:'销售二组'}
 ];
 var ME='s3';
 var STAGES=['线索','初步沟通','需求确认','已报价','谈判','成交'];
@@ -23,16 +23,18 @@ var NEEDS=[
   ['新办公室整体（网络 + 打印 + 会议室）',86000],['复印机租赁 1 台',4200,'年'],['投影 + 幕布 ×3',15000],['电脑 20 台 + 装机',98000]
 ];
 var CITY=['杭州','杭州','杭州','宁波','绍兴','嘉兴','湖州','杭州','金华'];
-var ZIHAO=['青川','恒岳','瑞丰','睿博','安诚','景和','拓远','德昇','华岚','卓衡','明澈','远舟','合川','鼎晟','新禾','嘉澜','鸿策','雅筑',
-  '博研','森茂','汇知','中屹','衡信','云峤','盛衍','冠群','澄和','思齐','启衡','禾木','知行','书远','朗月','泊川','南岸','栖云','一苇',
-  '若水','清和','望舒','观澜','致远','怀瑾','素心','乐游','山禾','溪亭','青柠','白石','松间','行舟','临川','半岛','星桥','西岭','东篱'];
-var KIND=['科技有限公司','建筑设计事务所','会计师事务所','律师事务所','教育培训学校','贸易有限公司','物业服务有限公司','医疗器械有限公司',
-  '包装材料有限公司','广告传媒有限公司','口腔门诊部','电子商务有限公司','人力资源有限公司','装饰工程有限公司','财税咨询有限公司'];
-var IND={'科技有限公司':'软件 / 互联网','建筑设计事务所':'设计','会计师事务所':'财税','律师事务所':'法律','教育培训学校':'教育','贸易有限公司':'贸易',
-  '物业服务有限公司':'物业','医疗器械有限公司':'医疗','包装材料有限公司':'制造','广告传媒有限公司':'广告传媒','口腔门诊部':'医疗',
-  '电子商务有限公司':'电商','人力资源有限公司':'人力','装饰工程有限公司':'装修','财税咨询有限公司':'财税'};
-var SUR='张王李刘陈杨黄赵周吴徐孙朱马胡郭林何高罗郑梁谢宋唐许韩冯邓曹彭曾肖田董潘袁蔡蒋余于杜叶程魏苏吕丁沈任姚卢傅钟姜崔谭陆汪范金石廖贾夏韦付方邹熊白孟秦邱江尹薛';
-var GIVEN=['雯','磊','婷','佳慧','志强','晓燕','建华','丽娟','海涛','文静','俊杰','雪梅','国栋','玉兰','子豪','思琪','振宇','美玲','永刚','慧敏','立新','秀英','明轩','春燕','伟','静','敏','涛','颖','超','晓东','云飞','嘉怡','欣然','梦瑶','宏伟'];
+var ZIHAO=[];for(var zi=0;zi<56;zi++)ZIHAO.push(String(zi)); // 只占位：随机序列跟原来一样，公司名不用字号
+var KIND=['科技公司','建筑设计事务所','会计师事务所','律师事务所','培训学校','贸易公司','物业公司','医疗器械公司',
+  '包装材料公司','广告传媒公司','口腔门诊部','电商公司','人力资源公司','装饰公司','财税咨询公司'];
+var IND={'科技公司':'软件 / 互联网','建筑设计事务所':'设计','会计师事务所':'财税','律师事务所':'法律','培训学校':'教育','贸易公司':'贸易',
+  '物业公司':'物业','医疗器械公司':'医疗','包装材料公司':'制造','广告传媒公司':'广告传媒','口腔门诊部':'医疗',
+  '电商公司':'电商','人力资源公司':'人力','装饰公司':'装修','财税咨询公司':'财税'};
+// 联系人：从人名池里按顺序取（前 14 个给了销售和离职的小林，联系人从小雪往后轮）
+var CPOOL=['小雪','小杰','小雨','小龙','小燕','小峰','小婷','小斌','小静','小磊','小敏','小涛','小慧','小鹏','小琳','小宇','小兰','小飞','小娟','小勇','小霞','小亮','小薇','小超','小玲','小波'];
+var cK=0,pK=0;
+function nextContact(){return CPOOL[(cK++)%CPOOL.length]}
+function nextPhone(){return String(12345678+(pK++))}
+function letters(k){return k<26?String.fromCharCode(65+k):String.fromCharCode(65+Math.floor((k-26)/26))+String.fromCharCode(65+(k-26)%26)} // 1→B … 25→Z，26→AA
 var TITLE=['行政主管','行政经理','办公室主任','总经理','采购','IT 负责人','财务经理','前台 / 行政','老板','运营总监'];
 
 /* ---------- 日期 ---------- */
@@ -77,13 +79,14 @@ function fill(t,c){return t.replace(/\{need\}/g,(/^[A-Za-z]/.test(c.need)?' ':''
   .replace(/\{boss\}/g,c.boss).replace(/\{c\}/g,c.contact)}
 
 /* ---------- 生成演示数据 ---------- */
-function makeName(used){var n,i=0;do{n=pick(CITY)+pick(ZIHAO)+pick(KIND);i++}while(used[n]&&i<50);used[n]=1;return n}
+// 公司名：先照原来的「城市 + 字号 + 类型」抽一遍（只为随机序列不变、不重复），显示的名字在 seedData 最后按「字母 + 类型」统一起
+function makeName(used){var n,k,i=0;do{n=pick(CITY)+'|'+pick(ZIHAO)+'|'+(k=pick(KIND));i++}while(used[n]&&i<50);used[n]=1;return k}
 function mkCustomer(id,used){
-  var name=makeName(used),kind='';for(var k in IND)if(name.indexOf(k)>0)kind=k;
+  var kind=makeName(used);
   var nd=pick(NEEDS),amt=Math.round(nd[1]*(0.8+rnd()*0.5)/100)*100;
-  var sur=SUR[ri(0,SUR.length-1)];
-  return {id:id,name:name,ind:IND[kind]||'其他',contact:sur+pick(GIVEN),title:pick(TITLE),
-    phone:pick(['138','139','135','136','158','159','186','187','177','133'])+'****'+p2(ri(10,99))+p2(ri(10,99)),
+  rnd(); // 原来抽姓，留着占位
+  return {id:id,name:kind,kind:kind,ind:IND[kind]||'其他',contact:(rnd(),nextContact()),title:pick(TITLE),
+    phone:(rnd(),rnd(),rnd(),nextPhone()),
     need:nd[0],amount:amt,source:wpick(SOURCES,[30,18,10,14,16,12]),boss:pick(['老板','总经理','财务总监','合伙人']),
     size:pick(['20 人左右','30～50 人','50～100 人','100 人以上','十几个人']),addr:'',
     stage:0,maxStage:0,owner:null,next:null,nextNote:'',follows:[],created:'',pool:null,deal:null,lost:null}
@@ -101,7 +104,7 @@ function genFollows(c,stageIdx,lastDay,isLost){
   }
 }
 function seedData(){
-  seed=20261120;
+  seed=20261120;cK=0;pK=0;
   var used={},cs=[],id=1,i,j,c,s;
   function nid(){return 'c'+(id++)}
   // 跟进中
@@ -120,7 +123,7 @@ function seedData(){
       cs.push(c);
     }
   });
-  // 我（王思雨）的：5 个今天、3 个逾期，写死，录屏和截图稳定
+  // 我（小明）的：5 个今天、3 个逾期，写死，录屏和截图稳定
   var mine=cs.filter(function(x){return x.owner===ME});
   var plan=[['today','09:30'],['today','10:30'],['today','14:00'],['today','15:30'],['today','16:30'],['over',-1],['over',-2],['over',-5]];
   mine.forEach(function(x,k){
@@ -145,7 +148,7 @@ function seedData(){
   for(j=0;j<14;j++){c=mkCustomer(nid(),used);c.owner=pick(SALES).id;c.maxStage=ri(1,4);c.stage=-1;
     var lday='2026-'+p2(ri(7,11))+'-'+p2(ri(2,18));genFollows(c,c.maxStage,lday,true);c.lost={d:lday,reason:c.follows[c.follows.length-1].text};cs.push(c)}
   // 公海
-  var reasons=[['超 30 天没跟进，自动收回',9],['前负责人离职（马骁）',5],['主动退回：暂时不需要',5],['新线索，还没人领',7]];
+  var reasons=[['超 30 天没跟进，自动收回',9],['前负责人离职（小林）',5],['主动退回：暂时不需要',5],['新线索，还没人领',7]];
   reasons.forEach(function(r){
     for(j=0;j<r[1];j++){
       c=mkCustomer(nid(),used);
@@ -153,13 +156,13 @@ function seedData(){
         c.follows=[{d:c.created,t:c.created===TODAY?tm(7,8):tm(9,18),by:null,type:'系统',text:c.source+'进来的线索：「想了解'+c.need+'」，还没人联系过',stage:'线索'}];
         c.pool={since:c.created,reason:r[0],prev:null};
       }else{
-        var prev=r[0].indexOf('离职')>0?'马骁':pick(SALES.filter(function(x){return x.id!==ME})).name,st2=ri(1,3);
+        var prev=r[0].indexOf('离职')>0?'小林':pick(SALES.filter(function(x){return x.id!==ME})).name,st2=ri(1,3);
         c.owner='x';c.stage=st2;c.maxStage=st2;
         var lastd=r[0].indexOf('30')>0?addDays(TODAY,-ri(31,58)):addDays(TODAY,-ri(8,40));
         genFollows(c,st2,lastd);
         c.follows.forEach(function(f){f.by='@'+prev});
         var since=r[0].indexOf('30')>0?addDays(lastd,30):addDays(lastd,ri(0,3));if(dn(since)>TN)since=addDays(TODAY,-1);
-        c.follows.push({d:since,t:'02:00',by:null,type:'系统',text:r[0].indexOf('30')>0?'超过 30 天没有新的跟进，自动退回公海':(r[0].indexOf('离职')>0?'前负责人马骁离职，客户转入公海':prev+' 退回公海：暂时不需要，明年可能再看'),stage:STAGES[st2]});
+        c.follows.push({d:since,t:'02:00',by:null,type:'系统',text:r[0].indexOf('30')>0?'超过 30 天没有新的跟进，自动退回公海':(r[0].indexOf('离职')>0?'前负责人小林离职，客户转入公海':prev+' 退回公海：暂时不需要，明年可能再看'),stage:STAGES[st2]});
         c.owner=null;c.pool={since:since,reason:r[0],prev:prev};
       }
       c.next=null;c.nextNote='';
@@ -168,16 +171,19 @@ function seedData(){
   });
   // 录屏用：公海第一个固定成这家（进公海最新、需求大）
   var top=cs.filter(function(x){return x.pool&&x.pool.reason.indexOf('30')>0})[0];
-  if(top){top.name='嘉兴澄和建筑设计事务所';top.ind='设计';top.need='新办公室整体（网络 + 打印 + 会议室）';top.amount=86000;top.contact='沈佳慧';top.title='行政经理';
+  if(top){top.kind='建筑设计事务所';top.ind='设计';top.need='新办公室整体（网络 + 打印 + 会议室）';top.amount=86000;top.contact='小薇';top.title='行政经理';
     top.source='展会';top.size='30～50 人';top.pool.since=addDays(TODAY,0);top.pool.reason='超 30 天没跟进，自动收回';
-    top.pool.prev='郑凯';
+    top.pool.prev='小张';
     top.follows=[
-      {d:'2026-09-12',t:'15:20',by:'@郑凯',type:'上门',text:'展会上加的微信，对方新租了一层办公室，想把网络、打印、会议室一起交给一家做',stage:'线索'},
-      {d:'2026-09-26',t:'10:40',by:'@郑凯',type:'电话',text:'电话聊了 20 分钟，30～50 人，会议室 2 间，预算没定，等装修图纸',stage:'初步沟通'},
-      {d:'2026-10-19',t:'14:05',by:'@郑凯',type:'微信',text:'对方说新办公室年底装修完，到时候一起弄，让 11 月中再联系',stage:'初步沟通'},
+      {d:'2026-09-12',t:'15:20',by:'@小张',type:'上门',text:'展会上加的微信，对方新租了一层办公室，想把网络、打印、会议室一起交给一家做',stage:'线索'},
+      {d:'2026-09-26',t:'10:40',by:'@小张',type:'电话',text:'电话聊了 20 分钟，30～50 人，会议室 2 间，预算没定，等装修图纸',stage:'初步沟通'},
+      {d:'2026-10-19',t:'14:05',by:'@小张',type:'微信',text:'对方说新办公室年底装修完，到时候一起弄，让 11 月中再联系',stage:'初步沟通'},
       {d:TODAY,t:'02:00',by:null,type:'系统',text:'超过 30 天没有新的跟进，自动退回公海',stage:'初步沟通'}];
     top.created='2026-09-12';top.stage=1;top.maxStage=1;
   }
+  // 显示用的公司名：字母 + 类型，从 B 开始（A 公司是我们自己）。先排我手上的、再排公海、再排别人的，常看到的字母短
+  var ord=cs.filter(function(x){return x.owner===ME}).concat(cs.filter(function(x){return !x.owner}),cs.filter(function(x){return x.owner&&x.owner!==ME}));
+  ord.forEach(function(x,k){x.name=letters(k+1)+' '+x.kind});
   return {v:1,customers:cs,log:[],seq:id};
 }
 

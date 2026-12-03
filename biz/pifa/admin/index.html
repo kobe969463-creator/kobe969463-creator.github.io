@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>恒顺订货后台 · 试玩</title>
+<title>A 公司订货后台 · 试玩</title>
 <meta name="theme-color" content="#14212b">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -153,7 +153,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <div class="lay">
-  <aside class="side"><div class="brand"><i>恒</i><div><b>恒顺订货后台</b><span>日化批发 · 3 个仓</span></div></div><nav class="nav" id="nav"></nav><div class="side__ft"><button id="rst">重置演示数据</button></div></aside>
+  <aside class="side"><div class="brand"><i>A</i><div><b>A 公司订货后台</b><span>日化批发 · 3 个仓</span></div></div><nav class="nav" id="nav"></nav><div class="side__ft"><button id="rst">重置演示数据</button></div></aside>
   <div class="main"><header class="top"><h1 id="ttl"></h1><label class="role">当前账号<select id="role" aria-label="切换账号"></select></label></header><div class="ct" id="ct"></div></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><i></i><span></span></div>
@@ -162,7 +162,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 (function(){
 var H=HS,db=H.load(),E=H.esc,M=H.money,DAY=H.DAY;
 var roleKey=H.KEY+'-role';
-var ROLES=[['admin','管理员（看全部）'],['s1','业务员 · 周敏（杭州仓）'],['s3','业务员 · 刘洋（苏州仓）'],['w1','仓库员 · 老吴']];
+var ROLES=[['admin','管理员（看全部）'],['s1','业务员 · 小明（杭州仓）'],['s3','业务员 · 小刚（苏州仓）'],['w1','仓库员 · 小王']];
 var role='admin';try{role=localStorage.getItem(roleKey)||'admin'}catch(e){}
 var q=new URLSearchParams(location.search);if(q.get('role'))role=q.get('role');
 var ost='all',obr='all',pcat='全部',pOff=false,statDays=14;
@@ -246,7 +246,7 @@ function openOrder(id,noHash){
   var act='';
   if(canDo&&o.status==='pay')act=o.payShot?'<div class="act"><p>对一下截图上的金额 <b style="color:var(--ink)">'+M(o.total)+'</b> 和备注 <b style="color:var(--ink)">'+o.no+'</b>，到账了就确认。</p><div class="row"><button class="btn" id="a-paid">确认收款，开始备货</button></div></div>':'<div class="act"><p>客户还没传付款截图，传了这里会自动出来。</p></div>';
   if(canDo&&o.status==='pack')act='<div class="act"><p>备好货先拍照传上来（客户 App 能看到），再填物流单号发货。</p><div class="row" style="margin-bottom:10px"><label class="btn btn--line btn--sm" style="display:inline-grid;place-items:center">传照片<input type="file" accept="image/*" id="a-file" hidden></label><button class="btn btn--line btn--sm" id="a-demo">用示例照片</button><button class="btn btn--line btn--sm" id="a-print">打印发货单</button></div>'+
-    '<div class="row"><select id="a-co" aria-label="物流公司"><option>德邦物流</option><option>安能物流</option><option>自家车送</option></select><input id="a-no" value="DP'+(7000000000+Math.floor(Math.random()*99999999))+'" aria-label="物流单号" style="flex:1;min-width:150px"><button class="btn" id="a-ship"'+(o.photos.length?'':' disabled')+'>发货</button></div>'+(o.photos.length?'':'<p style="margin:8px 0 0">先传备货照片才能发货</p>')+'</div>';
+    '<div class="row"><select id="a-co" aria-label="物流公司"><option>M 物流</option><option>N 物流</option><option>自家车送</option></select><input id="a-no" value="DP'+(7000000000+Math.floor(Math.random()*99999999))+'" aria-label="物流单号" style="flex:1;min-width:150px"><button class="btn" id="a-ship"'+(o.photos.length?'':' disabled')+'>发货</button></div>'+(o.photos.length?'':'<p style="margin:8px 0 0">先传备货照片才能发货</p>')+'</div>';
   if(o.status==='ship')act='<div class="act"><p>已发货，等客户在 App 上点「确认签收」。</p>'+(canDo?'<div class="row"><button class="btn btn--line btn--sm" id="a-print">补打发货单</button></div>':'')+'</div>';
   m.innerHTML='<div class="drawer" role="dialog" aria-label="订单 '+o.no+'"><div class="dh"><div><h2>'+o.no+' '+pill(o.status)+'</h2><p>'+E(c.name)+' · '+H.br(o.branch).name+' · 业务员 '+E(H.staff(o.sales).name)+' · '+H.time(o.t.created)+'</p></div><button class="x" aria-label="关闭">×</button></div>'+
    '<div class="flow">'+['下单','确认收款','备货','发货','签收'].map(function(s,i){var dn={pay:1,pack:2,ship:4,done:5}[o.status];return '<span class="'+(i<dn?'on':i===dn?'cur':'')+'">'+s+'</span>'}).join('')+'</div>'+
@@ -271,7 +271,7 @@ function openOrder(id,noHash){
   if(g('a-print'))g('a-print').onclick=function(){printSlip(o)};
 }
 function printSlip(o){var c=cust(o.cid),mm=document.createElement('div');mm.className='modal-m';
-  mm.innerHTML='<div class="modal" style="width:min(520px,100%)"><div class="print"><h3>恒顺日化 发货单</h3><p style="text-align:center;color:#666;margin-bottom:10px">'+o.no+' · '+H.br(o.branch).name+'</p><p>收货：'+E(c.name)+'　'+E(c.contact)+'　'+E(c.phone)+'<br>地址：'+E(c.addr)+'</p><table style="width:100%;margin-top:10px"><thead><tr><th>商品</th><th>规格</th><th class="num">箱数</th></tr></thead><tbody>'+
+  mm.innerHTML='<div class="modal" style="width:min(520px,100%)"><div class="print"><h3>A 公司 发货单</h3><p style="text-align:center;color:#666;margin-bottom:10px">'+o.no+' · '+H.br(o.branch).name+'</p><p>收货：'+E(c.name)+'　'+E(c.contact)+'　'+E(c.phone)+'<br>地址：'+E(c.addr)+'</p><table style="width:100%;margin-top:10px"><thead><tr><th>商品</th><th>规格</th><th class="num">箱数</th></tr></thead><tbody>'+
   o.items.map(function(l){var p=H.find(db.products,l.pid);return '<tr><td>'+E(p.name)+'</td><td>'+E(p.spec)+'</td><td class="num">'+l.qty+'</td></tr>'}).join('')+o.gifts.map(function(g){var p=H.find(db.products,g.pid);return '<tr><td>'+E(p.name)+'（赠）</td><td>'+E(p.spec)+'</td><td class="num">'+g.qty+'</td></tr>'}).join('')+
   '</tbody></table><p style="margin-top:10px">拣货：________　复核：________　司机：________</p></div><div class="row"><button class="btn btn--line" id="pc">关闭</button><button class="btn" id="pp">打印</button></div></div>';
   document.body.appendChild(mm);mm.querySelector('#pc').onclick=function(){mm.remove()};mm.querySelector('#pp').onclick=function(){window.print()};mm.onclick=function(e){if(e.target===mm)mm.remove()}}

@@ -1,6 +1,6 @@
-/* 恒顺日化批发 · 演示数据和计算（客户端 app/ 和后台 admin/ 共用一份，存在本机浏览器里） */
+/* A 公司（日化批发）· 演示数据和计算（公司名、客户店名、人名、电话、地址 12-03 起一律用一看就假的：A 公司、B 超市、小明、12345678、地点 A）（客户端 app/ 和后台 admin/ 共用一份，存在本机浏览器里） */
 (function (W) {
-  var KEY = 'hs-pifa-demo-v3';
+  var KEY = 'hs-pifa-demo-v4';   // 12-03 换成假数据后改了键，老访客浏览器里存的旧数据不再读
   var DAY = 864e5;
 
   var BRANCHES = [
@@ -10,11 +10,11 @@
   ];
   var STAFF = [
     { id: 'admin', name: '管理员', role: 'admin' },
-    { id: 's1', name: '周敏', role: 'sales', branch: 'hz' },
-    { id: 's2', name: '陈涛', role: 'sales', branch: 'hz' },
-    { id: 's3', name: '刘洋', role: 'sales', branch: 'sz' },
-    { id: 's4', name: '孙婷', role: 'sales', branch: 'hf' },
-    { id: 'w1', name: '老吴', role: 'wh' }
+    { id: 's1', name: '小明', role: 'sales', branch: 'hz' },
+    { id: 's2', name: '小红', role: 'sales', branch: 'hz' },
+    { id: 's3', name: '小刚', role: 'sales', branch: 'sz' },
+    { id: 's4', name: '小李', role: 'sales', branch: 'hf' },
+    { id: 'w1', name: '小王', role: 'wh' }
   ];
   var CATS = ['洗衣清洁', '纸品', '个人护理', '口腔护理', '厨房用品', '酒店用品'];
   var CAT_HUE = { '洗衣清洁': 205, '纸品': 30, '个人护理': 330, '口腔护理': 175, '厨房用品': 95, '酒店用品': 260 };
@@ -35,12 +35,12 @@
     ['酒店洗发沐浴', '30ml×500瓶/箱', 5, 'bottle', 220], ['一次性浴帽', '1000只/箱', 5, 'bag', 68], ['酒店卷纸', '3层×60卷/箱', 5, 'roll', 99]
   ];
   var CUST = [
-    ['城东惠民超市', '王经理', 'hz', 's1', 0.97, '杭州市上城区'], ['好邻居便利（滨江店）', '李店长', 'hz', 's1', 0.98, '杭州市滨江区'],
-    ['鑫鑫日用百货', '赵老板', 'hz', 's2', 0.95, '杭州市余杭区'], ['金桥批发部', '钱老板', 'hz', 's2', 0.96, '杭州市萧山区'],
-    ['万家福超市', '孙经理', 'sz', 's3', 0.97, '苏州市吴中区'], ['姑苏宾馆用品', '周经理', 'sz', 's3', 0.95, '苏州市姑苏区'],
-    ['乐购生活超市', '吴店长', 'hf', 's4', 0.98, '合肥市蜀山区'], ['新华路便利店', '郑老板', 'hf', 's4', 1, '合肥市庐阳区']
+    ['B 超市', '小张经理', 'hz', 's1', 0.97, '杭州 · 地点 A'], ['C 便利店', '小芳店长', 'hz', 's1', 0.98, '杭州 · 地点 B'],
+    ['D 日用百货', '小华老板', 'hz', 's2', 0.95, '杭州 · 地点 C'], ['E 批发部', '小军老板', 'hz', 's2', 0.96, '杭州 · 地点 D'],
+    ['F 超市', '小丽经理', 'sz', 's3', 0.97, '苏州 · 地点 E'], ['G 宾馆用品', '小强经理', 'sz', 's3', 0.95, '苏州 · 地点 F'],
+    ['H 超市', '小美店长', 'hf', 's4', 0.98, '合肥 · 地点 G'], ['I 便利店', '小东老板', 'hf', 's4', 1, '合肥 · 地点 H']
   ];
-  var PENDING = [['平价日化店', '冯老板', '杭州市拱墅区', '138****2716'], ['阳光快捷酒店', '陈经理', '苏州市相城区', '139****0583']];
+  var PENDING = [['J 日化店', '小林老板', '杭州 · 地点 I', '12345686'], ['K 酒店', '小雪经理', '苏州 · 地点 J', '12345687']];
   var REVIEWS = ['货到了，包装完好，数量对得上', '比上次快一天到，司机还帮忙卸货', '抽纸那箱有点压扁了，不影响卖', '业务员很负责，缺货提前打电话说了',
     '发货照片很清楚，放心', '价格合适，下次还在这里拿', '赠品也到了，谢谢', '洗衣液有一瓶盖子松了，其他都好'];
 
@@ -66,7 +66,8 @@
     [['p2', 10], ['p10', 10], ['p21', 5], ['p34', 5]].forEach(function (x) { find(products, x[0]).buyN = x[1]; });
 
     var customers = CUST.map(function (a, i) {
-      return { id: 'c' + (i + 1), name: a[0], contact: a[1], branch: a[2], sales: a[3], disc: a[4], addr: a[5], phone: '13' + ((5 + i) % 10) + '****' + (1000 + Math.round(r() * 8999)), status: 'ok', joined: now - (40 + i * 6) * DAY };
+      r();   // 原来这里给手机号取随机尾号；号码换成 12345678 起的假号后照样取一次，后面生成的订单跟原来一样
+      return { id: 'c' + (i + 1), name: a[0], contact: a[1], branch: a[2], sales: a[3], disc: a[4], addr: a[5], phone: String(12345678 + i), status: 'ok', joined: now - (40 + i * 6) * DAY };
     });
     PENDING.forEach(function (a, i) { customers.push({ id: 'c' + (9 + i), name: a[0], contact: a[1], addr: a[2], phone: a[3], status: 'pending', joined: now - (i ? 3 : 1) * 36e5 * (i ? 5 : 2), disc: 1 }); });
 
@@ -96,7 +97,7 @@
       o.status = left <= 2 ? 'pay' : left <= 4 ? 'pack' : left <= 6 ? 'ship' : 'done';
       o.payShot = 'demo';
       if (o.status !== 'pay') o.t.paid = t + 0.6 * 36e5;
-      if (o.status === 'ship' || o.status === 'done') { o.t.packed = t + 3 * 36e5; o.photos = ['demo1', 'demo2']; o.t.shipped = t + 5 * 36e5; o.ship = { co: ['德邦物流', '安能物流', '自家车送'][Math.floor(r() * 3)], no: 'DP' + (7000000000 + Math.floor(r() * 99999999)) }; }
+      if (o.status === 'ship' || o.status === 'done') { o.t.packed = t + 3 * 36e5; o.photos = ['demo1', 'demo2']; o.t.shipped = t + 5 * 36e5; o.ship = { co: ['M 物流', 'N 物流', '自家车送'][Math.floor(r() * 3)], no: 'DP' + (7000000000 + Math.floor(r() * 99999999)) }; }
       if (o.status === 'done') { o.t.signed = t + 30 * 36e5; if (r() < 0.65) o.review = { star: r() < 0.75 ? 5 : 4, text: REVIEWS[Math.floor(r() * REVIEWS.length)] }; }
       db.orders.push(o);
     });
@@ -195,7 +196,7 @@
       '<text x="150" y="182" font-size="15" text-anchor="middle" fill="#444" font-family="PingFang SC,sans-serif">转账成功</text>' +
       '<text x="150" y="226" font-size="32" font-weight="600" text-anchor="middle" fill="#111" font-family="PingFang SC,sans-serif">' + Math.round(o.total).toLocaleString('zh-CN') + '.00</text>' +
       '<rect x="16" y="260" width="268" height="190" rx="10" fill="#fff"/>' +
-      row(290, '收款方', '恒顺日化批发') + row(326, '收款账户', '对公账户 尾号 6608') + row(362, '付款备注', o.no) + row(398, '转账时间', time(o.t.created, true)) + row(434, '交易状态', '已到账') + '</svg>';
+      row(290, '收款方', 'A 公司') + row(326, '收款账户', '对公账户 尾号 3456') + row(362, '付款备注', o.no) + row(398, '转账时间', time(o.t.created, true)) + row(434, '交易状态', '已到账') + '</svg>';
     function row(y, a, b) { return '<text x="32" y="' + y + '" font-size="13" fill="#888" font-family="PingFang SC,sans-serif">' + a + '</text><text x="268" y="' + y + '" font-size="13" text-anchor="end" fill="#222" font-family="PingFang SC,sans-serif">' + esc(b) + '</text>'; }
   }
   // 备货照片（示例）：仓库里码好的纸箱

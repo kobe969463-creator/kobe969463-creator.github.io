@@ -1,4 +1,4 @@
-/* 澄锐包装机械 演示站：hash 路由 + 渲染 + 留言表单。纯前端，不连后端，留言只存本机 localStorage。 */
+/* A 公司 演示站：hash 路由 + 渲染 + 留言表单。纯前端，不连后端，留言只存本机 localStorage。 */
 (function(){
 var CO = window.CO, P = window.PRODUCTS, CATS = window.CATS, INDS = window.INDS, CASES = window.CASES, NEWS = window.NEWS, A = window.ART;
 var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
@@ -36,10 +36,10 @@ function shell(route){
   $('#shell').innerHTML =
     '<div class="demo"><div class="wrap"><span>演示站：公司名、产品、数据都是编的</span><a href="../">返回案例介绍</a></div></div>' +
     '<div class="topbar"><div class="wrap"><span>欢迎访问 ' + CO.name + ' · 专注后段包装设备 18 年</span><div class="r"><span>' + I.phone + '服务热线：<b>' + CO.tel + '</b></span><span>' + I.mail + CO.mail + '</span></div></div></div>' +
-    '<header class="hd"><div class="wrap"><a class="logo" href="#/" aria-label="澄锐包装机械 首页">' + A.LOGO + '<span><b>澄锐包装机械</b><small>' + CO.en + '</small></span></a>' +
+    '<header class="hd"><div class="wrap"><a class="logo" href="#/" aria-label="A 公司 首页">' + A.LOGO + '<span><b>A 公司</b><small>' + CO.en + '</small></span></a>' +
     '<nav class="nav" aria-label="主导航">' + links() + '</nav>' + searchForm() +
     '<button class="menu-btn" type="button" data-act="menu" aria-label="打开菜单">' + I.menu + '</button></div></header>';
-  $('#drawer').innerHTML = '<div class="drawer__hd"><b>澄锐包装机械</b><button class="drawer__x" type="button" data-act="menu-x" aria-label="关闭菜单">' + I.x + '</button></div>' + searchForm() +
+  $('#drawer').innerHTML = '<div class="drawer__hd"><b>A 公司</b><button class="drawer__x" type="button" data-act="menu-x" aria-label="关闭菜单">' + I.x + '</button></div>' + searchForm() +
     '<nav aria-label="手机导航">' + NAV.map(function(n){ return '<a class="' + (cur === n[0] ? 'on' : '') + '" href="#/' + n[0] + '">' + n[1] + I.right + '</a>'; }).join('') + '</nav>' +
     '<div class="drawer__ft"><p>服务热线：<b>' + CO.tel + '</b></p><p>' + CO.mail + '</p><a class="btn btn--acc" href="#/contact">在线留言</a></div>';
   var bar = [['', '首页', I.home], ['products', '产品中心', I.grid], ['cases', '客户案例', I['case']], ['contact', '在线留言', I.msg]];
@@ -49,7 +49,7 @@ function footer(){
   return '<section class="cta"><div class="wrap"><div><h2>告诉我们您的产品和产能，免费出一版包装线方案</h2><p>工程师 1 个工作日内回复，可约到工厂看机、带样品试机。</p></div>' +
     '<div class="cta__r"><div class="cta__tel"><span>服务热线</span><b>' + CO.tel + '</b></div><a class="btn btn--acc" href="#/contact">在线留言</a></div></div></section>' +
     '<footer class="ft"><div class="wrap ft__top">' +
-    '<div class="ft__about"><a class="logo" href="#/">' + A.LOGO + '<span><b>澄锐包装机械</b><small>' + CO.en + '</small></span></a><p class="ft__intro">2008 年成立于苏州，专注封箱、缠绕、打包、灌装贴标、码垛装箱等后段包装设备，提供单机和整线方案。</p></div>' +
+    '<div class="ft__about"><a class="logo" href="#/">' + A.LOGO + '<span><b>A 公司</b><small>' + CO.en + '</small></span></a><p class="ft__intro">2008 年成立于苏州，专注封箱、缠绕、打包、灌装贴标、码垛装箱等后段包装设备，提供单机和整线方案。</p></div>' +
     '<div><h4>产品中心</h4><ul>' + CATS.map(function(c){ return '<li><a href="#/products?cat=' + c.id + '">' + c.name + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><h4>关于我们</h4><ul><li><a href="#/about">公司简介</a></li><li><a href="#/about?s=history">发展历程</a></li><li><a href="#/about?s=honor">资质荣誉</a></li><li><a href="#/about?s=plant">厂房车间</a></li><li><a href="#/industry">应用行业</a></li></ul></div>' +
     '<div class="ft__col3"><h4>案例与资讯</h4><ul><li><a href="#/cases">客户案例</a></li><li><a href="#/news?cat=company">公司新闻</a></li><li><a href="#/news?cat=industry">行业资讯</a></li><li><a href="#/news?cat=expo">展会活动</a></li></ul></div>' +
@@ -79,7 +79,7 @@ function crumb(items, extra){
 
 /* ---------- 首页 ---------- */
 var SLIDES = [
-  {k: '后段包装整线解决方案', h: '从装箱到码垛缠绕<br>一条线交给澄锐', p: '封箱、打包、码垛、缠绕设备自主研发生产，按您的产品和产能出整线方案，厂内预调试后再发货。', a: ['#/industry', '查看行业方案'], b: ['#/contact', '免费获取方案']},
+  {k: '后段包装整线解决方案', h: '从装箱到码垛缠绕<br>一条线交给 A 公司', p: '封箱、打包、码垛、缠绕设备自主研发生产，按您的产品和产能出整线方案，厂内预调试后再发货。', a: ['#/industry', '查看行业方案'], b: ['#/contact', '免费获取方案']},
   {k: '在线全自动缠绕机 CR-CR5000A', h: '进托、缠绕、剪膜<br>全程无人值守', p: '预拉伸 250%，一卷膜多缠三成托盘；直接接入输送线，每小时 40–60 托。', a: ['#/product/cr50', '了解这台设备'], b: ['#/products?cat=cr', '全部缠绕机']},
   {k: '灌装 · 贴标 · 装箱', h: '食品日化灌装线<br>换瓶型 15 分钟', p: '伺服计量灌装误差 ±0.5%，贴标不歪不起皱，接触部分 316L 不锈钢。', a: ['#/product/gz8', '看灌装机'], b: ['#/cases?ind=food', '食品饮料案例']}
 ];
@@ -98,8 +98,8 @@ function home(){
     '<div class="cats">' + CATS.map(function(c){ return '<a class="cat" href="#/products?cat=' + c.id + '"><div class="cat__art">' + A.catArt(c.id) + '</div><b>' + c.name + '</b><small>' + c.en + '</small><span>' + c.desc + '</span></a>'; }).join('') + '</div>' +
     '<div class="pgrid">' + hot.map(pcard).join('') + '</div><div class="sec__more"><a class="btn btn--line" href="#/products">查看全部产品 ' + I.arrow + '</a></div></div></section>' +
     '<section class="sec sec--g"><div class="wrap"><div class="about"><div class="about__img">' + A.factory(960, 600) + '<div class="about__badge"><b>18 年</b><span>专注后段包装设备</span></div></div>' +
-    '<div><span class="kicker">ABOUT US · 关于澄锐</span><h2>把包装线上的重活、累活，<br>交给机器去做</h2><p>' + CO.name + '成立于 2008 年，是一家集研发、生产、销售和服务于一体的包装机械企业，主营封箱机、缠绕机、打包机、灌装贴标机和码垛装箱设备。</p><p>我们的设备服务于食品饮料、日化、电商仓储、医药、家电、化工建材等行业，产品销往全国并出口东南亚、中东等 20 多个国家和地区。</p>' +
-    '<a class="btn btn--p" href="#/about">了解澄锐 ' + I.arrow + '</a></div></div>' + numsHtml() + '</div></section>' +
+    '<div><span class="kicker">ABOUT US · 关于 A 公司</span><h2>把包装线上的重活、累活，<br>交给机器去做</h2><p>' + CO.name + '成立于 2008 年，是一家集研发、生产、销售和服务于一体的包装机械企业，主营封箱机、缠绕机、打包机、灌装贴标机和码垛装箱设备。</p><p>我们的设备服务于食品饮料、日化、电商仓储、医药、家电、化工建材等行业，产品销往全国并出口东南亚、中东等 20 多个国家和地区。</p>' +
+    '<a class="btn btn--p" href="#/about">了解 A 公司 ' + I.arrow + '</a></div></div>' + numsHtml() + '</div></section>' +
     '<section class="sec sec--ind"><div class="wrap">' + st('应用行业', 'Industries', '不同行业的包装痛点不一样，我们按行业出方案', 'st--dark') +
     '<div class="inds">' + INDS.map(function(d){ return '<a class="ind" href="#/industry?i=' + d.id + '">' + A.scene(d.scene) + '<div class="ind__t"><b>' + A.indIcon(d.id) + d.name + '</b><span>' + d.desc + '</span></div></a>'; }).join('') + '</div></div></section>' +
     '<section class="sec"><div class="wrap">' + st('客户案例', 'Cases', '1,600 多家客户的选择，挑几个有代表性的') + '<div class="cgrid">' + [CASES[0], CASES[1], CASES[2]].map(ccard).join('') + '</div><div class="sec__more"><a class="btn btn--line" href="#/cases">查看更多案例 ' + I.arrow + '</a></div></div></section>' +
@@ -220,7 +220,7 @@ function cases(params){
   return pban('客户案例', 'Cases', A.banner(0)) + crumb([['客户案例']]) +
     '<div class="page"><div class="wrap"><nav class="filt" aria-label="按行业筛选"><a class="' + (!k ? 'on' : '') + '" href="#/cases" data-keep>全部行业</a>' +
     INDS.map(function(d){ return '<a class="' + (k === d.id ? 'on' : '') + '" href="#/cases?ind=' + d.id + '" data-keep>' + d.name + '</a>'; }).join('') + '</nav>' +
-    '<div class="cgrid">' + list.map(ccard).join('') + '<a class="ccard ccard--ask" href="#/contact"><div class="ccard__b"><span class="tag">定制方案</span><h3>没找到和您一样的产线？</h3><p>澄锐做过 1,600 多家客户的项目，大多数行业都有类似经验。留言告诉我们您的产品和产能，工程师帮您找参考案例、出方案。</p><span class="btn btn--acc">在线留言</span></div></a></div></div></div>';
+    '<div class="cgrid">' + list.map(ccard).join('') + '<a class="ccard ccard--ask" href="#/contact"><div class="ccard__b"><span class="tag">定制方案</span><h3>没找到和您一样的产线？</h3><p>A 公司做过 1,600 多家客户的项目，大多数行业都有类似经验。留言告诉我们您的产品和产能，工程师帮您找参考案例、出方案。</p><span class="btn btn--acc">在线留言</span></div></a></div></div></div>';
 }
 function caseDetail(id){
   var c = byId(CASES, id); if (!c) return notFound();
@@ -251,7 +251,7 @@ function article(id){
   if (i < 0) return notFound();
   var n = NEWS[i], prev = NEWS[i - 1], next = NEWS[i + 1];
   return pban('新闻动态', 'News', A.banner(1)) + crumb([['新闻动态', '#/news'], [ncat(n.cat), '#/news?cat=' + n.cat], ['正文']]) +
-    '<div class="page"><div class="wrap cd"><article class="art"><h1>' + n.title + '</h1><div class="art__m"><span>发布时间：' + n.date + '</span><span>分类：' + ncat(n.cat) + '</span><span>来源：澄锐包装机械</span></div>' +
+    '<div class="page"><div class="wrap cd"><article class="art"><h1>' + n.title + '</h1><div class="art__m"><span>发布时间：' + n.date + '</span><span>分类：' + ncat(n.cat) + '</span><span>来源：A 公司</span></div>' +
     '<div class="art__img">' + A.newsPic(n.pic) + '</div><div class="art__b">' + n.body.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '</div>' +
     '<nav class="pn">' + (prev ? '<a href="#/article/' + prev.id + '"><span>上一篇</span>' + prev.title + '</a>' : '<a href="#/news"><span>上一篇</span>没有了，返回新闻列表</a>') + (next ? '<a href="#/article/' + next.id + '"><span>下一篇</span>' + next.title + '</a>' : '<a href="#/news"><span>下一篇</span>没有了，返回新闻列表</a>') + '</nav></article>' +
     '<aside class="aside"><div class="info"><div class="sbox__hd">最新动态<small>LATEST</small></div><ul class="latest">' + NEWS.filter(function(x){ return x.id !== n.id; }).slice(0, 5).map(function(x){ return '<li><a href="#/article/' + x.id + '">' + x.title + '<span>' + x.date + '</span></a></li>'; }).join('') + '</ul></div>' +
@@ -298,13 +298,13 @@ function contact(params){
   var msg = f.msg != null ? f.msg : (p ? '您好，我想了解 ' + p.name + '（' + p.model + '）的报价和交期。我们的产品是：' : '');
   return pban('联系我们', 'Contact Us', A.banner(1)) + crumb([['联系我们']]) +
     '<div class="page"><div class="wrap">' + contactInfo() + '<div class="cform"><form class="form" id="lyForm" novalidate><h2>在线留言</h2><p>填写需求后，工程师会在 1 个工作日内联系您。带 <i style="color:var(--err);font-style:normal">*</i> 的为必填。</p>' +
-    '<div class="fgrid"><div class="fld"><label for="f-name">您的姓名<i>*</i></label><input id="f-name" name="name" autocomplete="name" placeholder="如：王先生" value="' + esc(f.name || '') + '"><span class="er">请填写姓名</span></div>' +
+    '<div class="fgrid"><div class="fld"><label for="f-name">您的姓名<i>*</i></label><input id="f-name" name="name" autocomplete="name" placeholder="如：小明" value="' + esc(f.name || '') + '"><span class="er">请填写姓名</span></div>' +
     '<div class="fld"><label for="f-tel">联系电话<i>*</i></label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="手机或座机" value="' + esc(f.tel || '') + '"><span class="er">请填写正确的手机号或座机号</span></div>' +
     '<div class="fld"><label for="f-co">公司名称</label><input id="f-co" name="co" autocomplete="organization" placeholder="选填" value="' + esc(f.co || '') + '"></div>' +
     '<div class="fld"><label for="f-prod">感兴趣的产品</label><select id="f-prod" name="prod">' + prodOptions(f.prod || (p ? p.id : '')) + '</select></div>' +
     '<div class="fld fld--w"><label for="f-msg">留言内容<i>*</i></label><textarea id="f-msg" name="msg" rows="5" placeholder="说说您要包装的产品、包装方式、每小时产量，有场地尺寸更好">' + esc(msg) + '</textarea><span class="er">请写几句您的需求（至少 5 个字）</span></div></div>' +
     '<div class="form__ft"><button class="btn btn--acc" type="submit">提交留言</button><p>演示站不会真的发送，留言只存在您这台设备上。</p></div></form>' +
-    '<div><div class="cmap">' + A.mapArt() + '</div><div class="route"><h3>来厂看机</h3><ul><li><b>高铁</b>苏州站下车约 40 分钟车程（演示）</li><li><b>机场</b>上海虹桥机场约 1.5 小时车程（演示）</li><li><b>自驾</b>导航「澄锐包装机械」即可（演示）</li></ul></div></div></div></div></div>';
+    '<div><div class="cmap">' + A.mapArt() + '</div><div class="route"><h3>来厂看机</h3><ul><li><b>高铁</b>苏州站下车约 40 分钟车程（演示）</li><li><b>机场</b>上海虹桥机场约 1.5 小时车程（演示）</li><li><b>自驾</b>导航「A 公司」即可（演示）</li></ul></div></div></div></div></div>';
 }
 function bindContact(){
   var f = $('#lyForm'); if (!f) return;
@@ -376,7 +376,7 @@ function render(){
   var y = window.scrollY;
   shell(r.path);
   $('#app').innerHTML = html + footer();
-  document.title = (title ? title + ' - ' : '') + '澄锐包装机械（演示站）' + (title ? '' : ' - 封箱机 缠绕机 打包机 码垛机');
+  document.title = (title ? title + ' - ' : '') + 'A 公司（演示站）' + (title ? '' : ' - 封箱机 缠绕机 打包机 码垛机');
   window.scrollTo(0, keep ? y : 0);
   if (bind) bind(r.params);
   closeMenu();

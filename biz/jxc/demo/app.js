@@ -1,6 +1,6 @@
-/* 永固进销存 · 试玩逻辑（纯前端，状态存在内存 + localStorage） */
+/* A 公司进销存 · 试玩逻辑（纯前端，状态存在内存 + localStorage） */
 (function(){
-var SEED=window.JXC_SEED,CO=SEED.CO,CUST=SEED.CUST,SUP=SEED.SUP,KEY='jxc-demo-v3',TODAY='2026-11-21';
+var SEED=window.JXC_SEED,CO=SEED.CO,CUST=SEED.CUST,SUP=SEED.SUP,KEY='jxc-demo-v4',TODAY='2026-11-21';
 var S=load();
 function load(){try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&o.v===3)return o}}catch(e){}return SEED.build()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -43,7 +43,7 @@ function prodOptions(sel,showStock){var cats={},h='<option value="">选商品…
   return h}
 
 /* ---------- 路由 ---------- */
-var TITLES={dash:['工作台','仓管 周敏 · 城西仓'],out:['出库开单','开单后库存自动扣，能直接打送货单'],in:['采购入库','到货验收后登记，库存自动加'],stock:['库存','低于安全库存的标红，一键出补货单'],print:['查单打印','按单号查单，打印送货单 / 出库单'],report:['进销存报表','按商品看进、出、存']};
+var TITLES={dash:['工作台','仓管 小明 · 1 号仓'],out:['出库开单','开单后库存自动扣，能直接打送货单'],in:['采购入库','到货验收后登记，库存自动加'],stock:['库存','低于安全库存的标红，一键出补货单'],print:['查单打印','按单号查单，打印送货单 / 出库单'],report:['进销存报表','按商品看进、出、存']};
 function route(){var h=location.hash.replace(/^#/,'')||'dash',parts=h.split('/'),r=parts[0],arg=decodeURIComponent(parts.slice(1).join('/'));
   if(!TITLES[r])r='dash';
   $$('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===r)});
@@ -82,7 +82,7 @@ function vDash(){
 
 /* ---------- 开单（出库 / 入库共用） ---------- */
 var draft={out:null,in:null};
-function newDraft(type){return type==='out'?{party:'',date:TODAY,addr:'',phone:'',note:'',lines:[{pid:'',qty:'',price:''}]}:{party:'',date:TODAY,ref:'',checker:'周敏',note:'',bh:'',lines:[{pid:'',qty:'',price:''}]}}
+function newDraft(type){return type==='out'?{party:'',date:TODAY,addr:'',phone:'',note:'',lines:[{pid:'',qty:'',price:''}]}:{party:'',date:TODAY,ref:'',checker:'小明',note:'',bh:'',lines:[{pid:'',qty:'',price:''}]}}
 function lineHtml(type,l,i){var p=prod(l.pid),amt=p&&l.qty?l.qty*l.price:0,hint='',cls='';
   if(p){if(type==='out'){var left=p.stock-(+l.qty||0);
       if(+l.qty>p.stock){hint='库存不够：只剩 '+p.stock+' '+p.unit;cls=' err'}
@@ -154,7 +154,7 @@ function vOut(arg){if(!draft.out)draft.out=newDraft('out');var dr=draft.out;
 function doOut(items){var dr=draft.out,no=nextNo('CK'),chg=[];
   items.forEach(function(it){var p=prod(it.pid),b=p.stock;p.stock-=it.qty;chg.push({p:p,from:b,to:p.stock})});
   var c=cust(dr.party);
-  S.docs.unshift({no:no,type:'out',date:dr.date||TODAY,time:now(),party:dr.party,addr:dr.addr,phone:dr.phone,items:items,note:dr.note,maker:'周敏',signed:false});
+  S.docs.unshift({no:no,type:'out',date:dr.date||TODAY,time:now(),party:dr.party,addr:dr.addr,phone:dr.phone,items:items,note:dr.note,maker:'小明',signed:false});
   save();draft.out=newDraft('out');vOut();badge();
   var lows=chg.filter(function(x){return x.to<x.p.safe});
   var m=modal('<h3>出库单 '+no+' 已开好</h3><p class="sub">'+E(c.name)+' · '+items.length+' 样 · '+money(items.reduce(function(a,it){return a+it.qty*it.price},0))+' · 库存已扣</p>'+
@@ -172,7 +172,7 @@ function vIn(arg){if(arg&&arg.indexOf('bh=')===0){fromBh(arg.slice(3));history.r
     '<div class="f"><label for="fDate">到货日期</label><input class="inp" id="fDate" type="date" data-f="date" value="'+dr.date+'"></div>'+
     '<div class="f"><label>入库单号（自动）</label><input class="inp" value="'+nextNo('RK')+'" readonly tabindex="-1"></div>'+
     '<div class="f w2 w2m"><label for="fRef">供应商送货单号</label><input class="inp" id="fRef" data-f="ref" value="'+E(dr.ref)+'" placeholder="对方单子上的号，对账用"></div>'+
-    '<div class="f"><label for="fChk">验收人</label><select class="sel" id="fChk" data-f="checker">'+['周敏','老陈','小黄'].map(function(n){return '<option'+(n===dr.checker?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div>'+
+    '<div class="f"><label for="fChk">验收人</label><select class="sel" id="fChk" data-f="checker">'+['小明','小红','小刚'].map(function(n){return '<option'+(n===dr.checker?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div>'+
     '<div class="f"><label for="fNote">备注</label><input class="inp" id="fNote" data-f="note" value="'+E(dr.note)+'" placeholder="比如：少到 2 箱"></div></div>'+
     lines('in')+'<div class="submit"><button class="btn btn--line" type="button" id="clear">清空</button><button class="btn" type="button" id="submit" style="background:#1a8a4a">确认入库</button></div></div>'+
     '<div class="card"><h2>入库记录 <small>共 '+ins.length+' 次到货 · 11 月</small></h2><div class="tw"><table><thead><tr><th>入库单号</th><th>到货日期</th><th>供应商</th><th>送货单号</th><th class="num">品项</th><th class="num">金额</th><th>验收</th><th>操作</th></tr></thead><tbody>'+
@@ -180,16 +180,16 @@ function vIn(arg){if(arg&&arg.indexOf('bh=')===0){fromBh(arg.slice(3));history.r
     '</tbody></table></div></div>';
   bindForm('in');
   var ub=$('#useBh');if(ub)ub.onclick=function(){fromBh(ub.dataset.no);vIn();toast('已按补货单带入，核对实到数量后确认入库')};
-  $('#sample').onclick=function(){draft.in={party:'S2',date:TODAY,ref:'HT'+'2611210'+'37',checker:'老陈',note:'',bh:'',lines:[{pid:'P203',qty:30,price:105},{pid:'P201',qty:20,price:168},{pid:'P202',qty:10,price:265}]};vIn()};
+  $('#sample').onclick=function(){draft.in={party:'S2',date:TODAY,ref:'HT'+'2611210'+'37',checker:'小红',note:'',bh:'',lines:[{pid:'P203',qty:30,price:105},{pid:'P201',qty:20,price:168},{pid:'P202',qty:10,price:265}]};vIn()};
   $('#clear').onclick=function(){draft.in=newDraft('in');vIn()};
   $('#submit').onclick=function(){var r=check('in',draft.in);if(typeof r==='string'){toast(r);return}doIn(r)};
 }
 function fromBh(no){var b=docBy(no);if(!b)return;var cnt={};b.items.forEach(function(it){cnt[it.sup]=(cnt[it.sup]||0)+1});
   var top=Object.keys(cnt).sort(function(a,c){return cnt[c]-cnt[a]})[0];
-  draft.in={party:top||'',date:TODAY,ref:'',checker:'周敏',note:'按补货单 '+no+' 到货',bh:no,lines:b.items.map(function(it){return{pid:it.pid,qty:it.qty,price:it.price}})}}
+  draft.in={party:top||'',date:TODAY,ref:'',checker:'小明',note:'按补货单 '+no+' 到货',bh:no,lines:b.items.map(function(it){return{pid:it.pid,qty:it.qty,price:it.price}})}}
 function doIn(items){var dr=draft.in,no=nextNo('RK'),chg=[];
   items.forEach(function(it){var p=prod(it.pid),b=p.stock;p.stock+=it.qty;chg.push({p:p,from:b,to:p.stock})});
-  S.docs.unshift({no:no,type:'in',date:dr.date||TODAY,time:now(),party:dr.party,ref:dr.ref,items:items,note:dr.note,maker:'周敏',checker:dr.checker});
+  S.docs.unshift({no:no,type:'in',date:dr.date||TODAY,time:now(),party:dr.party,ref:dr.ref,items:items,note:dr.note,maker:'小明',checker:dr.checker});
   if(dr.bh){var b=docBy(dr.bh);if(b)b.done=true}
   save();draft.in=newDraft('in');vIn();badge();
   modal('<h3>入库单 '+no+' 已登记</h3><p class="sub">'+E(sup(S.docs[0].party).name)+' · '+items.length+' 样 · '+money(sum(S.docs[0]))+' · 库存已加</p>'+
@@ -203,7 +203,7 @@ function vStock(arg){var hl='';if(arg==='warn')stF.tab='warn';if(arg&&arg.indexO
   var w=warns(),cats=[];S.products.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
   var val=S.products.reduce(function(a,p){return a+p.stock*p.cost},0);
   $('#view').innerHTML=(w.length?'<div class="alertbar"><span><b>'+w.length+'</b> 个商品低于安全库存：'+w.slice(0,4).map(function(p){return E(p.name)}).join('、')+(w.length>4?' 等':'')+'</span><button class="btn btn--red" id="replen">一键生成补货单</button></div>':'')+
-    '<div class="kpis"><div class="kpi"><span>商品</span><b>'+S.products.length+' 种</b><small>6 个分类</small></div><div class="kpi"><span>库存货值（按进价）</span><b>'+money0(val)+'</b><small>城西仓</small></div>'+
+    '<div class="kpis"><div class="kpi"><span>商品</span><b>'+S.products.length+' 种</b><small>6 个分类</small></div><div class="kpi"><span>库存货值（按进价）</span><b>'+money0(val)+'</b><small>'+CO.wh+'</small></div>'+
     '<div class="kpi'+(w.length?' alert':'')+'"><span>要补货</span><b>'+w.length+' 种</b><small>低于安全库存</small></div><div class="kpi"><span>偏少</span><b>'+S.products.filter(function(p){return !low(p)&&p.stock<=p.safe*1.3}).length+' 种</b><small>不到安全库存 1.3 倍</small></div></div>'+
     '<div class="card"><div class="tool"><div class="tabs" id="sTabs"><button data-t="all" class="'+(stF.tab==='all'?'on':'')+'">全部 '+S.products.length+'</button><button data-t="warn" class="'+(stF.tab==='warn'?'on':'')+'">只看要补货<em>'+w.length+'</em></button></div>'+
     '<div class="row"><select class="sel" id="sCat" aria-label="分类"><option value="">全部分类</option>'+cats.map(function(c){return '<option'+(c===stF.cat?' selected':'')+'>'+c+'</option>'}).join('')+'</select><input class="inp" id="sQ" placeholder="搜商品名 / 规格" value="'+E(stF.q)+'" style="width:160px"></div></div>'+
@@ -230,7 +230,7 @@ function replenish(){var w=warns();if(!w.length){toast('都在安全库存以上
   tot();m.addEventListener('input',tot);
   $('#bhMake',m).onclick=function(){var items=[];$$('tr[data-p]',m).forEach(function(tr){var p=prod(tr.dataset.p),q=+tr.querySelector('input').value||0;if(q>0)items.push({pid:p.id,qty:q,price:p.cost,sup:p.sup,stock:p.stock,safe:p.safe})});
     if(!items.length){toast('数量都是 0');return}
-    var no=nextNo('BH');S.docs.unshift({no:no,type:'bh',date:TODAY,time:now(),party:'',items:items,maker:'周敏',done:false});save();m.remove();
+    var no=nextNo('BH');S.docs.unshift({no:no,type:'bh',date:TODAY,time:now(),party:'',items:items,maker:'小明',done:false});save();m.remove();
     location.hash='#print/'+no;setTimeout(function(){toast('补货单 '+no+' 已生成，到货后在「采购入库」一键带入')},60)}
 }
 

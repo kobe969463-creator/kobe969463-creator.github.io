@@ -272,7 +272,7 @@
     { k: 'qty', n: '数量', tb: '从宝贝标题「×2」拆', pdd: '商品数量(件)', dy: '商品数量', pay: '', exp: '', calc: { tb: 1 } },
     { k: 'amt', n: '金额', tb: '买家实际支付金额', pdd: '商家实收金额(元)', dy: '订单应付金额（子订单相加）', pay: '金额(元)', exp: '', calc: { dy: 1 } },
     { k: 'time', n: '时间', tb: '订单创建时间', pdd: '订单成交时间', dy: '订单提交时间', pay: '入账时间', exp: '揽收时间' },
-    { k: 'waybill', n: '运单号', tb: '物流单号', pdd: '快递单号', dy: '快递信息（去掉「中通快递:」）', pay: '', exp: '运单号', calc: { dy: 1 } },
+    { k: 'waybill', n: '运单号', tb: '物流单号', pdd: '快递单号', dy: '快递信息（去掉「B 快递:」）', pay: '', exp: '运单号', calc: { dy: 1 } },
     { k: 'refund', n: '退款', tb: '订单状态 = 交易关闭', pdd: '售后状态', dy: '售后状态', pay: '收支类型 + 备注', exp: '', calc: { tb: 1 } }
   ];
   var MAPCOLS = [['tb', '淘宝'], ['pdd', '拼多多（两份）'], ['dy', '抖店'], ['pay', '结算流水'], ['exp', '快递揽收']];
@@ -447,7 +447,7 @@
     showMapRow: function (i) { document.querySelectorAll('#r-map tr[data-row="' + i + '"] .col').forEach(function (x, k) { later(function () { x.classList.add('show'); }, k * 60); }); },
     showAllMap: function () { document.querySelectorAll('#r-map .col').forEach(function (x) { x.classList.add('show'); }); },
     renderSum: function () {
-      var r = C.res, P = [['tb', '淘宝 · 禾木家居旗舰店', '#ff5000'], ['pdd', '拼多多 · 禾木好物馆', '#e02e24'], ['dy', '抖店 · 禾木生活官方店', '#1d1d1f']];
+      var r = C.res, P = [['tb', '淘宝 · A 店', '#ff5000'], ['pdd', '拼多多 · A 店', '#e02e24'], ['dy', '抖店 · A 店', '#1d1d1f']];
       $('r-sum-empty').hidden = true; $('r-sum-wrap').hidden = false; C.showAllMap();
       var tot = { n: 0, amt: 0, inc: 0, ref: 0, fee: 0, wait: 0, bad: 0 };
       var rows = P.map(function (p) {

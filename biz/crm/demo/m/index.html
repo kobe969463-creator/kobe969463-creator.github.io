@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>今天要跟 · 拓禾办公（演示）</title>
+<title>今天要跟 · A 公司（演示）</title>
 <meta name="theme-color" content="#3446d1">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -194,7 +194,7 @@ function renderToday(){
   var all=td.concat(ov),done=all.filter(C.doneToday).length;
   var tdL=td.filter(function(c){return !C.doneToday(c)}).length,ovL=ov.filter(function(c){return !C.doneToday(c)}).length;
   var list=seg==='today'?td:seg==='over'?ov:tm;
-  var h='<header class="hd"><div class="hd__top"><span>拓禾办公 · 王思雨</span><a href="../">电脑后台</a></div>'+
+  var h='<header class="hd"><div class="hd__top"><span>A 公司 · 小明</span><a href="../">电脑后台</a></div>'+
     '<h1>今天要跟<small>'+C.md(C.TODAY)+' '+C.wk(C.TODAY)+'</small></h1>'+
     '<div class="prog"><i><b style="width:'+(all.length?done/all.length*100:0)+'%"></b></i><span>已跟 '+done+' / '+all.length+'</span></div></header>'+
     '<div class="seg"><button type="button" data-seg="today" class="'+(seg==='today'?'on':'')+'">今天<em>'+tdL+'</em></button><button type="button" data-seg="over" class="hot '+(seg==='over'?'on':'')+'">逾期<em>'+ovL+'</em></button><button type="button" data-seg="tmr" class="'+(seg==='tmr'?'on':'')+'">明天<em>'+tm.length+'</em></button></div>'+
@@ -209,7 +209,7 @@ function renderCust(){
   if(cq){var k=cq.toLowerCase();arr=arr.filter(function(c){return (c.name+c.contact+c.phone).toLowerCase().indexOf(k)>=0})}
   var ord={over:0,today:1,fut:2,none:3,'':4};
   arr.sort(function(a,b){var x=ord[C.nextState(a)]-ord[C.nextState(b)];if(x)return x;if(a.next&&b.next)return (a.next.d+a.next.t)<(b.next.d+b.next.t)?-1:1;return 0});
-  return '<header class="hd"><div class="hd__top"><span>拓禾办公 · 王思雨</span><a href="../#cust">电脑后台</a></div><h1>我的客户<small>'+cnt.all+' 个</small></h1></header>'+
+  return '<header class="hd"><div class="hd__top"><span>A 公司 · 小明</span><a href="../#cust">电脑后台</a></div><h1>我的客户<small>'+cnt.all+' 个</small></h1></header>'+
    '<div class="pg"><input class="srch" id="csrch" type="search" placeholder="搜公司名、联系人、电话" value="'+E(cq)+'" aria-label="搜客户">'+
    '<div class="chips">'+[['act','跟进中 '+cnt.act],['won','成交 '+cnt.won],['all','全部']].map(function(x){return '<button type="button" data-cf="'+x[0]+'" class="'+(cf===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+
    '<div class="rows">'+(arr.length?arr.map(function(c){var s=C.nextState(c);return '<div class="r" data-open="'+c.id+'"><div><b>'+E(c.name)+'</b><small>'+E(c.contact)+' · '+E(c.need)+'</small><br><small class="'+s+'">'+(s?('下次 '+C.nextLabel(c)):(c.deal?'成交 '+C.md(c.deal.d)+' · '+C.moneyFull(c.deal.amount):C.stageName(c)))+'</small></div>'+stPill(c)+'</div>'}).join(''):'<p class="empty">没找到</p>')+'</div></div>'}
@@ -221,7 +221,7 @@ function renderMonth(){
   var mine=S.customers.filter(function(c){return c.owner===ME&&C.isActive(c)});
   var mf=[0,1,2,3,4].map(function(i){return mine.filter(function(c){return c.stage===i}).length}),mx=Math.max.apply(null,mf.concat([1]));
   var cols=['#9aa3b5','#5a8fe0','#5c62e0','#d39a2c','#e0702f'];
-  return '<header class="hd"><div class="hd__top"><span>拓禾办公 · 王思雨</span><a href="../#report">电脑后台报表</a></div><h1>11 月我的数</h1></header>'+
+  return '<header class="hd"><div class="hd__top"><span>A 公司 · 小明</span><a href="../#report">电脑后台报表</a></div><h1>11 月我的数</h1></header>'+
    '<div class="pg"><div class="stats">'+
    '<div class="stat"><span>跟进</span><b>'+me.follows+' 次</b><small>团队第 '+rk+' 名</small></div>'+
    '<div class="stat"><span>成交</span><b>'+C.money(me.dealAmt)+'</b><small>'+me.deals+' 单</small></div>'+

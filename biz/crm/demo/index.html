@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>拓禾办公 · 客户管理后台（演示）</title>
+<title>A 公司 · 客户管理后台（演示）</title>
 <meta name="theme-color" content="#161a33">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -212,7 +212,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 <div class="lay">
   <aside class="side">
-    <div class="brand"><i>拓</i><div><b>拓禾办公</b><span>客户管理 · 13 个销售</span></div></div>
+    <div class="brand"><i>A</i><div><b>A 公司</b><span>客户管理 · 13 个销售</span></div></div>
     <nav class="nav" id="nav"></nav>
     <div class="side__ft">
       <a href="m/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>手机跟进页</a>
@@ -222,7 +222,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <div class="main">
     <header class="top"><h1 id="ttl">工作台</h1>
       <div class="top__r"><input class="srch" id="srch" type="search" placeholder="搜客户名、联系人、电话" aria-label="搜客户">
-        <span class="me"><i>王</i><span><b>王思雨</b> · 销售二组</span></span></div></header>
+        <span class="me"><i>明</i><span><b>小明</b> · 销售二组</span></span></div></header>
     <div class="ct" id="ct"></div>
   </div>
 </div>
@@ -281,7 +281,7 @@ function renderDash(){
   var feed=[];S.customers.forEach(function(c){c.follows.forEach(function(f){if(f.by&&f.by.charAt(0)!=='@'&&f.type!=='系统')feed.push({c:c,f:f})})});
   feed.sort(function(a,b){return (b.f.d+b.f.t)>(a.f.d+a.f.t)?1:-1});feed=feed.slice(0,7);
   return '<a class="mlink" href="m/"><span>在外面跑客户？用手机跟进页<small>今天要跟的、打完电话记一条、约下次</small></span><span>打开 →</span></a>'+
-   '<p class="hello">早上好，<b>王思雨</b>。今天 '+C.md(C.TODAY)+' '+C.wk(C.TODAY)+'，要跟 <b>'+tdLeft+'</b> 个，逾期没跟 <b>'+ovLeft+'</b> 个。</p>'+
+   '<p class="hello">早上好，<b>小明</b>。今天 '+C.md(C.TODAY)+' '+C.wk(C.TODAY)+'，要跟 <b>'+tdLeft+'</b> 个，逾期没跟 <b>'+ovLeft+'</b> 个。</p>'+
    '<div class="kpis">'+
     '<a class="kpi" href="#dash"><span>今天要跟</span><b>'+N('d.td',tdLeft)+'</b><small>已跟 '+(td.length-tdLeft)+' 个</small></a>'+
     '<a class="kpi alert" href="#cust" data-nx="over"><span>已逾期</span><b>'+N('d.ov',ovLeft)+'</b><small>过了约好的日子没跟</small></a>'+

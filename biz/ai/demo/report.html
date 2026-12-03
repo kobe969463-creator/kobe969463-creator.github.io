@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>销售日报 · 麦田日记烘焙</title>
+<title>销售日报 · A 公司</title>
 <meta name="description" content="工作流每天早上自动生成的门店销售日报（演示数据）">
 <meta name="theme-color" content="#f6f4ef">
 <link rel="icon" href="/favicon.png">
@@ -155,9 +155,9 @@ svg text{font-family:var(--font)}
   $('ai').innerHTML=W.conclusion.map(function(s){return '<li>'+s+'</li>'}).join('');
   $('alertN').textContent=W.anomalies.length+' 条';
 
-  // 江南大道店分时小图
+  // C 店分时小图
   function mini(){var w=320,h=70,a=W.jiangnanHourly,b=W.jiangnanLast,mx=Math.max.apply(null,b.concat(a)),n=a.length,bw=w/n;
-    var s='<svg viewBox="0 0 '+w+' '+(h+16)+'" role="img" aria-label="江南大道店分时段：15 点以后没有流水">';
+    var s='<svg viewBox="0 0 '+w+' '+(h+16)+'" role="img" aria-label="C 店分时段：15 点以后没有流水">';
     for(var i=0;i<n;i++){var hb=b[i]/mx*h,ha=a[i]/mx*h;
       s+='<rect x="'+(i*bw+2)+'" y="'+(h-hb)+'" width="'+(bw-4)+'" height="'+hb+'" rx="2" fill="#e8c9c4"/>';
       s+='<rect x="'+(i*bw+5)+'" y="'+(h-ha)+'" width="'+(bw-10)+'" height="'+ha+'" rx="2" fill="#c0392b"/>';}

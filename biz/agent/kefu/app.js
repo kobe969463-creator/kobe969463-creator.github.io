@@ -109,18 +109,18 @@ async function ask(q) {
   addMsg('m me', `<span class="av">我</span><div class="bub">${esc(q)}</div>`);
   $('#inp').value = '';
   await wait(350);
-  const t = addMsg('m bot typing', '<span class="av">溪</span><div class="bub"><i></i><i></i><i></i></div>');
+  const t = addMsg('m bot typing', '<span class="av">A</span><div class="bub"><i></i><i></i><i></i></div>');
   $('#phSub').textContent = '对方正在输入…';
   const r = S.chunks.length ? answer(q) : {answer: '店里还在整理资料，稍后再来问我，或者直接留言给店长。', handoff: false, source: ''};
   await wait(Math.min(2200, 800 + r.answer.length * 12));
   t.remove(); $('#phSub').textContent = '在线 · 通常秒回';
   $$('.chunk').forEach(c => c.classList.toggle('hit', !!r.source && c.dataset.t === r.source));
-  addMsg('m bot', `<span class="av">溪</span><div class="bub">${esc(r.answer)}${r.source && !r.handoff ? `<span class="src">${esc(r.source)}</span>` : ''}</div>`);
+  addMsg('m bot', `<span class="av">A</span><div class="bub">${esc(r.answer)}${r.source && !r.handoff ? `<span class="src">${esc(r.source)}</span>` : ''}</div>`);
   if (S.chunks.length) {
     S.stats.asked++;
     if (r.handoff) {
       S.stats.handoff++;
-      S.handoffs.unshift({id: S.handoffs.length + 1, who: '顾客 · 周女士', q, reason: r.reason || '需要店长处理', at: now(), status: '待处理'});
+      S.handoffs.unshift({id: S.handoffs.length + 1, who: '顾客 · 小红', q, reason: r.reason || '需要店长处理', at: now(), status: '待处理'});
       await wait(300); addMsg('sys', '已转给店长，店长会接着回复你');
       if (innerWidth <= 860 && document.body.dataset.p === 'chat') toast('后台多了 1 条待人工');
     } else S.stats.auto++;
@@ -144,4 +144,4 @@ function toast(msg) {
 }
 
 pane('chat'); refresh();
-learn('溪畔小住-店铺资料.md', new Blob([window.SHOP_DOC]).size, window.SHOP_DOC, false);
+learn('A 店-店铺资料.md', new Blob([window.SHOP_DOC]).size, window.SHOP_DOC, false);

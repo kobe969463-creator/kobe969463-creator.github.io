@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>恒顺订货 · 客户端试玩</title>
+<title>A 公司订货 · 客户端试玩</title>
 <meta name="theme-color" content="#0d5c56">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -193,7 +193,7 @@ function drawTab(){var r=route()[0],n=cartCount();
   tab.innerHTML='<a href="#/home"'+on('home')+'>'+ICON.home+'进货</a><a href="#/cart"'+on('cart')+'>'+ICON.cart+'进货单'+(n?'<span class="badge">'+n+'</span>':'')+'</a><a href="#/orders"'+on('orders')+'>'+ICON.order+'订单</a><a href="#/me"'+on('me')+'>'+ICON.me+'我的</a>';
   tab.style.display=(r==='register'||r==='pay')?'none':'';
 }
-function header(){var b=H.br(me.branch);return '<header class="hd"><div class="hd__row"><div class="logo">恒</div><div class="hd__t"><b>恒顺日化批发 · 订货</b><span>'+E(me.name)+'</span></div><span class="hd__chip">'+b.name+'价</span></div>'+
+function header(){var b=H.br(me.branch);return '<header class="hd"><div class="hd__row"><div class="logo">A</div><div class="hd__t"><b>A 公司 · 订货</b><span>'+E(me.name)+'</span></div><span class="hd__chip">'+b.name+'价</span></div>'+
   '<label class="search"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4" stroke-linecap="round"/></svg><input id="q" placeholder="搜商品，比如 洗衣液、抽纸" value="'+E(q)+'" aria-label="搜商品"></label></header>'}
 function tags(p){var t='';if(H.promoOn(p))t+='<span class="tag">特价</span>';if(p.buyN)t+='<span class="tag tag--g">买'+p.buyN+'送1</span>';return t?'<div class="tags">'+t+'</div>':''}
 function inCart(pid){var i=cart().filter(function(x){return x.pid===pid})[0];return i?i.qty:0}
@@ -251,7 +251,7 @@ function payPage(id){
   var o=H.find(db.orders,id);if(!o)return go('orders');
   app.innerHTML='<div class="pg" style="padding-bottom:90px"><div class="ttl"><button class="back" onclick="location.hash=\'#/order/'+o.id+'\'" aria-label="返回">‹</button>付款</div>'+
    '<div class="box" style="text-align:center"><div style="color:var(--muted);font-size:13px">订单 '+o.no+' 应付</div><div style="font-size:30px;font-weight:700;color:var(--hot)">'+M(o.total)+'</div></div>'+
-   '<div class="box"><h3>转到公司对公账户</h3><div class="acct"><div><span>户名</span>恒顺日化批发有限公司</div><div><span>开户行</span>示例银行 城东支行</div><div><span>账号</span>6222 •••• •••• 6608</div><div><span>备注</span>'+o.no+'</div></div></div>'+
+   '<div class="box"><h3>转到公司对公账户</h3><div class="acct"><div><span>户名</span>A 公司</div><div><span>开户行</span>示例银行 城东支行</div><div><span>账号</span>1234 5678 9012 3456</div><div><span>备注</span>'+o.no+'</div></div></div>'+
    '<div class="box"><h3>上传付款截图</h3><p class="hint" style="margin-top:0">转好账截个图传上来，仓库看到就确认收款。</p><div id="shot" class="pics" style="margin-top:10px"></div><div class="upl"><label>从相册选<input type="file" accept="image/*" id="file"></label><button id="demo">用示例截图</button></div></div></div>'+
    '<div class="foot nontab"><div class="t">传了截图才能提交</div><button class="btn" id="ok" disabled>提交给仓库</button></div>';
   var shot=null;
@@ -312,7 +312,7 @@ function mePage(sub){
 }
 function regPage(){
   app.innerHTML='<div class="pg"><div class="ttl"><button class="back" onclick="history.back()" aria-label="返回">‹</button>注册成为批发客户</div><div class="box"><p class="hint" style="margin:0 0 12px">填好提交，公司审核通过后分配发货仓和专属业务员，就能看价下单。</p>'+
-   '<label class="f">店名<input id="r1" value="鸿运便利店" autocomplete="off"></label><label class="f">联系人<input id="r2" value="黄老板" autocomplete="off"></label><label class="f">手机号<input id="r3" value="137****5521" autocomplete="off"></label><label class="f">店铺地址<input id="r4" value="杭州市西湖区" autocomplete="off"></label><button class="btn btn--blk" id="rg">提交审核</button></div></div>';
+   '<label class="f">店名<input id="r1" value="L 便利店" autocomplete="off"></label><label class="f">联系人<input id="r2" value="小杰老板" autocomplete="off"></label><label class="f">手机号<input id="r3" value="12345688" autocomplete="off"></label><label class="f">店铺地址<input id="r4" value="杭州 · 地点 K" autocomplete="off"></label><button class="btn btn--blk" id="rg">提交审核</button></div></div>';
   document.getElementById('rg').onclick=function(){db=H.load();var id='c'+(db.customers.length+1+Math.floor(Math.random()*900));db.customers.push({id:id,name:val('r1')||'新客户',contact:val('r2'),phone:val('r3'),addr:val('r4'),status:'pending',joined:Date.now(),disc:1,mine:true});H.save(db);
     app.innerHTML='<div class="pg"><div class="box ok"><i>✓</i><b style="font-size:17px">已提交，等公司审核</b><p class="hint">审核通过前看不到价格、不能下单。<br>可以打开后台「客户审核」，自己点通过试试。</p><div style="display:flex;gap:10px;margin-top:18px"><a class="btn btn--line" style="flex:1;display:grid;place-items:center;text-decoration:none" href="#/me">回到我的</a><a class="btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="../admin/#/customers" target="_blank" rel="noopener">去后台审核</a></div></div></div>'};
   function val(i){return document.getElementById(i).value.trim()}

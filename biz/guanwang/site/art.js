@@ -1,4 +1,4 @@
-/* 澄锐演示站的图：设备、横幅、车间、证书全部内联 SVG 现画，不用外链图片 */
+/* A 公司演示站的图：设备、横幅、车间、证书全部内联 SVG 现画，不用外链图片 */
 (function(){
 var uid = 0;
 function nid(p){ uid += 1; return (p || 'g') + uid; }
@@ -378,13 +378,13 @@ function newsPic(kind){
   if (kind === 'booth') {
     s += '<rect width="480" height="300" fill="#1b2433"/>';
     for (var i = 0; i < 8; i++) s += '<circle cx="' + (30 + i * 60) + '" cy="16" r="4" fill="#fff6d8"/><path d="M' + (30 + i * 60) + ' 18l-26 120h52z" fill="#fff6d8" opacity=".05"/>';
-    s += '<rect x="30" y="40" width="420" height="160" fill="#eef2f7"/><rect x="30" y="40" width="420" height="44" fill="' + B + '"/><text x="56" y="70" fill="#fff" font-size="20" font-weight="700" letter-spacing="2">澄锐包装机械</text><text x="430" y="68" fill="#cfe0f5" font-size="11" text-anchor="end">后段包装整线解决方案</text>';
+    s += '<rect x="30" y="40" width="420" height="160" fill="#eef2f7"/><rect x="30" y="40" width="420" height="44" fill="' + B + '"/><text x="56" y="70" fill="#fff" font-size="20" font-weight="700" letter-spacing="2">A 公司</text><text x="430" y="68" fill="#cfe0f5" font-size="11" text-anchor="end">后段包装整线解决方案</text>';
     s += '<rect y="200" width="480" height="100" fill="#8a96a8"/><rect y="200" width="480" height="100" fill="' + B + '" opacity=".25"/>';
     s += '<g transform="translate(40 92) scale(.5)">' + M.robot(0, id).b + '</g><g transform="translate(250 112) scale(.45)">' + M.wrapper(0, id + 'w').b + '</g>';
     [70, 200, 330, 410].forEach(function(x, k){ s += '<circle cx="' + x + '" cy="' + (228 + k % 2 * 6) + '" r="9" fill="#2b3442"/><path d="M' + (x - 11) + ' ' + (292) + 'v-42q0-12 11-12t11 12v42z" fill="' + ['#2b3442', '#465267', '#36404f', '#56637a'][k] + '"/>'; });
   } else if (kind === 'delivery') {
     s += hall(480, 300, id, '#e5ebf2').replace(/#b9c3cf/, '#aab4c1');
-    s += '<rect x="40" y="116" width="300" height="130" rx="4" fill="#f4f6f9" stroke="#a7b1be"/><rect x="40" y="116" width="300" height="18" fill="' + B + '"/><text x="56" y="129" fill="#fff" font-size="11" font-weight="600">澄锐包装机械</text>';
+    s += '<rect x="40" y="116" width="300" height="130" rx="4" fill="#f4f6f9" stroke="#a7b1be"/><rect x="40" y="116" width="300" height="18" fill="' + B + '"/><text x="56" y="129" fill="#fff" font-size="11" font-weight="600">A 公司</text>';
     s += cub(60, 150, 90, 80, 30, WOOD) + cub(160, 160, 80, 70, 30, WOOD) + cub(250, 170, 74, 60, 30, WOOD);
     [60, 160, 250].forEach(function(x){ s += '<path d="M' + (x + 6) + ' 190h60" stroke="' + sh(WOOD, -25) + '" stroke-width="2"/>'; });
     s += '<path d="M340 150h70l34 40v56h-104z" fill="' + B + '"/><path d="M352 160h52l24 30h-76z" fill="#cfe6f6"/>';
@@ -396,7 +396,7 @@ function newsPic(kind){
     s += '<g transform="translate(60 40) scale(.5)">' + certInner('专精特新中小企业', 'a') + '</g><g transform="translate(200 30) scale(.56)">' + certInner('高新技术企业', 'b') + '</g><g transform="translate(350 50) scale(.46)">' + certInner('守合同重信用企业', 'a') + '</g>';
   } else if (kind === 'service') {
     s += hall(480, 300, id, '#e3e9f0');
-    s += '<path d="M90 140h220l60 50v56H90z" fill="#f4f6f9" stroke="#a7b1be"/><path d="M314 150h40l40 36h-80z" fill="#cfe6f6"/><rect x="90" y="176" width="280" height="22" fill="' + B + '"/><text x="110" y="192" fill="#fff" font-size="13" font-weight="600">澄锐售后服务</text>';
+    s += '<path d="M90 140h220l60 50v56H90z" fill="#f4f6f9" stroke="#a7b1be"/><path d="M314 150h40l40 36h-80z" fill="#cfe6f6"/><rect x="90" y="176" width="280" height="22" fill="' + B + '"/><text x="110" y="192" fill="#fff" font-size="13" font-weight="600">A 公司售后服务</text>';
     s += '<circle cx="150" cy="250" r="20" fill="#2b323c"/><circle cx="150" cy="250" r="8" fill="#aab3be"/><circle cx="330" cy="250" r="20" fill="#2b323c"/><circle cx="330" cy="250" r="8" fill="#aab3be"/>';
     s += '<circle cx="420" cy="170" r="12" fill="#3b4656"/><path d="M406 270v-70q0-16 14-16t14 16v70z" fill="' + B + '"/><rect x="408" y="160" width="24" height="6" rx="3" fill="' + OR + '"/>';
   }
@@ -417,11 +417,11 @@ function factory(w, h){
   for (i = 0; i < 6; i++) s += '<path d="M420 ' + (308 + i * 10) + 'h90M540 ' + (308 + i * 10) + 'h90" stroke="#a6aeb9"/>';
   s += cub(120, 200, 250, 170, 80, '#f3f5f8') + '<rect x="120" y="200" width="250" height="26" fill="' + BD + '"/>';
   for (i = 0; i < 4; i++) for (var j = 0; j < 3; j++) s += '<rect x="' + (140 + i * 58) + '" y="' + (240 + j * 40) + '" width="40" height="26" fill="#a9cbe8" stroke="#8eb0cf"/>';
-  s += '<text x="560" y="194" fill="#fff" font-size="20" font-weight="700" letter-spacing="3">澄锐包装机械</text><text x="140" y="219" fill="#fff" font-size="14" font-weight="600" letter-spacing="2">研发中心</text>';
+  s += '<text x="560" y="194" fill="#fff" font-size="20" font-weight="700" letter-spacing="3">A 公司</text><text x="140" y="219" fill="#fff" font-size="14" font-weight="600" letter-spacing="2">研发中心</text>';
   s += '<rect x="200" y="330" width="60" height="40" fill="#5a6b80"/>';
   for (i = 0; i < 9; i++) { var tx = 30 + i * 112; s += '<rect x="' + (tx + 14) + '" y="370" width="6" height="40" fill="#7a5a3c"/><circle cx="' + (tx + 17) + '" cy="356" r="24" fill="' + (i % 2 ? '#5f9e6e' : '#4f8c60') + '"/>'; }
   s += '</g>';
-  return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="澄锐厂区外景（示意）">' + s + '</svg>';
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A 公司厂区外景（示意）">' + s + '</svg>';
 }
 /* 车间 */
 var WS = {
@@ -442,7 +442,7 @@ function certInner(title, style){
   s += '<rect x="0" y="0" width="300" height="400" fill="#fffdf6" stroke="' + c + '" stroke-width="10"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="' + c + '" stroke-width="1.5"/>';
   s += '<circle cx="150" cy="78" r="26" fill="none" stroke="' + c + '" stroke-width="3"/><path d="M150 60l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="' + c + '"/>';
   s += '<text x="150" y="146" fill="#3a2a1a" font-size="' + (title.length > 7 ? 21 : 24) + '" font-weight="700" text-anchor="middle">' + title + '</text>';
-  s += '<text x="150" y="182" fill="#6d5d4a" font-size="13" text-anchor="middle">苏州澄锐包装机械有限公司</text>';
+  s += '<text x="150" y="182" fill="#6d5d4a" font-size="13" text-anchor="middle">A 公司</text>';
   for (var i = 0; i < 5; i++) s += '<rect x="' + (52 + (i % 2) * 10) + '" y="' + (206 + i * 22) + '" width="' + (196 - (i % 2) * 20 - (i === 4 ? 60 : 0)) + '" height="5" rx="2.5" fill="#e3dccd"/>';
   s += '<text x="150" y="340" fill="#9c8f7c" font-size="11" text-anchor="middle">证书编号：演示</text>';
   s += '<circle cx="222" cy="318" r="30" fill="none" stroke="#c9302c" stroke-width="2.5" opacity=".75"/><circle cx="222" cy="318" r="23" fill="none" stroke="#c9302c" stroke-width="1" opacity=".75"/><path d="M222 304l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#c9302c" opacity=".75"/>';
@@ -484,7 +484,7 @@ function mapArt(){
   for (i = 0; i < 4; i++) s += '<path d="M0 ' + (i * 80 + 30) + 'H480" stroke="#fff" stroke-width="' + (i === 1 ? 12 : 6) + '"/>';
   s += '<rect x="214" y="122" width="60" height="44" rx="4" fill="' + B + '" opacity=".16"/>';
   s += '<path d="M244 136c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23z" transform="translate(0 -58)" fill="' + OR + '"/><circle cx="244" cy="100" r="8" fill="#fff"/>';
-  s += '<rect x="178" y="146" width="132" height="28" rx="14" fill="#fff" stroke="#d5dce5"/><text x="244" y="165" font-size="13" text-anchor="middle" fill="#1d2735" font-weight="600">澄锐 · 演示地址</text>';
+  s += '<rect x="178" y="146" width="132" height="28" rx="14" fill="#fff" stroke="#d5dce5"/><text x="244" y="165" font-size="13" text-anchor="middle" fill="#1d2735" font-weight="600">A 公司 · 地点 A</text>';
   s += '<text x="466" y="288" font-size="11" text-anchor="end" fill="#8a95a5">示意图，非真实地图</text>';
   return '<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="位置示意图">' + s + '</svg>';
 }

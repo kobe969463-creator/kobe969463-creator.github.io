@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>青禾实验学校 · 登记审批后台（演示）</title>
+<title>A 学校 · 登记审批后台（演示）</title>
 <meta name="theme-color" content="#0f2e2a">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../shared.css">
@@ -298,7 +298,7 @@ td.cnt{max-width:260px;overflow:hidden;text-overflow:ellipsis}
 <body>
 <div class="lay">
   <aside class="side">
-    <div class="brand"><i>青</i><div><b>青禾实验学校</b><span>登记审批后台</span></div></div>
+    <div class="brand"><i>A</i><div><b>A 学校</b><span>登记审批后台</span></div></div>
     <nav class="nav" id="nav" aria-label="后台菜单"></nav>
     <div class="side__ft">
       <a href="../app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>手机填报端</a>
@@ -308,7 +308,7 @@ td.cnt{max-width:260px;overflow:hidden;text-overflow:ellipsis}
   <div class="main">
     <header class="top"><h1 id="ttl">工作台</h1>
       <div class="top__r"><input class="srch" id="srch" type="search" placeholder="搜编号、姓名、手机号、班级" aria-label="搜索提交记录">
-        <span class="me"><i>孟</i><span><b>孟晓岚</b> · 教务处 · 管理员</span></span></div></header>
+        <span class="me"><i>红</i><span><b>小红</b> · 教务处 · 管理员</span></span></div></header>
     <div class="ct" id="ct"></div>
   </div>
 </div>
@@ -381,7 +381,7 @@ function renderDash(){
     return '<div><b>'+E(it)+'</b><small>'+(k<0?'已截止':k===0?'今天截止':D.mdd(D.addDays(D.TODAY,k))+' 截止')+' · 未交 '+(n-a-p-j)+'</small><div class="bar"><i style="width:'+a/n*100+'%;background:var(--ok)"></i><i style="width:'+p/n*100+'%;background:#d9a441"></i><i style="width:'+j/n*100+'%;background:var(--hot)"></i></div></div>'}).join('');
   var feed=[];S.recs.forEach(function(r){r.log.forEach(function(l){if(l.t!=='submit')feed.push({r:r,l:l})})});feed.sort(function(a,b){return a.l.at<b.l.at?1:-1});
   ct.innerHTML='<a class="mlink" href="../app/'+D.QS+'"><span>老师们用的是手机填报端<small>扫码填表、拿凭证、查进度</small></span><span>打开 →</span></a>'+
-   '<p class="hello">'+hi+'，<b>孟老师</b>。今天 '+D.md(D.TODAY)+' '+D.wk(D.TODAY)+'，待审 <b>'+P.length+'</b> 条，今天 <b>'+away.length+'</b> 位老师不在岗'+(over?'，<b style="color:var(--hot)">'+over+'</b> 位逾期没销假':'')+'。</p>'+
+   '<p class="hello">'+hi+'，<b>小红老师</b>。今天 '+D.md(D.TODAY)+' '+D.wk(D.TODAY)+'，待审 <b>'+P.length+'</b> 条，今天 <b>'+away.length+'</b> 位老师不在岗'+(over?'，<b style="color:var(--hot)">'+over+'</b> 位逾期没销假':'')+'。</p>'+
    '<div class="kpis">'+
     '<a class="kpi warn" href="#list" data-go-st="pending"><span>待审核</span><b>'+P.length+'</b><small>请假 '+pq+' · 报送 '+(P.length-pq)+'</small></a>'+
     '<div class="kpi"><span>今天提交</span><b>'+today.length+'</b><small>截至 '+D.stamp().slice(11)+'</small></div>'+

@@ -1,4 +1,4 @@
-/* SELVANE 演示站：路由、渲染、购物车、询盘、结账。纯前端，不连后端。 */
+/* Brand A 演示站：路由、渲染、购物车、询盘、结账。纯前端，不连后端。 */
 (function(){
 var P = window.PRODUCTS, C = window.COLORS, M = window.MATERIALS, $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
 function load(k, d){ try { var v = localStorage.getItem('sv_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -51,7 +51,7 @@ function shell(route){
   var n = cartCount();
   $('#shell').innerHTML =
     '<div class="strip"><div class="wrap"><span>' + t('demoStrip') + '</span><a href="../">' + t('backCase') + '</a></div></div>' +
-    '<header class="hd"><div class="wrap"><a class="logo" href="#/" aria-label="Selvane home">' + LOGO + '<span><b>SELVANE</b><small>OUTDOOR LIVING</small></span></a>' +
+    '<header class="hd"><div class="wrap"><a class="logo" href="#/" aria-label="Brand A home">' + LOGO + '<span><b>BRAND A</b><small>OUTDOOR LIVING</small></span></a>' +
     '<nav class="nav" aria-label="Main">' + links('') + '</nav>' +
     '<div class="hd__r"><div class="lang" role="group" aria-label="Language">' + langs + '</div>' +
     '<a class="btn btn--sm btn--accent hd__quote" href="#/inquiry">' + t('getQuote') + '</a>' +
@@ -63,10 +63,10 @@ function shell(route){
 }
 function footer(){
   return '<footer class="ft"><div class="wrap"><div class="ft__g">' +
-    '<div><a class="logo" href="#/">' + LOGO + '<span><b>SELVANE</b><small>OUTDOOR LIVING</small></span></a><p>' + t('footAbout') + '</p></div>' +
+    '<div><a class="logo" href="#/">' + LOGO + '<span><b>BRAND A</b><small>OUTDOOR LIVING</small></span></a><p>' + t('footAbout') + '</p></div>' +
     '<div><h4>' + t('footLinks') + '</h4><ul><li><a href="#/products?cat=furniture">' + t('cat_furniture') + '</a></li><li><a href="#/products?cat=lighting">' + t('cat_lighting') + '</a></li><li><a href="#/products?cat=pet">' + t('cat_pet') + '</a></li><li><a href="#/factory">' + t('nav_factory') + '</a></li><li><a href="#/inquiry">' + t('nav_contact') + '</a></li></ul></div>' +
-    '<div><h4>' + t('footContact') + '</h4><ul class="contact"><li>' + I.pin + '<span>' + t('footAddr') + '</span></li><li>' + I.mail + '<span>sales@selvane.example</span></li><li>' + I.phone + '<span>+86 574 8800 6620 (WhatsApp)</span></li><li>' + I.clock + '<span>' + t('footHours') + '</span></li></ul></div>' +
-    '</div><div class="ft__b"><span>© 2026 Selvane Outdoor · ' + t('footNote') + '</span><span>' + t('demoStrip') + '</span></div></div></footer>';
+    '<div><h4>' + t('footContact') + '</h4><ul class="contact"><li>' + I.pin + '<span>' + t('footAddr') + '</span></li><li>' + I.mail + '<span>a@example.com</span></li><li>' + I.phone + '<span>+86 12345678 (WhatsApp)</span></li><li>' + I.clock + '<span>' + t('footHours') + '</span></li></ul></div>' +
+    '</div><div class="ft__b"><span>© 2026 Brand A Outdoor · ' + t('footNote') + '</span><span>' + t('demoStrip') + '</span></div></div></footer>';
 }
 
 /* ---------- cards ---------- */
@@ -258,7 +258,7 @@ function inquiry(params){
   if (params.cart) S.cart.forEach(function(l){ var s = byId(l.id).sku; if (S.inq.products.indexOf(s) < 0) S.inq.products.push(s); });
   if (params.cart && !S.inq.message) S.inq.message = S.cart.map(function(l){ var p = byId(l.id); return p.sku + ' · ' + cname(l.color) + ' × ' + l.qty + ' ' + unit(p); }).join('\n');
   var side = '<div class="inq__side"><div class="box"><h3>' + t('inqWhat') + '</h3><ul class="ticks">' + [1, 2, 3, 4].map(function(i){ return '<li>' + I.check + '<span>' + t('inqW' + i) + '</span></li>'; }).join('') + '</ul></div>' +
-    '<div class="box"><h3>' + t('inqOr') + '</h3><ul class="contact"><li>' + I.mail + '<span>sales@selvane.example</span></li><li>' + I.phone + '<span>+86 574 8800 6620 (WhatsApp)</span></li><li>' + I.clock + '<span>' + t('footHours') + '</span></li><li>' + I.pin + '<span>' + t('footAddr') + '</span></li></ul></div></div>';
+    '<div class="box"><h3>' + t('inqOr') + '</h3><ul class="contact"><li>' + I.mail + '<span>a@example.com</span></li><li>' + I.phone + '<span>+86 12345678 (WhatsApp)</span></li><li>' + I.clock + '<span>' + t('footHours') + '</span></li><li>' + I.pin + '<span>' + t('footAddr') + '</span></li></ul></div></div>';
   var main;
   if (S.inqDone) {
     var d = S.inqDone;
@@ -411,7 +411,7 @@ function parse(){
 }
 var lastPath = null;
 function render(keepScroll){
-  var r = parse(), path = r.path, parts = path.split('/'), html, bind, title = 'Selvane Outdoor';
+  var r = parse(), path = r.path, parts = path.split('/'), html, bind, title = 'Brand A Outdoor';
   if (lastPath !== null && lastPath.split('/')[0] === 'inquiry' && parts[0] !== 'inquiry') S.inqDone = null;
   if (parts[0] === 'products') { html = products(r.params); bind = bindProducts; title = t('prodTitle'); }
   else if (parts[0] === 'product') { html = detail(parts[1]); bind = bindDetail; var p = byId(parts[1]); if (p) title = L(p.name); }
@@ -420,11 +420,11 @@ function render(keepScroll){
   else if (parts[0] === 'checkout') { html = checkout(); bind = bindCheckout; title = t('checkout'); }
   else if (parts[0] === 'order') { html = order(); title = t('orderTitle'); }
   else if (parts[0] === 'factory') { html = factory(); title = t('nav_factory'); }
-  else { html = home(); title = 'Selvane Outdoor · ' + t('heroTitle'); }
+  else { html = home(); title = 'Brand A Outdoor · ' + t('heroTitle'); }
   var y = window.scrollY;
   shell(path);
   $('#app').innerHTML = html + footer();
-  document.title = title + (parts[0] && parts[0] !== '' ? ' · Selvane Outdoor' : '');
+  document.title = title + (parts[0] && parts[0] !== '' ? ' · Brand A Outdoor' : '');
   if (bind) bind();
   window.scrollTo(0, keepScroll ? y : 0);
   lastPath = path;
@@ -465,7 +465,7 @@ document.addEventListener('click', function(e){
   if (d.act === 'inq-again') { S.inqDone = null; render(false); return; }
   if (d.pay) { S.co.pay = d.pay; $('#pays').classList.remove('err'); drawPay(); return; }
   if (d.act === 'fill') {
-    var demo = {email: 'emma.carter@example.com', phone: '+1 310 555 0148', name: 'Emma Carter', company: 'Harbour Home Goods LLC', country: 'US', street: '2150 Harbor Plaza Dr, Suite 4', city: 'Long Beach', state: 'CA', zip: '90802'};
+    var demo = {email: 'b@example.com', phone: '+1 12345679', name: 'Xiaoming', company: 'Company B', country: 'US', street: 'Location B', city: 'Long Beach', state: 'CA', zip: '12345'};
     for (var k in demo) { S.co[k] = demo[k]; var inp = $('#coForm [name=' + k + ']'); if (inp) { inp.value = demo[k]; var w = inp.closest('.f'); if (w) w.classList.remove('err'); } }
     S.co.ship = null; drawShip(); return;
   }

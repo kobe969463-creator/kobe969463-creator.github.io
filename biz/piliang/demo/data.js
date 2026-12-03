@@ -3,9 +3,9 @@
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   var SHOPS = [
-    { id: 'tb', plat: '淘宝', name: '禾木家居旗舰店', short: '淘', color: '#ff5000', max: 30 },
-    { id: 'pdd', plat: '拼多多', name: '禾木好物馆', short: '拼', color: '#e02e24', max: 30 },
-    { id: 'dy', plat: '抖店', name: '禾木生活官方店', short: '抖', color: '#1d1d1f', max: 30 }
+    { id: 'tb', plat: '淘宝', name: 'A 店', short: '淘', color: '#ff5000', max: 30 },
+    { id: 'pdd', plat: '拼多多', name: 'A 店', short: '拼', color: '#e02e24', max: 30 },
+    { id: 'dy', plat: '抖店', name: 'A 店', short: '抖', color: '#1d1d1f', max: 30 }
   ];
 
   // [标题, 类目, 价格, 库存, 特殊情况]
@@ -81,9 +81,9 @@
   function digits(n) { var s = String(ri(1, 9)); while (s.length < n) s += ri(0, 9); return s; }
   function dt(day, h, m, s) { return '2026-11-' + pad(day) + ' ' + pad(h) + ':' + pad(m) + ':' + pad(s == null ? ri(0, 59) : s); }
   function money(x) { return Math.round(x * 100) / 100; }
-  var SUR = '王李张刘陈杨黄赵吴周徐孙马朱胡郭何林罗高郑梁谢宋唐许韩冯邓曹彭曾萧田董潘袁蔡蒋余于杜叶程魏苏吕丁任沈'.split('');
+  var SUR = '小明 小红 小刚 小李 小王 小张 小芳 小华 小军 小丽 小强 小美 小东 小林 小雪 小杰 小雨 小龙 小燕 小峰 小婷 小斌 小静 小磊 小敏 小涛 小慧 小鹏 小琳 小宇 小兰 小飞 小娟 小勇 小霞 小亮 小薇 小超 小玲 小波'.split(' ');
   var CITY = ['杭州市', '广州市', '成都市', '武汉市', '南京市', '西安市', '长沙市', '苏州市', '郑州市', '合肥市', '青岛市', '厦门市', '昆明市', '沈阳市', '福州市', '东莞市', '宁波市', '济南市'];
-  var CARR = [['中通快递', '7831', 14], ['圆通速递', 'YT', 13], ['韵达快递', '4330', 13]];
+  var CARR = [['B 快递', '7831', 14], ['C 快递', 'CT', 13], ['D 快递', '4330', 13]];
   var sale = GOODS.filter(function (g) { return g.price < 160; });
 
   function shortName(t) { return t.split(' ')[0]; }
@@ -97,7 +97,7 @@
     var c = pick(CARR);
     var o = {
       plat: plat, day: day, time: dt(day, h, m), items: items, amt: amt,
-      buyer: pick(['t', 'j', 'x', 'm', 'h', 'z', 'a', 'l']) + '**' + ri(1, 9), recv: pick(SUR) + '**', city: pick(CITY),
+      buyer: pick(['xiaoming', 'xiaohong', 'xiaogang', 'xiaoli', 'xiaowang', 'xiaozhang', 'xiaofang', 'xiaohua']) + '_' + ri(1, 9), recv: pick(SUR), city: pick(CITY),
       carrier: c[0], waybill: c[1] + digits(c[2] - c[1].length), refund: false, ship: true
     };
     if (plat === 'tb') o.oid = '41' + digits(17);

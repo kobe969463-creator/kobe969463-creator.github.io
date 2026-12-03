@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>栖木整装 · 案例库后台</title>
+<title>A 公司 · 案例库后台</title>
 <meta name="theme-color" content="#1f1d1a">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -227,7 +227,7 @@ tr.bad td{background:#fdf6f4}
 <body>
 <div class="layout">
   <aside class="side">
-    <div class="side__brand"><span class="side__logo" id="logo">栖</span><div><b id="brand">栖木整装</b><small>案例库后台</small></div></div>
+    <div class="side__brand"><span class="side__logo" id="logo">A</span><div><b id="brand">A 公司</b><small>案例库后台</small></div></div>
     <nav class="nav" id="nav">
       <a href="#dash" data-p="dash"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 16.5h14M5.5 13.5v-4M10 13.5v-8M14.5 13.5v-6" stroke-linecap="round"/></svg>概览</a>
       <a href="#cases" data-p="cases"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>案例管理</a>
@@ -252,7 +252,7 @@ var $=function(id){return document.getElementById(id)};
 var S={page:'dash',cq:'',ccat:'',cstyle:'',cst:'',sel:{},lst:'all',lkind:'',ltime:'',lq:'',pool:[],rows:null,file:'',mode:'update',impSt:'on',lastImport:null};
 var PHC={'现代简约':'#8d939a,#5c636b','奶油风':'#e0cdb5,#bfa384','原木风':'#c9a77f,#8f6b47','北欧':'#b9c3c0,#7e8f8a','轻奢':'#857766,#3e3730','美式':'#a99a86,#6d5f4f','复古混搭':'#a0664a,#5b3a2b'};
 var ROOMS=['客厅','餐厅','主卧','次卧','儿童房','厨房','卫生间','书房','玄关','阳台','楼梯','实景'];
-var OWNERS=['小林','小周','小许'];
+var OWNERS=['小张','小芳','小华'];
 var SWC={oak:'#d4b083',walnut:'#6b4a33',concrete:'#a8a59f',cream:'#efe4d4',latte:'#ceb597',white:'#f7f4ef',olive:'#7d8466',charcoal:'#34322f',marble:'#e9e6e0',blackmarble:'#2b2924',gold:'#d2b47c',black:'#1f1f1f',gun:'#55555a',linen:'#ddd0ba',rattan:'#bf9960',terrazzo:'#ddd7cc'};
 function toast(t){var el=$('toast');el.textContent=t;el.classList.add('in');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('in')},2200)}
 function save(msg){if(!H.save(db)){toast('浏览器存储满了，先删几张上传的图');return false}if(msg)toast(msg);return true}
@@ -264,7 +264,7 @@ function opt(list,v,blank){return (blank!=null?'<option value="">'+blank+'</opti
 function newCount(){return db.leads.filter(function(l){return l.status==='new'}).length}
 function chrome(){var n=newCount(),b=$('newN');b.hidden=!n;b.textContent=n;$('brand').textContent=db.cfg.brand;$('logo').textContent=db.cfg.brand.charAt(0);
   [].forEach.call(document.querySelectorAll('#nav a'),function(a){a.classList.toggle('on',a.getAttribute('data-p')===S.page)})}
-function top(t,sub,right){return '<div class="top"><div><h1>'+t+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div><div class="top__r">'+(right||'')+'<span class="user"><i>林</i>林悦 · 管理员</span></div></div>'}
+function top(t,sub,right){return '<div class="top"><div><h1>'+t+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div><div class="top__r">'+(right||'')+'<span class="user"><i>红</i>小红 · 管理员</span></div></div>'}
 
 /* ---------- 概览 ---------- */
 function dash(){
@@ -362,7 +362,7 @@ function compress(file){return new Promise(function(ok){var fr=new FileReader();
 function compressAll(files){return Promise.all(files.filter(function(f){return /^image\//.test(f.type)||/\.(jpe?g|png|webp|gif)$/i.test(f.name)}).map(compress)).then(function(r){return r.filter(Boolean)})}
 
 /* ---------- 批量导入 ---------- */
-var COLS=[['code','编号',12,'QM-2501'],['title','案例名称',30,'奶油色的三口之家'],['cat','分类',12,'新房整装'],['style','风格',10,'奶油风'],['layout','户型',10,'三居'],['layoutDesc','几室几厅',14,'三室两厅两卫'],['area','面积(㎡)',10,118],['budget','参考总价(万元)',14,21.5],['community','小区',12,'金桂园'],['district','区域',10,'相城区'],['designer','设计师',10,'林悦'],['duration','工期(天)',10,72],['done','完工年月',10,'2026-11'],['desc','设计说明',40,'大面积暖白，转角做成圆弧，收纳都藏进墙里。'],['hl','亮点(用；隔开)',30,'弧形门洞；猫爬架嵌进墙里；全屋暖光'],['images','图片文件名(用；隔开)',30,'QM-2501-客厅.jpg；QM-2501-主卧.jpg'],['status','状态(上架/下架)',14,'上架']];
+var COLS=[['code','编号',12,'QM-2501'],['title','案例名称',30,'奶油色的三口之家'],['cat','分类',12,'新房整装'],['style','风格',10,'奶油风'],['layout','户型',10,'三居'],['layoutDesc','几室几厅',14,'三室两厅两卫'],['area','面积(㎡)',10,118],['budget','参考总价(万元)',14,21.5],['community','小区',12,'地点 E'],['district','区域',10,''],['designer','设计师',10,'小红'],['duration','工期(天)',10,72],['done','完工年月',10,'2026-11'],['desc','设计说明',40,'大面积暖白，转角做成圆弧，收纳都藏进墙里。'],['hl','亮点(用；隔开)',30,'弧形门洞；猫爬架嵌进墙里；全屋暖光'],['images','图片文件名(用；隔开)',30,'QM-2501-客厅.jpg；QM-2501-主卧.jpg'],['status','状态(上架/下架)',14,'上架']];
 var ALIAS={code:['编号','案例编号'],title:['案例名称','名称','标题','案例标题'],cat:['分类','类别'],style:['风格'],layout:['户型'],layoutDesc:['几室几厅','户型说明','房型'],area:['面积','面积(㎡)','面积（㎡）','面积㎡'],budget:['参考总价','预算','总价','参考总价(万元)','参考总价（万元）','预算(万)'],community:['小区','楼盘'],district:['区域','区'],designer:['设计师'],duration:['工期','工期(天)','工期（天）'],done:['完工年月','完工','完工时间'],desc:['设计说明','说明','描述'],hl:['亮点','亮点(用；隔开)'],images:['图片文件名','图片','图片(用；隔开)','图片文件名(用；隔开)'],status:['状态','状态(上架/下架)']};
 function norm(s){return String(s||'').replace(/\s/g,'').replace(/（/g,'(').replace(/）/g,')')}
 function template(sample){
@@ -372,14 +372,14 @@ function template(sample){
   return H.xlsx([{name:'案例',rows:rows,widths:COLS.map(function(c){return c[2]})},{name:'填写说明',rows:help,widths:[16,80]}]);
 }
 function sampleRows(){
-  var base=[['QM-2501','奶油色的三口之家','新房整装','奶油风','三居','三室两厅两卫',118,21.5,'金桂园','相城区','林悦',72,'2026-11','大面积暖白，转角做成圆弧，收纳都藏进墙里。','弧形门洞；猫爬架嵌进墙里；全屋暖光','QM-2501-客厅.jpg；QM-2501-主卧.jpg；QM-2501-厨房.jpg','上架'],
-    ['QM-2502','40 年老房的第二次生命','老房翻新','原木风','两居','两室一厅一卫',76,14.2,'梧桐里','姑苏区','周慕白',85,'2026-10','保留了老房的木窗，墙面重新做了保温和找平。','老木窗修复；全屋水电重走；卫生间干湿分离','QM-2502-客厅.jpg；QM-2502-卫生间.jpg','上架'],
-    ['QM-2503','程序员的极简一居','小户型','现代简约','一居','一室一厅一卫',45,7.6,'绿洲公寓','工业园区','陈一凡',42,'2026-11','整面墙的书桌和收纳，灯光能切换工作和休息两种模式。','整墙书桌；投影代替电视；隐形床','','上架'],
-    ['QM-2504','给父母的无障碍两居','老房翻新','北欧','两居','两室一厅一卫',68,12.8,'南苑新村','姑苏区','许诺',66,'2026-09','全屋没有门槛，卫生间加了扶手和坐浴凳，夜里有感应灯。','全屋无门槛；卫生间扶手；感应夜灯','QM-2504-客厅.jpg','上架'],
-    ['QM-2505','湖景大平层','大平层 · 别墅','轻奢','四居及以上','四室两厅三卫',176,52,'澜岸','高新区','陈一凡',118,'2026-08','客厅和餐厅打通，留了一整面落地窗对着湖。','岩板电视墙；隐藏式空调；会客厅独立','QM-2505-客厅.jpg；QM-2505-餐厅.jpg；QM-2505-主卧.jpg','上架'],
-    ['QM-2506','只换软装的客厅改造','局部改造','复古混搭','三居','三室两厅一卫',102,3.8,'翡翠湾','吴江区','许诺',12,'2026-11','不拆不砸，换了墙漆、窗帘、地毯和灯。','墙面刷成墨绿；中古单椅；藤编灯','','下架'],
-    ['QM-2507','带花园的叠墅','大平层 · 别墅','美式','复式 / 别墅','四室三厅三卫',232,78,'白鹭湾','相城区','沈清',145,'2026-07','一层会客，二层家庭厅，三层主卧套间带衣帽间。','护墙板到顶；花园阳光房；主卧套间','QM-2507-客厅.jpg；QM-2507-楼梯.jpg','上架'],
-    ['QM-2508','','新房整装','侘寂风','三居','三室两厅一卫','约110','二十万','景和苑','吴中区','顾言',70,'2026-10','','','','上架']];
+  var base=[['QM-2501','奶油色的三口之家','新房整装','奶油风','三居','三室两厅两卫',118,21.5,'地点 E','','小红',72,'2026-11','大面积暖白，转角做成圆弧，收纳都藏进墙里。','弧形门洞；猫爬架嵌进墙里；全屋暖光','QM-2501-客厅.jpg；QM-2501-主卧.jpg；QM-2501-厨房.jpg','上架'],
+    ['QM-2502','40 年老房的第二次生命','老房翻新','原木风','两居','两室一厅一卫',76,14.2,'地点 M','','小刚',85,'2026-10','保留了老房的木窗，墙面重新做了保温和找平。','老木窗修复；全屋水电重走；卫生间干湿分离','QM-2502-客厅.jpg；QM-2502-卫生间.jpg','上架'],
+    ['QM-2503','程序员的极简一居','小户型','现代简约','一居','一室一厅一卫',45,7.6,'地点 Z','','小明',42,'2026-11','整面墙的书桌和收纳，灯光能切换工作和休息两种模式。','整墙书桌；投影代替电视；隐形床','','上架'],
+    ['QM-2504','给父母的无障碍两居','老房翻新','北欧','两居','两室一厅一卫',68,12.8,'地点 S','','小李',66,'2026-09','全屋没有门槛，卫生间加了扶手和坐浴凳，夜里有感应灯。','全屋无门槛；卫生间扶手；感应夜灯','QM-2504-客厅.jpg','上架'],
+    ['QM-2505','湖景大平层','大平层 · 别墅','轻奢','四居及以上','四室两厅三卫',176,52,'地点 X','','小明',118,'2026-08','客厅和餐厅打通，留了一整面落地窗对着湖。','岩板电视墙；隐藏式空调；会客厅独立','QM-2505-客厅.jpg；QM-2505-餐厅.jpg；QM-2505-主卧.jpg','上架'],
+    ['QM-2506','只换软装的客厅改造','局部改造','复古混搭','三居','三室两厅一卫',102,3.8,'地点 AH','','小李',12,'2026-11','不拆不砸，换了墙漆、窗帘、地毯和灯。','墙面刷成墨绿；中古单椅；藤编灯','','下架'],
+    ['QM-2507','带花园的叠墅','大平层 · 别墅','美式','复式 / 别墅','四室三厅三卫',232,78,'地点 Q','','小王',145,'2026-07','一层会客，二层家庭厅，三层主卧套间带衣帽间。','护墙板到顶；花园阳光房；主卧套间','QM-2507-客厅.jpg；QM-2507-楼梯.jpg','上架'],
+    ['QM-2508','','新房整装','侘寂风','三居','三室两厅一卫','约110','二十万','地点 V','','小军',70,'2026-10','','','','上架']];
   return base;
 }
 function parseRows(rows){

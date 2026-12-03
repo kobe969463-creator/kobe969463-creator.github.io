@@ -1,4 +1,4 @@
-/* SELVANE 演示站：文案（EN / 中文 / ES）和产品数据。品牌、公司、数据都是编的。 */
+/* Brand A 演示站：文案（EN / 中文 / ES）和产品数据。品牌、公司、数据都是编的。 */
 window.I18N = {
 en: {
   demoStrip: 'Demo website by Rick · brand, products and figures are fictional',
@@ -36,8 +36,8 @@ en: {
   marketsTitle: 'Shipping to 60+ countries',
   ctaTitle: 'Tell us what you need', ctaSub: 'Send your item list or a photo. A sales engineer will reply within 24 hours with prices and lead time.',
   ctaBtn: 'Send an inquiry',
-  footAbout: 'Ningbo Selvane Outdoor Products Co., Ltd. — manufacturer of outdoor furniture, solar lighting and pet products.',
-  footAddr: 'No. 88 Xingye Road, Yinzhou District, Ningbo, Zhejiang, China',
+  footAbout: 'Company A — manufacturer of outdoor furniture, solar lighting and pet products.',
+  footAddr: 'Ningbo · Location A, China',
   footLinks: 'Quick links', footContact: 'Contact', footHours: 'Mon–Sat 8:30–18:00 (GMT+8)',
   footNote: 'Demo site · fictional company',
   // products
@@ -96,7 +96,7 @@ en: {
   next: 'What happens next', n1: 'Order received', n2: 'Proforma invoice & payment', n3: 'Production & QC', n4: 'Shipped with tracking',
   orderNone: 'No recent order found.',
   // factory page
-  aboutTitle: 'About Selvane', aboutSub: 'A family-run manufacturer in Ningbo that grew from one rattan workshop to three product lines.',
+  aboutTitle: 'About Brand A', aboutSub: 'A family-run manufacturer in Ningbo that grew from one rattan workshop to three product lines.',
   aboutP1: 'We started in 2009 weaving PE rattan chairs for European garden centers. Today 420 people work across weaving, welding, powder coating, LED assembly and sewing in our 36,000 m² plant.',
   aboutP2: 'Most of our buyers are importers, retail chains, hotel projects and online sellers. We help them develop exclusive designs and ship mixed containers.',
   timeline: 'Milestones',
@@ -141,8 +141,8 @@ zh: {
   marketsTitle: '出口 60 多个国家',
   ctaTitle: '告诉我们你要什么', ctaSub: '发产品清单或一张图片，业务工程师 24 小时内回复价格和交期。',
   ctaBtn: '发送询盘',
-  footAbout: '宁波赛尔万户外用品有限公司 —— 户外家具、太阳能灯具、宠物用品生产商。',
-  footAddr: '中国浙江省宁波市鄞州区兴业路 88 号',
+  footAbout: 'A 公司 —— 户外家具、太阳能灯具、宠物用品生产商。',
+  footAddr: '宁波 · 地点 A',
   footLinks: '快速链接', footContact: '联系方式', footHours: '周一至周六 8:30–18:00（北京时间）',
   footNote: '演示网站 · 虚构公司',
   prodTitle: '产品', search: '搜索产品名称或型号', filters: '筛选', clear: '清空', apply: '查看 {n} 个产品',
@@ -194,7 +194,7 @@ zh: {
   orderItems: '商品', shipTo: '收货地址', payWith: '付款', method: '方式',
   next: '接下来', n1: '收到订单', n2: '形式发票 & 付款', n3: '生产 & 质检', n4: '发货、给运单号',
   orderNone: '没有找到最近的订单。',
-  aboutTitle: '关于赛尔万', aboutSub: '一家宁波的家族工厂，从一间藤编作坊做到三条产品线。',
+  aboutTitle: '关于 A 品牌', aboutSub: '一家宁波的家族工厂，从一间藤编作坊做到三条产品线。',
   aboutP1: '2009 年我们从给欧洲园艺中心编 PE 藤椅起步。现在 420 名员工分在编藤、焊接、喷粉、LED 组装、缝纫几个车间，厂房 36,000 平米。',
   aboutP2: '买家大多是进口商、零售连锁、酒店项目和电商卖家。我们帮他们开发独家款式，也能拼柜出货。',
   timeline: '发展历程',
@@ -239,8 +239,8 @@ es: {
   marketsTitle: 'Enviamos a más de 60 países',
   ctaTitle: 'Cuéntanos qué necesitas', ctaSub: 'Envía tu lista o una foto. Un ingeniero comercial responde en 24 horas con precios y plazos.',
   ctaBtn: 'Enviar consulta',
-  footAbout: 'Ningbo Selvane Outdoor Products Co., Ltd. — fabricante de muebles de exterior, iluminación solar y productos para mascotas.',
-  footAddr: 'No. 88 Xingye Road, distrito de Yinzhou, Ningbo, Zhejiang, China',
+  footAbout: 'Company A — fabricante de muebles de exterior, iluminación solar y productos para mascotas.',
+  footAddr: 'Ningbo · Location A, China',
   footLinks: 'Enlaces', footContact: 'Contacto', footHours: 'Lun–sáb 8:30–18:00 (GMT+8)',
   footNote: 'Sitio de demostración · empresa ficticia',
   prodTitle: 'Productos', search: 'Buscar producto o modelo', filters: 'Filtros', clear: 'Borrar', apply: 'Ver {n} productos',
@@ -292,7 +292,7 @@ es: {
   orderItems: 'Artículos', shipTo: 'Enviar a', payWith: 'Pago', method: 'Método',
   next: 'Próximos pasos', n1: 'Pedido recibido', n2: 'Proforma y pago', n3: 'Producción y control', n4: 'Enviado con seguimiento',
   orderNone: 'No hay pedidos recientes.',
-  aboutTitle: 'Sobre Selvane', aboutSub: 'Un fabricante familiar de Ningbo que pasó de un taller de ratán a tres líneas de producto.',
+  aboutTitle: 'Sobre Brand A', aboutSub: 'Un fabricante familiar de Ningbo que pasó de un taller de ratán a tres líneas de producto.',
   aboutP1: 'Empezamos en 2009 tejiendo sillas de ratán PE para centros de jardinería europeos. Hoy 420 personas trabajan en tejido, soldadura, pintura, montaje LED y costura en 36.000 m².',
   aboutP2: 'La mayoría de clientes son importadores, cadenas, proyectos hoteleros y vendedores online. Les ayudamos a desarrollar diseños exclusivos y enviar contenedores mixtos.',
   timeline: 'Trayectoria',
@@ -475,8 +475,8 @@ window.SHIP = {
   sea:{days:[25,40], cbm:{na:118,eu:96,oc:104,me:88,la:142,as:62,af:150}, min:220},
 };
 window.SHOWS = [
- ['Canton Fair · Phase 2','Guangzhou','2026-04-23','13.1 G08'],
- ['spoga+gafa','Cologne','2026-06-14','Hall 9 · C041'],
- ['National Hardware Show','Las Vegas','2026-03-17','W-1847'],
- ['Global Pet Expo','Orlando','2026-03-25','3417'],
+ ['Trade Show A','Guangzhou','2026-04-23','13.1 G08'],
+ ['Trade Show B','Cologne','2026-06-14','Hall 9 · C041'],
+ ['Trade Show C','Las Vegas','2026-03-17','W-1847'],
+ ['Trade Show D','Orlando','2026-03-25','3417'],
 ];
