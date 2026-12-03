@@ -3,7 +3,7 @@
    只用老浏览器也认的写法：不用 :has()、嵌套、容器查询、inset、aspect-ratio、flex gap。 */
 .rk-bar{position:relative;z-index:5;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
   box-sizing:border-box;width:100%;height:44px;margin:0;padding:0 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));
-  background:#06082f;color:#f4f4f7;border-bottom:1px solid rgba(255,255,255,.12);
+  background:#0a1430;color:#f4f4f7;border-bottom:1px solid rgba(255,255,255,.12);
   font:500 14px/1 'General Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;
   letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 .rk-bar *{box-sizing:border-box}
@@ -28,7 +28,7 @@ html.rk-app .rk-bar{position:absolute;top:0;left:0;right:0}
   font:500 15px/1.5 'General Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:0;text-align:left}
 main .rk-next{padding:0;max-width:none}
 .rk-next a{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
-  padding:20px 20px 20px 22px;border-radius:14px;background:#06082f;color:#f4f4f7;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  padding:20px 20px 20px 22px;border-radius:14px;background:#0a1430;color:#f4f4f7;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .rk-next__txt{display:block;min-width:0;padding-right:16px}
 .rk-next__title{display:block;font-size:18px;font-weight:600;line-height:1.35;color:#fff}
 .rk-next__sub{display:block;margin-top:4px;font-size:14px;color:#b4b6cc}

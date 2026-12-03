@@ -1,235 +1,179 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>批发下单 App + 后台 · 恒顺日化 · 智启代码</title>
-<meta name="description" content="批发客户在手机上看价下单、传付款截图；仓库在后台确认收款、备货拍照、发货；老板看每个仓、每个业务员卖了多少。">
-<meta property="og:title" content="批发下单 App + 后台案例">
-<meta property="og:description" content="批发客户在手机上看价下单、传付款截图；仓库在后台确认收款、备货拍照、发货；老板看每个仓、每个业务员卖了多少。">
-<meta property="og:image" content="poster.jpg">
-<meta name="theme-color" content="#06082f">
-<link rel="icon" href="/favicon.png">
-<link rel="preload" href="rec.mp4" as="video" type="video/mp4">
-<style>
-@font-face{font-family:'General Sans';font-weight:500;font-display:swap;src:url(/fonts/general-sans-500.woff2) format('woff2')}
-@font-face{font-family:'General Sans';font-weight:600;font-display:swap;src:url(/fonts/general-sans-600.woff2) format('woff2')}
-:root{
-  --paper:#fff;--ink:#1c1d20;--muted:#5f6368;--line:rgba(28,29,32,.12);
-  --navy:#06082f;--navy-2:#11154a;--on-navy:#f4f4f7;--on-navy-muted:#b4b6cc;
-  --font:'General Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);--gut:20px;color-scheme:light}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,p,ul,figure{margin:0}ul{padding:0;list-style:none}
-img,video{display:block;max-width:100%}
-:focus-visible{outline:2px solid #3f5cf3;outline-offset:3px;border-radius:6px}
-.contact{margin-top:56px}
-.contact p.contact__lead{color:var(--muted);font-size:15px;margin-bottom:16px}
-.wx{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:420px;padding:6px 6px 6px 20px;border:1.5px solid var(--navy);border-radius:999px;font-size:17px;font-weight:500}
-.wx [data-copy-text]{-webkit-user-select:text;user-select:text}
-.wx__btn{flex:none;min-width:5em;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:500 15px/1 var(--font);cursor:pointer;transition:background-color .25s}
-.wx__btn.is-copied{background:#1f8a4c}
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>批发下单 App + 后台 · 案例 · 智启代码</title><meta name="description" content="批发客户在手机上看价下单、传付款截图；仓库在后台确认收款、备货拍照、发货；老板看每个仓、每个业务员卖了多少。"><meta name="keywords" content="管理系统定制, App开发, 网站建设, 小程序定制开发, 进销存系统, 软件定制开发, 外贸独立站, 智启代码"><meta name="theme-color" content="#0A1430"><meta name="site-bar" content="off"><link rel="canonical" href="https://zhiqicode.com/biz/pifa/"><link rel="alternate" hreflang="zh-CN" href="https://zhiqicode.com/biz/pifa/"><link rel="alternate" hreflang="en" href="https://zhiqicode.com/en/biz/pifa/"><link rel="alternate" hreflang="x-default" href="https://zhiqicode.com/biz/pifa/"><meta property="og:title" content="批发下单 App + 后台 · 案例 · 智启代码"><meta property="og:description" content="批发客户在手机上看价下单、传付款截图；仓库在后台确认收款、备货拍照、发货；老板看每个仓、每个业务员卖了多少。"><meta property="og:type" content="website"><meta property="og:url" content="https://zhiqicode.com/biz/pifa/"><meta property="og:site_name" content="智启代码"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://zhiqicode.com/biz/pifa/poster.jpg"><link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/brand/favicon-64.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png"><link rel="preload" href="/fonts/zq/hei-400-aa5503efa1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/zq/hei-700-8da8c1cdc8.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'ZQ Hei O2';font-weight:400;font-style:normal;font-display:swap;src:url('/fonts/zq/hei-400-aa5503efa1.woff2') format('woff2')}@font-face{font-family:'ZQ Hei O2';font-weight:700;font-style:normal;font-display:swap;src:url('/fonts/zq/hei-700-8da8c1cdc8.woff2') format('woff2')}</style><link rel="stylesheet" href="/assets/about.C4kO6mq_.css"></head> <body class="o2 pg-pifa"> <a class="skip" href="#main">跳到正文</a>  <div class="night pg-night"> <header class="nav nav-d"><div class="w nav-in"> <a class="logo" href="/" aria-label="智启代码 首页"><img src="/img/brand/logo-white.svg" alt="智启代码" width="150" height="34"></a> <nav class="links" id="menu" aria-label="主导航"> <a href="/">首页</a><a href="/work/" class="on" aria-current="page">案例</a><a href="/handover/">交付与售后</a><a href="/about/">关于我们</a><a href="/blog/">博客</a> <a class="lang-m" href="/en/biz/pifa/" hreflang="en" lang="en" data-lang-sw><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.371c0 4.418 -2.239 6.629 -5 6.629" /> <path d="M4 6.371h7" /> <path d="M5 9c0 2.144 2.252 3.908 6 4" /> <path d="M12 20l4 -9l4 9" /> <path d="M19.1 18h-6.2" /> <path d="M6.694 3l.793 .582" /></svg>English</a> </nav> <a class="lang-sw" href="/en/biz/pifa/" hreflang="en" lang="en" aria-label="Switch to English" data-lang-sw>EN</a> <a class="btn btn-pri btn-sm nav-cta" href="#contact" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10c3.038 0 5.5 2.015 5.5 4.5c0 1.397 -.778 2.645 -2 3.47l0 2.03l-1.964 -1.178a6.649 6.649 0 0 1 -1.536 .178c-3.038 0 -5.5 -2.015 -5.5 -4.5s2.462 -4.5 5.5 -4.5" /> <path d="M11.197 15.698c-.69 .196 -1.43 .302 -2.197 .302a8.008 8.008 0 0 1 -2.612 -.432l-2.388 1.432v-2.801c-1.237 -1.082 -2 -2.564 -2 -4.199c0 -3.314 3.134 -6 7 -6c3.782 0 6.863 2.57 7 5.785l0 .233" /> <path d="M10 8h.01" /> <path d="M7 8h.01" /> <path d="M15 14h.01" /> <path d="M18 14h.01" /></svg>加微信聊需求</a> <button class="menu-b" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu"><svg class="ic m-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0" /> <path d="M4 12l16 0" /> <path d="M4 18l16 0" /></svg><svg class="ic m-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button> </div></header> <section class="pg-hero pd-hero"><div class="w pd-in"> <div class="pd-t"> <nav class="crumb" aria-label="当前位置"><a href="/">首页</a><svg class="ic sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6" /></svg><a href="/work/">案例</a><svg class="ic sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6" /></svg><span aria-current="page">批发下单 App + 后台</span></nav> <div class="pd-tags"><span class="tag">真实项目 · 批发</span><span class="demo-l">照真单重做的演示</span></div> <h1 class="pg-t">批发下单 App + 电脑后台</h1> <p class="pg-lead">批发客户在手机上看价下单、传付款截图；仓库在后台确认收款、备货拍照、发货；老板看每个仓、每个业务员卖了多少。</p> <p class="pd-note"><b>说明</b><span>给一家海外批发公司做过。这页是照那单重做的演示：公司名（演示里叫「恒顺日化批发」）、商品和数据都换过，随便点。</span></p> <p class="fits"><b>适合</b><span>日化、酒水饮料、粮油副食、五金建材、文具玩具这类有几个仓、给小店供货的批发公司</span></p> <div class="acts"> <a class="btn btn-pri" href="/biz/pifa/app/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8l-13 -8" /></svg>自己点一下试试</a> <a class="btn btn-sec" href="/biz/pifa/admin/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10" /> <path d="M7 20h10" /> <path d="M9 16v4" /> <path d="M15 16v4" /></svg>看后台</a> </div>  </div> <figure class="pd-v"> <div class="ph pd-ph"> <video data-rec src="/biz/pifa/rec.mp4" poster="/biz/pifa/poster.jpg" autoplay muted loop playsinline webkit-playsinline x5-playsinline preload="metadata" aria-label="录屏：客户下单，后台确认收款发货，客户那边状态跟着变"></video> <button class="pd-play" type="button" aria-label="播放录屏"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8l-13 -8" /></svg></button> </div> <figcaption>录屏 33 秒 · 客户下单 → 仓库确认收款、发货 → 客户签收</figcaption> </figure> </div></section> </div> <main id="main" tabindex="-1"> <section class="sec" id="shots"><div class="w"> <div class="sh-h"><h2 class="h2">几个关键页面</h2><span class="hint">左右滑 · 6 张</span></div> <div class="strip"> <figure class="sp"><div class="ph"><img src="/biz/pifa/shots/01.webp" alt="进货页" width="500" height="1083" loading="lazy"></div><figcaption><b>进货页</b>只看到自己那个仓有货的商品、自己那个区的价，特价、买几送一直接标在图上</figcaption></figure><figure class="sp"><div class="ph"><img src="/biz/pifa/shots/02.webp" alt="进货单" width="500" height="1083" loading="lazy"></div><figcaption><b>进货单</b>特价、客户固定折扣、满额送赠品，下单前自动算好</figcaption></figure><figure class="sp"><div class="ph"><img src="/biz/pifa/shots/03.webp" alt="订单进度" width="500" height="1083" loading="lazy"></div><figcaption><b>订单进度</b>确认收款 → 备货 → 发货 → 签收，备货照片和物流单号都看得到</figcaption></figure> <figure class="sw"><div class="shot"><div class="bw-bar"><i></i><i></i><i></i></div><img src="/biz/pifa/shots/04.webp" alt="后台 · 订单" width="880" height="550" loading="lazy"></div><figcaption><b>后台 · 订单</b>仓库员看付款截图确认收款，传备货照片、填单号发货</figcaption></figure><figure class="sw"><div class="shot"><div class="bw-bar"><i></i><i></i><i></i></div><img src="/biz/pifa/shots/05.webp" alt="后台 · 商品库存" width="880" height="550" loading="lazy"></div><figcaption><b>后台 · 商品库存</b>3 个仓各填各的价和库存，哪个仓卖到 0 那个仓自动下架</figcaption></figure><figure class="sw"><div class="shot"><div class="bw-bar"><i></i><i></i><i></i></div><img src="/biz/pifa/shots/06.webp" alt="后台 · 销售统计" width="880" height="550" loading="lazy"></div><figcaption><b>后台 · 销售统计</b>按天、按仓、按业务员、按商品看，提成和压货一起算</figcaption></figure> </div> </div></section> <section class="sec sec-s"><div class="w ctx"> <div class="ctx-a"><h2 class="h3x">什么行业</h2><p>真客户是一家海外批发公司，3 个分店各有自己的仓库、业务员和价格。这个演示把它换成了日化批发：洗衣液、纸品、洗护、酒店用品三十几样货，杭州、苏州、合肥 3 个仓，都是编的。</p></div> <div class="ctx-b"><h2 class="h3x">上系统之前，常见是这样</h2><ul class="before"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M10 10l4 4m0 -4l-4 4" /></svg><span>客户在微信上发单，业务员一条条抄进表格，忙起来就漏</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M10 10l4 4m0 -4l-4 4" /></svg><span>转账截图混在聊天记录里，仓库要问一圈才知道这单付没付</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M10 10l4 4m0 -4l-4 4" /></svg><span>哪个仓没货了，客户下完单才发现，再打电话改单</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M10 10l4 4m0 -4l-4 4" /></svg><span>不同区域价格不一样、老客户有折扣，每次手算</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M10 10l4 4m0 -4l-4 4" /></svg><span>月底算业务员提成、看哪些货压着，靠翻表格</span></li></ul></div> </div></section> <section class="sec sec-night sides-sec"><div class="glow2" aria-hidden="true"></div><div class="w"><div class="sides"> <div class="side"><div class="side-h"><span class="sd-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14" /> <path d="M11 4h2" /> <path d="M12 17v.01" /></svg></span><h3>做了什么 · 客户 App</h3></div> <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>注册要后台审核</b><span>审核时分好发货仓、专属业务员和拿货折扣，没通过看不到价</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>只看自己仓的货和价</b><span>杭州的客户看杭州仓有货的、杭州的价，客户不用自己选仓</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>优惠自动算</b><span>特价有开始结束时间，固定折扣、买几送一、满额送赠品一起算</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>下单传付款截图</b><span>对公转账截完图传上来，不用在聊天记录里翻</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>每一步都看得到</b><span>备货照片、物流单号、什么时候发的，到了点签收顺手评价</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>活动消息</b><span>后台发的活动推到 App 里</span></div></li></ul> <a class="more" href="/biz/pifa/app/">试客户端<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /></svg></a> </div><div class="side"><div class="side-h"><span class="sd-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10" /> <path d="M7 20h10" /> <path d="M9 16v4" /> <path d="M15 16v4" /></svg></span><h3>做了什么 · 电脑后台</h3></div> <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>三种账号</b><span>管理员看全部；业务员只看自己名下的客户和订单；仓库员只管收款、备货、发货</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>收款 → 备货 → 发货</b><span>看截图点确认收款，传备货照片，填单号发货，能打发货单</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>3 个仓各管各的库存</b><span>下单自动扣，扣到 0 该仓自动下架，补货自动上架</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>卖了多少、赚了多少</b><span>按天、按仓、按业务员、按商品，商品排行、毛利</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>业务员提成</b><span>营业额 × 比例，比例后台能改</span></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><div><b>库存天数</b><span>现有库存够卖几天，压货的排最前</span></div></li></ul> <a class="more" href="/biz/pifa/admin/">进后台<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /></svg></a> </div> </div></div></section> <section class="sec"><div class="w days-w"><h2 class="h2">几天交</h2> <div class="days"><div class="day"><b class="num">3 天</b><span>出能点的演示站和安卓预览包，老板和仓库先用起来</span></div><div class="day"><b class="num">之后</b><span>用着提的改动一批批加，退货、缺货改单、调货审批、采购进货都是后来补的</span></div></div> </div></section> <section class="sec sec-s sec-tight"><div class="w"> <div class="custom"><h2 class="h3x">换成你家，改这些</h2><p>几个仓、几种账号、价格怎么分区、优惠怎么算、要不要打单机，都按你们现在的做法来。可以做苹果、安卓 App 加电脑后台，也可以只做微信小程序。</p><p>客户端和后台开两个窗口一起点，能看到两边实时同步。</p></div> <a class="more" href="/work/">看全部案例<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg></a> </div></section> </main> <div class="night night-end"> <section class="contact" id="contact"><div class="w"> <h2 class="h2 ct-t">想做一个类似的</h2> <p class="ct-lead">加微信，说说你们公司现在怎么接单、想要哪些功能。</p> <div class="wxrow"> <span class="wx-l"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10c3.038 0 5.5 2.015 5.5 4.5c0 1.397 -.778 2.645 -2 3.47l0 2.03l-1.964 -1.178a6.649 6.649 0 0 1 -1.536 .178c-3.038 0 -5.5 -2.015 -5.5 -4.5s2.462 -4.5 5.5 -4.5" /> <path d="M11.197 15.698c-.69 .196 -1.43 .302 -2.197 .302a8.008 8.008 0 0 1 -2.612 -.432l-2.388 1.432v-2.801c-1.237 -1.082 -2 -2.564 -2 -4.199c0 -3.314 3.134 -6 7 -6c3.782 0 6.863 2.57 7 5.785l0 .233" /> <path d="M10 8h.01" /> <path d="M7 8h.01" /> <path d="M15 14h.01" /> <path d="M18 14h.01" /></svg>微信</span> <b class="num" data-copy-num translate="no">business_rick</b> <button class="btn btn-pri btn-sm" type="button" data-copy="business_rick" aria-label="复制微信号 business_rick"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" /> <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg>复制</button> </div> </div></section> <footer class="ft ft-d"><div class="w ft-in"> <img src="/img/brand/logo-white.svg" alt="智启代码" width="120" height="27" loading="lazy"> <nav aria-label="页脚"><a href="/work/">案例</a><a href="/handover/">交付与售后</a><a href="/about/">关于我们</a><a href="/blog/">博客</a></nav> <small>© 2026 智启代码 版权所有</small> </div></footer> </div>  <div class="wxm" id="wxm" hidden> <div class="wxm-bg" data-wxm-close></div> <div class="wxm-card" role="dialog" aria-modal="true" aria-labelledby="wxm-t" aria-describedby="wxm-d" tabindex="-1"> <h2 class="wxm-t" id="wxm-t">加微信聊需求</h2> <button class="wxm-x" type="button" data-wxm-close aria-label="关闭"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button>  <div class="wxm-body"> <p class="wxm-id"><span class="wxm-l"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10c3.038 0 5.5 2.015 5.5 4.5c0 1.397 -.778 2.645 -2 3.47l0 2.03l-1.964 -1.178a6.649 6.649 0 0 1 -1.536 .178c-3.038 0 -5.5 -2.015 -5.5 -4.5s2.462 -4.5 5.5 -4.5" /> <path d="M11.197 15.698c-.69 .196 -1.43 .302 -2.197 .302a8.008 8.008 0 0 1 -2.612 -.432l-2.388 1.432v-2.801c-1.237 -1.082 -2 -2.564 -2 -4.199c0 -3.314 3.134 -6 7 -6c3.782 0 6.863 2.57 7 5.785l0 .233" /> <path d="M10 8h.01" /> <path d="M7 8h.01" /> <path d="M15 14h.01" /> <path d="M18 14h.01" /></svg>微信号</span><b class="num" data-copy-num translate="no">business_rick</b></p> <button class="btn btn-pri wxm-copy" type="button" data-copy="business_rick"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" /> <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg>复制微信号</button> <p class="wxm-d" id="wxm-d" data-fail="没复制上，号码已选中，长按就能复制">复制后打开微信，搜索微信号添加</p> </div> <p class="wxm-o"><img src="/img/rick-mark.webp" alt="" width="36" height="36" loading="lazy"><span><b>负责人 Rick</b>直接跟你对接，需求不用层层转述。</span></p> <p class="sr" role="status" aria-live="polite" data-wxm-live></p> </div> </div> <script>(function(){const copiedLabel = "已复制";
+const menuOpen = "打开菜单";
+const menuClose = "关闭菜单";
 
-.hero{background:var(--navy);color:var(--on-navy);padding:0 var(--gut) 28px}
-.top{display:flex;align-items:center;justify-content:space-between;height:52px;font-size:14px}
-.top__brand{font-weight:600;letter-spacing:-.01em}
-.top__brand span{font-weight:500;color:var(--on-navy-muted);margin-left:6px}
-.top__nav{display:flex;gap:4px}
-.top__nav a{padding:6px 10px;border-radius:999px;color:var(--on-navy-muted)}
-.top__nav a[aria-current]{background:rgba(255,255,255,.12);color:var(--on-navy)}
-.hero__grid{display:grid;gap:18px}
-.hero h1{font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.02em;padding-top:6px}
-.hero h1 small{display:block;font-size:16px;font-weight:500;letter-spacing:0;color:var(--on-navy-muted);margin-top:6px}
-.hero__side{display:none}
-.phone{--h:clamp(380px,calc(100svh - 262px),620px);height:var(--h);width:calc((var(--h) - 16px) * 375 / 812 + 16px);
-  margin:0 auto;padding:8px;border-radius:calc(var(--h) * .068);background:#0b0b0d;
-  box-shadow:0 0 0 1.5px #2b2c33,0 28px 60px -24px rgba(0,0,0,.75);position:relative}
-.screen{height:100%;border-radius:calc(var(--h) * .058);overflow:hidden;background:#0d5c56;position:relative;
-  display:flex;flex-direction:column;container-type:inline-size}
-.sbar{flex:0 0 auto;aspect-ratio:375/44;display:flex;align-items:center;justify-content:space-between;
-  padding:0 7% 0 9%;color:#fff;font:600 14px/1 -apple-system,'SF Pro Text','PingFang SC',sans-serif;font-size:3.9cqw;position:relative}
-.sbar::after{content:'';position:absolute;left:50%;top:22%;width:30%;height:58%;margin-left:-15%;border-radius:999px;background:#000}
-.sbar svg{height:3.3cqw;width:auto;min-height:9px}
-.sbar__icons{display:flex;gap:1.4cqw;align-items:center}
-.screen video{flex:1 1 auto;width:100%;min-height:0;object-fit:cover;object-position:top;background:#f3f4f6}
-.play{position:absolute;inset:auto 0 18% 0;margin:auto;width:max-content;padding:10px 18px;border:0;border-radius:999px;
-  background:rgba(6,8,47,.82);color:#fff;font:500 15px/1 var(--font);display:flex;gap:8px;align-items:center;cursor:pointer}
-.play[hidden]{display:none}
-.hero__note{text-align:center;font-size:13px;color:var(--on-navy-muted);margin-top:12px}
-.cta{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));
-  background:var(--paper);box-shadow:0 -1px 0 var(--line),0 -8px 20px -14px rgba(0,0,0,.28)}
-.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:999px;font-size:16px;font-weight:500;
-  border:1.5px solid var(--navy);color:var(--navy);transition:background-color .2s,transform .2s var(--ease)}
-.btn:active{transform:scale(.97)}
-.btn--main{background:var(--navy);color:#fff;flex:1.25}
-.btn svg{width:16px;height:16px}
-main{padding:36px var(--gut) 120px;max-width:1080px;margin:0 auto}
-.lede{font-size:20px;line-height:1.55;font-weight:500;letter-spacing:-.01em;max-width:24em;text-wrap:pretty}
-.fits{margin-top:14px;color:var(--muted);font-size:15px}
-.fits b{color:var(--ink);font-weight:500}
-section{margin-top:56px}
-h2{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin-bottom:16px}
-.shots__head{display:flex;align-items:baseline;justify-content:space-between}
-.shots__hint{font-size:14px;color:var(--muted)}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut) * -1);padding:4px var(--gut) 14px;
-  scroll-padding:0 var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.strip::-webkit-scrollbar{display:none}
-.strip figure{flex:0 0 auto;width:min(62vw,250px);scroll-snap-align:start}
-.strip img{width:100%;aspect-ratio:375/812;object-fit:cover;object-position:top;border-radius:18px;background:#f1f1f3;
-  box-shadow:0 0 0 1px var(--line),0 14px 28px -18px rgba(0,0,0,.3)}
-.strip figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:10px;padding-right:8px}
-.strip figcaption b{display:block;color:var(--ink);font-weight:500;font-size:15px}
-.sides{display:grid;gap:40px}
-.feat li{display:grid;gap:2px;padding:13px 0;border-top:1px solid var(--line)}
-.feat li:last-child{border-bottom:1px solid var(--line)}
-.feat b{font-weight:500;font-size:16px}
-.feat span{color:var(--muted);font-size:15px}
-.side__link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:15px;font-weight:500;color:var(--navy);
-  border-bottom:1.5px solid currentColor;padding-bottom:1px}
-.side__link svg{width:16px;height:16px;flex:none}
-.note p{color:var(--muted);font-size:15px;max-width:36em}
-.note p+p{margin-top:10px}
-.others{display:grid;gap:12px}
-.other{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px;border-radius:16px;background:#f4f4f6}
-.other img{width:64px;height:84px;object-fit:cover;object-position:top;border-radius:10px}
-.other b{display:block;font-weight:500;font-size:16px;line-height:1.4}
-.other__fits{display:block;font-size:14px;color:var(--muted);margin-top:2px}
-.other svg{width:18px;height:18px;color:var(--muted)}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
-footer a{color:var(--ink);font-weight:500}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
-/* 电脑，以及横屏手机 / 宽而矮的窗口：左边文字、右边手机 */
-@media (min-width:900px),(min-width:640px) and (max-height:560px) and (orientation:landscape){
-  :root{--gut:clamp(24px,6vw,96px)}
-  .hero{padding-bottom:64px}
-  .hero__grid{grid-template-columns:1fr auto;align-items:center;gap:64px;max-width:1080px;margin:0 auto;padding-top:24px}
-  .top{max-width:1080px;margin:0 auto}
-  .hero h1{font-size:52px}
-  .hero h1 small{font-size:20px;margin-top:10px}
-  .hero__side{display:block}
-  .hero__side .lede{color:var(--on-navy);margin-top:26px}
-  .hero__side .fits{color:var(--on-navy-muted)}.hero__side .fits b{color:var(--on-navy)}
-  .phone{--h:clamp(300px,calc(100vh - 110px),680px)}
-  .cta{position:static;background:none;box-shadow:none;padding:0;margin-top:32px;max-width:440px}
-  .hero .btn{border-color:var(--on-navy);color:var(--on-navy)}
-  .hero .btn--main{background:var(--on-navy);color:var(--navy)}
-  .intro,.intro-cta{display:none}
-  main{padding-bottom:80px}
-  .sides{grid-template-columns:1fr 1fr;gap:56px}
-  .others{grid-template-columns:1fr 1fr}
-  .strip{margin:0;padding:4px 0 14px}
-}
-
-.strip figure.wide{width:min(84vw,440px)}
-.strip figure.wide img{aspect-ratio:1280/800}
-.days{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-.days div{flex:1 1 150px;padding:14px 16px;border-radius:14px;background:#f4f4f6}
-.days b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em}
-.days span{font-size:14px;color:var(--muted)}
-.before li{padding:10px 0 10px 22px;border-top:1px solid var(--line);position:relative;font-size:15.5px}
-.before li:last-child{border-bottom:1px solid var(--line)}
-.before li::before{content:'';position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:50%;background:#c9cbd3}
-</style>
-<!--rk-bar:css--><style>.rk-bar{position:relative;z-index:5;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;box-sizing:border-box;width:100%;height:44px;margin:0;padding:0 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));background:#06082f;color:#f4f4f7;border-bottom:1px solid rgba(255,255,255,.12);font:500 14px/1 'General Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}.rk-bar *{box-sizing:border-box}.rk-bar a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}.rk-bar__name{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;height:44px;padding-right:12px;white-space:nowrap;font-weight:600}.rk-bar__role{margin-left:6px;font-weight:500;color:#b4b6cc}.rk-bar__links{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;white-space:nowrap}.rk-bar__links a{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;height:44px;padding:0 10px;color:#d6d8e6;-webkit-transition:color .2s;transition:color .2s}.rk-bar__links a:last-child{padding-right:0}.rk-bar a:hover,.rk-bar a[aria-current]{color:#fff}.rk-bar__links a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.rk-bar a:focus-visible{outline:2px solid #8ea0ff;outline-offset:-4px;border-radius:6px}@media (max-width:359px){.rk-bar__role{display:none}}@media (min-width:900px){.rk-bar{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}.rk-bar__links a{padding:0 14px}}html.rk-app{box-sizing:border-box;padding-top:44px}html.rk-app .rk-bar{position:absolute;top:0;left:0;right:0}.rk-next{display:block;box-sizing:border-box;max-width:1080px;margin:48px auto 0;padding:0 20px;font:500 15px/1.5 'General Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:0;text-align:left}main .rk-next{padding:0;max-width:none}.rk-next a{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;padding:20px 20px 20px 22px;border-radius:14px;background:#06082f;color:#f4f4f7;text-decoration:none;-webkit-tap-highlight-color:transparent}.rk-next__txt{display:block;min-width:0;padding-right:16px}.rk-next__title{display:block;font-size:18px;font-weight:600;line-height:1.35;color:#fff}.rk-next__sub{display:block;margin-top:4px;font-size:14px;color:#b4b6cc}.rk-next__go{-webkit-flex:none;flex:none;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#3f5cf3;color:#fff;-webkit-transition:-webkit-transform .3s;transition:transform .3s}.rk-next a:hover .rk-next__go{-webkit-transform:translateX(3px);transform:translateX(3px)}.rk-next a:focus-visible{outline:2px solid #3f5cf3;outline-offset:3px}.rk-next svg{display:block;width:18px;height:18px}@media (min-width:900px){.rk-next{margin-top:64px}.rk-next a{padding:26px 26px 26px 30px}.rk-next__title{font-size:22px}}@media print{.rk-bar,.rk-next{display:none}}</style><!--/rk-bar:css-->
-</head>
-<body>
-<!--rk-bar:bar--><div class="rk-bar" role="navigation" data-rk data-rk-bar aria-label="Rick 的网站"><a class="rk-bar__name" href="/" data-page-name="首页"><span translate="no">Rick</span><span class="rk-bar__role">· 独立开发者</span></a><span class="rk-bar__links"><a href="/work/" data-page-name="作品" aria-current="true">作品</a><a href="/handover/" data-page-name="交付示例">交付示例</a></span></div><!--/rk-bar:bar-->
-<header class="hero">
-  <nav class="top" aria-label="案例"><a class="top__brand" href="https://zhiqicode.com/">Rick<span>的公司项目案例</span></a><span class="top__nav"><a href="./" aria-current="page">批发下单</a></span></nav>
-  <div class="hero__grid">
-    <div>
-      <h1>恒顺日化批发<small>批发下单 App + 电脑后台</small></h1>
-      <div class="hero__side"><p class="lede">批发客户在手机上看价下单、传付款截图；仓库在后台确认收款、备货拍照、发货；老板看每个仓、每个业务员卖了多少。</p><p class="fits"><b>适合</b>　日化、酒水饮料、粮油副食、五金建材、文具玩具这类有几个仓、给小店供货的批发公司</p><div class="cta"><a class="btn btn--main" href="app/">自己点一下试试</a><a class="btn" href="admin/">看后台</a></div></div>
-    </div>
-    <div class="hero__phone">
-    <figure class="phone" aria-label="批发下单 App 录屏">
-      <div class="screen">
-        <div class="sbar" aria-hidden="true"><span>9:41</span><span class="sbar__icons" aria-hidden="true"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx=".8" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.3-4.4L2 5.3a8.5 8.5 0 0 1 12 0l-1.7 1.8a6.1 6.1 0 0 0-8.6 0Z" fill="currentColor"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24.5 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".45"/></svg></span></div>
-        <video id="rec" src="rec.mp4" poster="poster.jpg" autoplay muted loop playsinline webkit-playsinline x5-playsinline preload="auto" aria-label="录屏：客户下单，后台确认收款发货，客户那边状态跟着变"></video>
-        <button class="play" id="play" type="button" hidden><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M6 4.2v11.6a.6.6 0 0 0 .9.5l9.3-5.8a.6.6 0 0 0 0-1L6.9 3.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>播放录屏</button>
-      </div>
-    </figure>
-    <p class="hero__note">录屏 33 秒 · 客户下单 → 仓库确认收款、发货 → 客户签收</p>
-    </div>
-  </div>
-</header>
-<div class="intro-cta"><div class="cta"><a class="btn btn--main" href="app/">自己点一下试试</a><a class="btn" href="admin/">看后台</a></div></div>
-<main>
-  <div class="intro"><p class="lede">批发客户在手机上看价下单、传付款截图；仓库在后台确认收款、备货拍照、发货；老板看每个仓、每个业务员卖了多少。</p><p class="fits"><b>适合</b>　日化、酒水饮料、粮油副食、五金建材、文具玩具这类有几个仓、给小店供货的批发公司</p></div>
-  <section aria-labelledby="h-shots">
-    <div class="shots__head"><h2 id="h-shots">几个关键页面</h2><span class="shots__hint">左右滑 · 6 张</span></div>
-    <div class="strip"><figure class=""><img src="shots/01.webp" alt="进货页" loading="lazy" decoding="async"><figcaption><b>进货页</b>只看到自己那个仓有货的商品、自己那个区的价，特价、买几送一直接标在图上</figcaption></figure><figure class=""><img src="shots/02.webp" alt="进货单" loading="lazy" decoding="async"><figcaption><b>进货单</b>特价、客户固定折扣、满额送赠品，下单前自动算好</figcaption></figure><figure class=""><img src="shots/03.webp" alt="订单进度" loading="lazy" decoding="async"><figcaption><b>订单进度</b>确认收款 → 备货 → 发货 → 签收，备货照片和物流单号都看得到</figcaption></figure><figure class="wide"><img src="shots/04.webp" alt="后台 · 订单" loading="lazy" decoding="async"><figcaption><b>后台 · 订单</b>仓库员看付款截图确认收款，传备货照片、填单号发货</figcaption></figure><figure class="wide"><img src="shots/05.webp" alt="后台 · 商品库存" loading="lazy" decoding="async"><figcaption><b>后台 · 商品库存</b>3 个仓各填各的价和库存，哪个仓卖到 0 那个仓自动下架</figcaption></figure><figure class="wide"><img src="shots/06.webp" alt="后台 · 销售统计" loading="lazy" decoding="async"><figcaption><b>后台 · 销售统计</b>按天、按仓、按业务员、按商品看，提成和压货一起算</figcaption></figure></div>
-  </section>
-  <section class="note">
-    <h2>什么行业</h2>
-    <p>给小超市、便利店、酒店供货的批发公司。这个案例是日化批发：洗衣液、纸品、洗护、酒店用品，三十几样商品，杭州、苏州、合肥 3 个仓，每个仓有自己的业务员和价格。</p>
-  </section>
-  <section>
-    <h2>原来怎么干</h2>
-    <ul class="before"><li>客户在微信上发单，业务员一条条抄进表格，忙起来就漏</li><li>转账截图混在聊天记录里，仓库要问一圈才知道这单付没付</li><li>哪个仓没货了，客户下完单才发现，再打电话改单</li><li>不同区域价格不一样、老客户有折扣，每次手算</li><li>月底算业务员提成、看哪些货压着，靠翻表格</li></ul>
-  </section>
-  <section class="sides">
-    <div><h2>做了什么 · 客户 App</h2><ul class="feat"><li><b>注册要后台审核</b><span>审核时分好发货仓、专属业务员和拿货折扣，没通过看不到价</span></li><li><b>只看自己仓的货和价</b><span>杭州的客户看杭州仓有货的、杭州的价，客户不用自己选仓</span></li><li><b>优惠自动算</b><span>特价有开始结束时间，固定折扣、买几送一、满额送赠品一起算</span></li><li><b>下单传付款截图</b><span>对公转账截完图传上来，不用在聊天记录里翻</span></li><li><b>每一步都看得到</b><span>备货照片、物流单号、什么时候发的，到了点签收顺手评价</span></li><li><b>活动消息</b><span>后台发的活动推到 App 里</span></li></ul><a class="side__link" href="app/">试客户端 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    <div><h2>做了什么 · 电脑后台</h2><ul class="feat"><li><b>三种账号</b><span>管理员看全部；业务员只看自己名下的客户和订单；仓库员只管收款、备货、发货</span></li><li><b>收款 → 备货 → 发货</b><span>看截图点确认收款，传备货照片，填单号发货，能打发货单</span></li><li><b>3 个仓各管各的库存</b><span>下单自动扣，扣到 0 该仓自动下架，补货自动上架</span></li><li><b>卖了多少、赚了多少</b><span>按天、按仓、按业务员、按商品，商品排行、毛利</span></li><li><b>业务员提成</b><span>营业额 × 比例，比例后台能改</span></li><li><b>库存天数</b><span>现有库存够卖几天，压货的排最前</span></li></ul><a class="side__link" href="admin/">进后台 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-  </section>
-  <section>
-    <h2>几天交</h2>
-    <div class="days"><div><b>3 天</b><span>出能点的演示站和安卓预览包，老板和仓库先用起来</span></div><div><b>之后</b><span>用着提的改动一批批加，退货、缺货改单、调货审批、采购进货都是后来补的</span></div></div>
-  </section>
-  <section class="note">
-    <h2>按你的公司来改</h2>
-    <p>几个仓、几种账号、价格怎么分区、优惠怎么算、要不要打单机，都按你们现在的做法来。可以做苹果、安卓 App 加电脑后台，也可以只做微信小程序。</p>
-    <p>这个页面是照真做过的一单重做的演示，公司名、商品和数据都是虚构的，随便点；客户端和后台开两个窗口一起点，能看到两边实时同步。</p>
-  </section>
-  <section class="contact" aria-labelledby="h-contact"><h2 id="h-contact">想做一个类似的</h2><p class="contact__lead">加微信，说说你们公司现在怎么接单、想要哪些功能。</p><p class="wx"><span data-copy-text>微信：<span translate="no">business_rick</span></span><button class="wx__btn" type="button" data-copy="business_rick" aria-label="复制微信号 business_rick">复制</button></p></section>
-  <!--rk-bar:next--><div class="rk-next" data-rk><a href="/handover/" data-page-name="交付示例"><span class="rk-next__txt"><span class="rk-next__title">交付时你会拿到什么</span><span class="rk-next__sub">说明文档 + 答疑机器人，示例都能点开试</span></span><span class="rk-next__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div><!--/rk-bar:next-->
-<footer><span>Rick · 独立开发者</span><a href="https://zhiqicode.com/">看网站、App 等其他作品 →</a></footer>
-</main>
-<script>
-(function(){
-  var v=document.getElementById('rec'),b=document.getElementById('play');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(){b.hidden=false}
-  function go(){var p=v.play();if(p&&p.catch)p.catch(show)}
-  v.addEventListener('playing',function(){b.hidden=true});
-  b.addEventListener('click',function(){b.hidden=true;v.play()});
-  if(reduce){v.removeAttribute('autoplay');show();return}
-  go();
-  document.addEventListener('WeixinJSBridgeReady',go,false);
-  document.addEventListener('touchstart',function t(){if(v.paused)go();document.removeEventListener('touchstart',t)},{passive:true});
-  setTimeout(function(){if(v.paused)show()},2500);
-})();
-</script>
-<script>
-(function(){
-  function legacy(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
-    a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.appendChild(a);
-    a.focus();a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
-  function copy(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(function(){return true},function(){return legacy(t)})}
-    return Promise.resolve(legacy(t))}
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;e.preventDefault();
-    copy(b.getAttribute('data-copy')).then(function(ok){
-      if(!ok){var n=b.parentNode.querySelector('[translate]');if(n){var r=document.createRange();r.selectNodeContents(n);var s=getSelection();s.removeAllRanges();s.addRange(r)}}
-      b.textContent=ok?'已复制':'长按选中复制';b.classList.toggle('is-copied',ok);clearTimeout(b._t);
-      b._t=setTimeout(function(){b.textContent='复制';b.classList.remove('is-copied')},2000)})})
-})();
-</script>
-<!--rk-bar:js--><script>(function () {
-  var KEY = 'rick-transition';
-  try { sessionStorage.removeItem(KEY); } catch (e) {}
-  document.addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target;
-    while (a && a.nodeType === 1 && !(a.tagName === 'A' && a.getAttribute('data-page-name'))) a = a.parentNode;
-    if (!a || a.nodeType !== 1) return;
-    var box = a;
-    while (box && box.nodeType === 1 && !box.hasAttribute('data-rk')) box = box.parentNode;
-    if (!box || box.nodeType !== 1) return;
-    try { sessionStorage.setItem(KEY, a.getAttribute('data-page-name')); } catch (err) {}
-  }, false);
-})();</script><!--/rk-bar:js-->
-</body>
-</html>
+    (function () {
+      function legacy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) {}
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      // 复制不成：把号码选中让人长按复制（号码在按钮的上一层或再上一层里）
+      function selectNum(btn) {
+        var row = btn.parentNode, num = null;
+        while (row && row.querySelector && !(num = row.querySelector('[data-copy-num]'))) row = row.parentNode;
+        if (!num || !window.getSelection) return;
+        var r = document.createRange(); r.selectNodeContents(num);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      var wx = document.getElementById('wxm');
+      var wxHint = wx && wx.querySelector('[data-fail]'), wxLive = wx && wx.querySelector('[data-wxm-live]');
+      var wxHintText = wxHint ? wxHint.textContent : '';
+      function done(btn, ok) {
+        var inPop = wx && wx.contains(btn);
+        if (!ok) {
+          selectNum(btn);
+          if (inPop && wxHint) { wxHint.textContent = wxHint.getAttribute('data-fail'); wxHint.className = 'wxm-d fail'; }
+          return;
+        }
+        if (inPop && wxHint) { wxHint.textContent = wxHintText; wxHint.className = 'wxm-d'; }
+        if (inPop && wxLive) { wxLive.textContent = copiedLabel; setTimeout(function () { wxLive.textContent = ''; }, 1500); }
+        if (btn.getAttribute('data-busy')) return;
+        var html = btn.innerHTML; btn.setAttribute('data-busy', '1'); btn.textContent = copiedLabel;
+        setTimeout(function () { btn.innerHTML = html; btn.removeAttribute('data-busy'); }, 1500);
+      }
+      var copies = document.querySelectorAll('[data-copy]');
+      for (var i = 0; i < copies.length; i++) {
+        copies[i].addEventListener('click', function (e) {
+          e.preventDefault();
+          var btn = this, text = btn.getAttribute('data-copy');
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () { done(btn, true); }, function () { done(btn, legacy(text)); });
+          } else done(btn, legacy(text));
+        });
+      }
+      var mb = document.querySelector('.menu-b'), mp = document.getElementById('menu');
+      function setMenu(open) {
+        mp.classList.toggle('open', open);
+        mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mb.setAttribute('aria-label', open ? menuClose : menuOpen);
+      }
+      if (mb && mp) mb.addEventListener('click', function () { setMenu(!mp.classList.contains('open')); });
+      // 「加微信聊需求」弹窗：接管所有 href="#contact" 的点击（顶栏、首屏、详情页、博客正文里的链接），原地弹出、不滚页面。
+      // 开着时页面不能滚（html 加 wxm-open）；焦点进弹窗（落在「复制微信号」），Tab 只在弹窗里转；点遮罩 / 关闭 / Esc 关，关了焦点回到原来的按钮。
+      // 页底联系区本身（id="contact"）照旧；没开 JS 时按钮照旧跳过去。
+      if (wx) {
+        var wxCard = wx.querySelector('.wxm-card'), wxCopy = wx.querySelector('[data-copy]');
+        var wxFrom = null, wxTimer = 0, wxInert = 'inert' in document.createElement('div'), root = document.documentElement;
+        var focusTo = function (el) { if (!el) return; try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } };
+        var setInert = function (on) {
+          if (!wxInert) return;
+          for (var k = 0; k < document.body.children.length; k++) {
+            var el = document.body.children[k];
+            if (el !== wx && el.tagName !== 'SCRIPT') { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }
+          }
+        };
+        var wxOpen = function (from) {
+          clearTimeout(wxTimer);
+          wxFrom = from || document.activeElement;
+          if (mb && mp && mp.classList.contains('open')) setMenu(false);
+          if (wxHint) { wxHint.textContent = wxHintText; wxHint.className = 'wxm-d'; }
+          var sbw = window.innerWidth - root.clientWidth; // 电脑上有滚动条的，补上它的宽度，页面不左右跳
+          if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
+          root.className += ' wxm-open';
+          wx.hidden = false;
+          void wx.offsetWidth;
+          wx.className = 'wxm on';
+          setInert(true);
+          focusTo(wxCopy || wxCard);
+        };
+        var wxClose = function () {
+          if (wx.hidden || wx.className.indexOf('on') < 0) return;
+          wx.className = 'wxm';
+          root.className = root.className.replace(/\s*wxm-open/g, '');
+          document.body.style.paddingRight = '';
+          setInert(false);
+          focusTo(wxFrom);
+          wxTimer = setTimeout(function () { wx.hidden = true; }, 260);
+        };
+        document.addEventListener('click', function (e) {
+          var a = e.target;
+          while (a && a.nodeType === 1 && !(a.tagName === 'A' && a.getAttribute('href') === '#contact')) a = a.parentNode;
+          if (!a || a.nodeType !== 1 || wx.contains(a)) return;
+          e.preventDefault();
+          wxOpen(a);
+        }, false);
+        var xs = wx.querySelectorAll('[data-wxm-close]');
+        for (var xi = 0; xi < xs.length; xi++) xs[xi].addEventListener('click', wxClose, false);
+        document.addEventListener('keydown', function (e) {
+          if (wx.hidden || wx.className.indexOf('on') < 0) return;
+          var key = e.key || '', code = e.keyCode;
+          if (key === 'Escape' || key === 'Esc' || code === 27) { e.preventDefault(); wxClose(); return; }
+          if (key === 'Tab' || code === 9) {
+            var fs = wxCard.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+            if (!fs.length) return;
+            var first = fs[0], last = fs[fs.length - 1], cur = document.activeElement;
+            if (e.shiftKey && (cur === first || !wxCard.contains(cur))) { e.preventDefault(); focusTo(last); }
+            else if (!e.shiftKey && (cur === last || !wxCard.contains(cur))) { e.preventDefault(); focusTo(first); }
+          }
+        }, false);
+      }
+      // 案例页按类筛：按钮那条贴在最上面（CSS sticky）；点一下 → 网格里只留这类的卡 → 结果上方写「管理系统 · N 个」
+      // → 平滑滚到结果开头（让开按钮那条）。网址跟着写成 ?cat=<类>；首页「我们做什么」带 ?cat= 进来（老的 #cat-xxx 也认）先筛好再滚。
+      var chips = document.querySelectorAll('.filter [data-f]');
+      var band = document.querySelector('.filter-band'), res = document.getElementById('f-res'), mainEl = document.getElementById('main');
+      var fAll = document.querySelector('.f-all');
+      function goRes() {
+        if (!res) return;
+        var y = res.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - (band ? band.offsetHeight : 0) - 14;
+        try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+      }
+      function filter(f, scroll) {
+        var k, name = '', n = '';
+        for (k = 0; k < chips.length; k++) {
+          var on = chips[k].getAttribute('data-f') === f;
+          chips[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (on) { name = chips[k].getAttribute('data-name'); n = chips[k].getAttribute('data-n'); }
+        }
+        // 12-03 晚起全部卡一个网格：只藏不是这类的卡；再按剩几张写 data-r3 / data-r2，最后一格「交付与售后」照它补齐最后一行
+        var xs = document.querySelectorAll('.pj-grid .pj-li'), vis = 0;
+        for (k = 0; k < xs.length; k++) {
+          var show = f === 'all' || xs[k].getAttribute('data-cat') === f;
+          xs[k].hidden = !show; if (show) vis++;
+        }
+        var grid = document.querySelector('.pj-grid');
+        if (grid) { grid.setAttribute('data-r3', String(vis % 3)); grid.setAttribute('data-r2', String(vis % 2)); }
+        document.body.classList.toggle('filtered', f !== 'all');
+        var fn = document.getElementById('f-name'), fc = document.getElementById('f-n');
+        if (fn) fn.textContent = name;
+        if (fc) fc.textContent = n;
+        if (fAll) fAll.hidden = f === 'all';
+        if (mainEl) { mainEl.classList.remove('f-in'); void mainEl.offsetWidth; mainEl.classList.add('f-in'); }
+        if (window.history && history.replaceState) {
+          try { history.replaceState(null, '', location.pathname + (f === 'all' ? '' : '?cat=' + f)); } catch (e) {}
+        }
+        if (scroll) goRes();
+      }
+      for (var c = 0; c < chips.length; c++) chips[c].addEventListener('click', function () { filter(this.getAttribute('data-f'), true); });
+      if (fAll) fAll.addEventListener('click', function () { filter('all', true); });
+      if (chips.length) {
+        var m = location.search.match(/[?&]cat=(\w+)/) || location.hash.match(/^#cat-(\w+)/);
+        if (m && document.querySelector('.filter [data-f="' + m[1] + '"]')) {
+          filter(m[1], false);
+          setTimeout(goRes, 80);
+        }
+        if (band) {
+          var onScroll = function () { band.classList.toggle('stuck', band.getBoundingClientRect().top <= 0 && (window.pageYOffset || document.documentElement.scrollTop) > 0); };
+          window.addEventListener('scroll', onScroll, false); onScroll();
+        }
+      }
+      // 录屏：批发页直接写了 src；详情页的写在 data-src，只给看得见的那个装上（电脑横屏 / 手机竖屏两段只下一段）。被拦自动播放时露出播放按钮
+      var vids = document.querySelectorAll('[data-rec]');
+      for (var vi = 0; vi < vids.length; vi++) (function (v) {
+        if (!v.offsetWidth && !v.offsetHeight) return;
+        var pb = v.parentNode.querySelector('.pd-play');
+        var ds = v.getAttribute('data-src');
+        if (ds && !v.getAttribute('src')) v.setAttribute('src', ds);
+        var tryPlay = function () { var p = v.play(); if (p && p.then && pb) p.then(function () { pb.classList.remove('on'); }, function () { pb.classList.add('on'); }); };
+        if (pb) pb.addEventListener('click', function () { pb.classList.remove('on'); v.play(); });
+        document.addEventListener('WeixinJSBridgeReady', tryPlay, false);
+        tryPlay();
+      })(vids[vi]);
+    })();
+  })();</script> </body> </html>

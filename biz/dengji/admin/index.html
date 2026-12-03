@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>青禾实验学校 · 登记审批后台（演示）</title>
+<meta name="theme-color" content="#0f2e2a">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../shared.css">
+<style>
+:root{--side:#0f2e2a;--side-2:#1b413b;--brand:#1f7a6d;--brand-2:#165c52;--brand-soft:#e5f2ef;--blue:#3b5bb5;--blue-soft:#e9eefb;
+  --hot:#d0402f;--hot-soft:#fdeeec;--warn:#b7791f;--warn-soft:#fdf3e1;--ok:#14825a;--ok-soft:#e3f4ec;
+  --ink:#171a1d;--muted:#687078;--line:#e6e8eb;--bg:#f3f5f4;
+  --side-tx:#bcd0cb;--side-mute:#86a49d;--side-hi:#e3eeeb;--side-link:#9db8b1;--brand-tx2:#4d7f76;
+  --font:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg)}
+body{font:14px/1.5 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.lay{display:grid;grid-template-columns:216px 1fr;min-height:100vh;background:linear-gradient(90deg,var(--side) 216px,transparent 216px)}
+.side{background:var(--side);color:var(--side-tx);padding:18px 12px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 20px;color:#fff}
+.brand i{width:34px;height:34px;border-radius:9px;background:#fff;color:var(--brand);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;flex:none}
+.brand b{font-size:15px;display:block;line-height:1.25}
+.brand span{font-size:12px;color:var(--side-mute)}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:14.5px;margin-bottom:2px;white-space:nowrap}
+.nav a svg{width:17px;height:17px;flex:none;opacity:.85}
+.nav a span{flex:1}
+.nav a:hover{background:var(--side-2)}
+.nav a.on{background:#fff;color:var(--ink);font-weight:600}
+.nav em{font-style:normal;font-size:11.5px;min-width:20px;height:20px;border-radius:10px;background:var(--hot);color:#fff;display:grid;place-items:center;padding:0 6px;font-weight:600}
+.side__ft{position:absolute;left:12px;right:12px;bottom:16px;font-size:12px;color:var(--side-mute);padding:0 8px;display:grid;gap:10px}
+.side__ft a{display:flex;align-items:center;gap:6px;color:var(--side-hi);text-decoration:none;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--side-2)}
+.side__ft a svg{width:16px;height:16px}
+.side__ft button{background:none;border:0;color:var(--side-link);padding:0;text-decoration:underline;font-size:12px;text-align:left}
+.main{min-width:0}
+.top{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;position:sticky;top:0;z-index:5}
+.top h1{font-size:17px;white-space:nowrap}
+.top__r{display:flex;align-items:center;gap:12px;min-width:0}
+.srch{height:36px;width:260px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:#f7f8f9;font-size:13.5px}
+.me{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.me i{width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.me b{color:var(--ink);font-weight:600}
+.ct{padding:20px 24px 48px;max-width:1360px}
+.hello{font-size:15px;color:var(--muted);margin-bottom:14px}
+.hello b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:12px;padding:14px 16px;text-decoration:none;display:block;border:1px solid transparent}
+a.kpi:hover{border-color:var(--line)}
+.kpi>span{font-size:13px;color:var(--muted)}
+.kpi b{display:block;font-size:24px;font-weight:700;margin-top:2px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi small{font-size:12px;color:var(--muted)}
+.kpi.alert b{color:var(--hot)}.kpi.warn b{color:var(--warn)}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}.col{display:grid;gap:16px;min-width:0}
+.card{background:#fff;border-radius:12px;padding:16px;min-width:0}
+.card h2{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 small{font-size:12.5px;color:var(--muted);font-weight:400}
+.card h2 a{font-size:13px;font-weight:500;color:var(--brand);text-decoration:none;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+.s-pending{background:var(--warn-soft);color:var(--warn)}.s-approved{background:var(--ok-soft);color:var(--ok)}.s-rejected{background:var(--hot-soft);color:var(--hot)}
+.s-done{background:#eef0f2;color:#5f6670}.s-over{background:var(--hot);color:#fff}
+.ftag{display:inline-block;font-size:11.5px;padding:2px 6px;border-radius:4px;font-weight:600;white-space:nowrap}
+.ftag.qj{background:var(--brand-soft);color:var(--brand-2)}.ftag.bs{background:var(--blue-soft);color:var(--blue)}
+.list{display:grid}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row:hover{background:#fafbfb}
+.row b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{color:var(--muted);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row>div{min-width:0}
+.row .acts{display:flex;gap:6px}
+.btn{border:0;border-radius:8px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;height:38px;padding:0 16px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn--hot{background:var(--hot)}
+.btn--line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #cfd4d9}
+.btn--sm{height:30px;padding:0 11px;font-size:13px;font-weight:500}
+.btn svg{width:15px;height:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.empty{color:var(--muted);text-align:center;padding:24px 10px;font-size:13.5px}
+.away{display:grid;gap:0}
+.away div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.away div:first-child{border-top:0;padding-top:0}
+.away b{font-weight:600}.away small{color:var(--muted);font-size:12.5px}
+.away span{grid-row:1/3;grid-column:2;align-self:center;font-size:12.5px;color:var(--muted);text-align:right}
+.away span.over{color:var(--hot);font-weight:600}
+.prog{display:grid;gap:10px}
+.prog>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px}
+.prog .bar{grid-column:1/3;height:8px;border-radius:4px;background:#eef0f2;overflow:hidden;display:flex}
+.prog .bar i{display:block;height:100%}
+.prog small{color:var(--muted);font-size:12.5px}
+.feed{display:grid;gap:10px}
+.feed div{font-size:13px;color:var(--muted);line-height:1.5}
+.feed b{color:var(--ink);font-weight:600}
+/* 列表 */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button em{font-style:normal;color:var(--hot);font-weight:600;margin-left:3px}
+.tabs button.on em{color:#ffb9ab}
+.ftabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ftabs button{border:0;background:none;padding:10px 16px;font-size:14.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.ftabs button.on{color:var(--ink);font-weight:600;border-color:var(--brand)}
+.ftabs button small{font-size:12px;color:var(--muted);margin-left:4px;font-weight:400}
+.filt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filt select,.filt input{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;font-size:13px}
+.filt .sp{flex:1}
+.filt label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fafbfb}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f7faf9}
+tr.sel td{background:#f0f7f5}
+td.code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;color:#3c4148}
+td .sub{display:block;color:var(--muted);font-size:12px}
+td.cnt{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.ck{width:16px;height:16px;accent-color:var(--brand);margin:0;vertical-align:middle}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--muted);gap:10px;flex-wrap:wrap}
+.pager div{display:flex;gap:4px}
+.pager button{min-width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:13px}
+.pager button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.batch{position:sticky;bottom:12px;margin-top:12px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.batch span{flex:1;font-size:13.5px}
+.batch .btn--line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.cards{display:none}
+/* 抽屉 */
+.mask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(12,20,18,.42);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:560px;max-width:100%;background:#fff;z-index:21;display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px rgba(0,0,0,.4)}
+.dh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px}
+.dh div{flex:1;min-width:0}
+.dh h3{font-size:17px}
+.dh p{font-size:12.5px;color:var(--muted);font-family:'SF Mono',Menlo,Consolas,monospace;margin-top:2px}
+.x{width:34px;height:34px;border:0;background:#f1f3f4;border-radius:8px;font-size:18px;line-height:1;flex:none}
+.db{flex:1;overflow:auto;padding:16px 20px 20px;-webkit-overflow-scrolling:touch}
+.db h4{font-size:13px;color:var(--muted);font-weight:500;margin:18px 0 8px}
+.db h4:first-child{margin-top:0}
+.kv{display:grid;grid-template-columns:100px 1fr;gap:9px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;min-width:0;word-break:break-word}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:zoom-in;box-shadow:0 0 0 1px var(--line)}
+.fl{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;background:#f6f7f8;margin-bottom:6px;cursor:pointer;border:0;width:100%;text-align:left}
+.fl i{flex:none;width:30px;height:34px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:#3b6fd1}
+.fl i.x-xlsx{background:#1d8a52}.fl i.x-pdf{background:#d0402f}
+.fl b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fl small{color:var(--muted);font-size:12px}
+.tl{margin:0;padding:0 0 0 20px}
+.tl li{list-style:none;position:relative;padding:0 0 14px}
+.tl li:before{content:'';position:absolute;left:-16px;top:6px;width:9px;height:9px;border-radius:50%;background:#c5cad0}
+.tl li:after{content:'';position:absolute;left:-12px;top:17px;bottom:-4px;width:1px;background:#e1e4e7}
+.tl li:last-child{padding-bottom:0}.tl li:last-child:after{display:none}
+.tl li.pass:before{background:var(--ok)}.tl li.reject:before{background:var(--hot)}.tl li.wait:before{background:#fff;box-shadow:0 0 0 2px #c88a1a}.tl li.back:before{background:#5f6670}
+.tl small{display:block;color:var(--muted);font-size:12.5px}
+.tl p{font-size:13.5px;margin-top:4px;background:#f6f7f8;border-radius:8px;padding:7px 10px}
+.tl li.reject p{background:var(--hot-soft);color:#8f2a1d}
+.df{border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:grid;gap:10px;background:#fff}
+.df textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;resize:vertical;font-size:13.5px}
+.df .r{display:flex;gap:8px;flex-wrap:wrap}
+.df .r .btn{flex:1}
+.lvl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.lvl span{padding:3px 8px;border-radius:6px;background:#f1f3f4}
+.lvl span.done{background:var(--ok-soft);color:var(--ok)}.lvl span.now{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.dvc{max-width:400px;margin:0 auto}
+/* 弹窗 */
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:rgba(12,20,18,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fff;border-radius:14px;width:460px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:20px}
+.mbox h3{font-size:17px;margin-bottom:4px}
+.mbox>p{color:var(--muted);font-size:13px;margin-bottom:12px}
+.mbox .qk{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.mbox .qk button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;text-align:left;color:#3c4148}
+.mbox .qk button:hover{border-color:var(--brand)}
+.mbox textarea,.mbox input[type=text],.mbox select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.mbox textarea{min-height:84px;resize:vertical}
+.mbox .fr{margin-bottom:12px}
+.mbox .fr>label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.mbox .ft{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.mbox .err{color:var(--hot);font-size:12.5px;margin-top:6px;display:none}
+.mbox .err.show{display:block}
+.viewer{position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.viewer img{max-width:100%;max-height:100%;border-radius:4px;background:#fff}
+.toast{position:fixed;right:24px;top:16px;z-index:50;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;font-size:13.5px;transform:translateY(-200px);visibility:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1);max-width:420px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.toast.show{transform:none;visibility:visible}
+/* 表单设置（.pv 是右边的手机预览框；打印凭证也叫 .pv，在 #print 里，这里的样式只限定在 .fset 里，免得窄屏打印出白纸） */
+.fset{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.fmeta{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px;margin-bottom:6px}
+.fmeta dt{color:var(--muted)}.fmeta dd{margin:0}
+.fld{display:grid;grid-template-columns:28px minmax(0,1fr) 110px 74px 160px;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
+.fld.hd{border-top:0;color:var(--muted);font-size:12.5px;padding-top:0}
+.fld>span{min-width:0}
+.fld b{font-weight:600}
+.fld .opts{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld .no{font-size:12px;color:#9aa0a6;font-variant-numeric:tabular-nums;text-align:center}
+.fld .acts{display:flex;gap:4px;justify-content:flex-end}
+.fld .acts button{white-space:nowrap;border:0;background:#f3f4f5;border-radius:6px;height:28px;min-width:28px;padding:0 8px;font-size:12.5px;color:#3c4148}
+.fld .acts button:disabled{opacity:.35;cursor:not-allowed}
+.fld .lock{font-size:11.5px;color:#9aa0a6;margin-left:6px;font-weight:400}
+.fld.new{animation:hl 1.6s ease}
+@keyframes hl{0%{background:#fff6d6}100%{background:transparent}}
+.sw{position:relative;width:38px;height:22px;border-radius:11px;border:0;background:#d5d9dd;padding:0;transition:background .2s}
+.sw:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:var(--brand)}.sw.on:after{transform:translateX(16px)}
+.sw:disabled{opacity:.5;cursor:not-allowed}
+.fset .pv{position:sticky;top:76px}
+.fset .pv .phone{width:300px;height:600px;margin:0 auto;border-radius:30px;padding:10px;background:#0f1412;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.fset .pv iframe{width:100%;height:100%;border:0;border-radius:22px;background:#fff;display:block}
+.fset .pv p{text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px}
+/* 统计 */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hb{display:grid;gap:8px}
+.hb div{display:grid;grid-template-columns:96px 1fr 92px;gap:10px;align-items:center;font-size:13px}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3c4148}
+.hb i{display:flex;height:14px;border-radius:3px;overflow:hidden;background:#f1f3f4}
+.hb i s{display:block;height:100%;text-decoration:none}
+.hb em{font-style:normal;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.hb em b{color:var(--ink)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.vb{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:16px;border-bottom:1px solid var(--line)}
+.vb div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.vb s{display:block;background:var(--brand);border-radius:3px 3px 0 0;min-height:2px;text-decoration:none}
+.vb s.bs{background:var(--blue);border-radius:0}
+.vb div:hover:before{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11.5px;padding:3px 6px;border-radius:5px;white-space:nowrap;z-index:2}
+.vbx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+.mx{border-collapse:separate;border-spacing:0;font-size:12.5px}
+.mx th,.mx td{padding:6px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.mx th:first-child,.mx td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+.mx th{background:#fff;white-space:normal;line-height:1.3;min-width:58px;vertical-align:bottom}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;line-height:20px;font-size:11px;font-weight:700;color:#fff}
+.dot.a{background:var(--ok)}.dot.p{background:#d9a441}.dot.r{background:var(--hot)}.dot.n{background:#fff;box-shadow:inset 0 0 0 1.5px #d5d9dd}
+.mlink{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--brand-soft);color:var(--brand-2);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:12px}
+.mlink small{display:block;font-weight:400;color:var(--brand-tx2);font-size:12.5px}
+/* 带配置的演示 */
+.pnote{background:#fff7e0;color:#6f5300;font-size:13px;line-height:1.45;padding:8px 24px;border-bottom:1px solid #f0e0ad}
+.pnote.err{background:var(--hot-soft);color:#8f2a1d;border-color:#f5d2cc}
+.brand i.two{font-size:13px;letter-spacing:-.02em}
+.ftag.f1{background:var(--brand-soft);color:var(--brand-2)}.ftag.f2{background:var(--blue-soft);color:var(--blue)}
+.row.nt{grid-template-columns:1fr auto}
+.vb s.f2{background:var(--blue);border-radius:0}
+@media (max-width:1180px){.cols{grid-template-columns:1fr}.fset{grid-template-columns:1fr}.fset .pv{display:none}}
+@media (max-width:980px){.sgrid{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .lay{display:block;background:none}
+  .side{position:sticky;top:0;z-index:8;height:auto;padding:8px 12px 0}
+  .brand{padding:2px 0 8px}
+  .brand i{width:28px;height:28px;font-size:14px}
+  .brand b{font-size:14px}
+  .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 8px 8px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:7px 11px;font-size:14px;margin:0}
+  .nav a svg{display:none}
+  .side__ft{position:static;display:none}
+  .top{position:static;height:auto;padding:10px 14px;flex-wrap:wrap}
+  .top h1{display:none}
+  .top__r{width:100%}
+  .srch{flex:1;width:auto}
+  .me span{display:none}
+  .ct{padding:12px 12px 90px}
+  .pnote{padding:7px 12px;font-size:12.5px}
+  .hello{font-size:14px}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:12px}
+  .kpi b{font-size:21px}
+  .card{padding:14px 12px}
+  .tw.big{display:none}
+  .cards{display:grid;gap:8px}
+  .rc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:start}
+  .rc .ck{margin-top:3px}
+  .rc b{font-weight:600;display:block}
+  .rc small{display:block;color:var(--muted);font-size:12.5px}
+  .rc code{font-size:12px;color:var(--muted)}
+  .filt select,.filt input{flex:1 1 40%;min-width:0}
+  .filt .sp{display:none}
+  .filt .btn{flex:1 1 40%}
+  .drawer{width:100%}
+  .dh,.db,.df{padding-left:14px;padding-right:14px}
+  .kv{grid-template-columns:84px 1fr}
+  .fld{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .fld>span:nth-child(2){grid-column:1;grid-row:1}
+  .fld.hd{display:none}
+  .fld .no{display:none}
+  .fld>span:nth-child(3){grid-column:1;grid-row:2;font-size:12.5px;color:var(--muted);align-self:center}
+  .fld>span:nth-child(4){grid-row:1;grid-column:2;justify-self:end}
+  .fld .acts{grid-column:2;grid-row:2}
+  .hb div{grid-template-columns:78px 1fr 84px}
+  .toast{left:12px;right:12px;max-width:none}
+  .mlink{display:flex}
+  .batch{bottom:10px;padding:10px 12px}
+  .batch span{flex:1 1 100%}
+  .batch .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){.toast,.sw,.sw:after{transition:none}.fld.new{animation:none}}
+</style>
+</head>
+<body>
+<div class="lay">
+  <aside class="side">
+    <div class="brand"><i>青</i><div><b>青禾实验学校</b><span>登记审批后台</span></div></div>
+    <nav class="nav" id="nav" aria-label="后台菜单"></nav>
+    <div class="side__ft">
+      <a href="../app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>手机填报端</a>
+      <button type="button" id="reset">恢复演示数据</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top"><h1 id="ttl">工作台</h1>
+      <div class="top__r"><input class="srch" id="srch" type="search" placeholder="搜编号、姓名、手机号、班级" aria-label="搜索提交记录">
+        <span class="me"><i>孟</i><span><b>孟晓岚</b> · 教务处 · 管理员</span></span></div></header>
+    <div class="ct" id="ct"></div>
+  </div>
+</div>
+<div id="layer"></div>
+<div id="modal"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+<script src="../shared.js"></script>
+<script>
+(function(){
+'use strict';
+var D=window.DJ,S=D.S,E=D.esc,ORG=D.ORG;
+var ct=document.getElementById('ct'),layer=document.getElementById('layer'),modal=document.getElementById('modal');
+var route='dash',openCode=null,flash='';
+var F={form:'all',st:'all',grp:'',range:'all',from:'',to:'',q:'',page:1,sel:{}};
+var SF={form:'qj'},ST={form:'qj',range:30};
+var PER=15,FS=S.forms;
+if(D.P){
+  document.title=ORG.name+' · 审核后台（演示）';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',D.THEMES[D.P.theme].sd);
+  var bi=document.querySelector('.brand i');bi.textContent=ORG.short;if(ORG.short.length>1)bi.className='two';
+  document.querySelector('.brand b').textContent=ORG.name;document.querySelector('.brand span').textContent='审核后台';
+  document.querySelector('.me i').textContent=ORG.admin.charAt(0);document.querySelector('.me>span').innerHTML='<b>'+E(ORG.admin)+'</b> · '+E(ORG.adminRole)+' · 管理员';
+  document.getElementById('srch').setAttribute('placeholder','搜编号'+(FS.some(function(f){return f.phoneKey})?'、手机号':'')+'、填写的内容');
+  F.form=FS.length>1?'all':FS[0].id;SF.form=FS[0].id;ST={form:FS[0].id,range:14};
+}
+if(D.P||D.PERR)document.querySelector('.main').insertAdjacentHTML('afterbegin','<div class="pnote'+(D.P?'':' err')+'" role="note">'+(D.P?'这是按你说的需求临时配的演示，单位、人名、数据都是编的；正式版按你们实际的流程和字段做':'链接里的配置没读出来，先给你看默认演示')+'</div>');
+document.querySelector('.side__ft a').setAttribute('href','../app/'+D.QS);
+function gen(){return !!D.P}
+function one(){return D.P&&S.forms.length===1}
+// 带配置时列表第二行：挑的两项 + 第几次提交
+function psub(r){return [D.summary(r),r.ver>1?'第 '+r.ver+' 次':''].filter(Boolean).join(' · ')}
+function whoHead(){if(S.forms.length>1)return '提交人';var f=S.forms[0],x=f.fields.filter(function(y){return y.k===f.whoKey})[0];return x&&f.whoKey!==f.nameKey?x.label:f.who}
+function whoSub(r){var f=D.form(r.f);return f.nameKey&&f.phoneKey?D.maskPhone(r.v[f.phoneKey]||''):''}
+var IC={
+ dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+ forms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+ stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>',
+ pr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></svg>'};
+var PAGES=[['dash','工作台'],['list','提交记录'],['forms','表单设置'],['stats','统计']];
+
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},2600)}
+function pill(r){return '<span class="pill s-'+D.stKey(r)+'">'+E(D.stName(r))+'</span>'}
+function ftag(r){if(gen())return one()?'':'<span class="ftag '+r.f+'">'+E(D.form(r.f).name)+'</span>';return '<span class="ftag '+r.f+'">'+(r.f==='qj'?'请假':'报送')+'</span>'}
+function pending(){return S.recs.filter(function(r){return r.st==='pending'})}
+function mins(t){return D.dn(t.slice(0,10))*1440+(+t.slice(11,13))*60+(+t.slice(14,16))}
+function sub(r){return r.f==='qj'?r.v.dept+' · '+D.mdd(r.v.start)+(D.nDays(r)>1?' 至 '+D.mdd(r.v.end):''):r.v.name+' 报送'+(r.ver>1?' · 第 '+r.ver+' 次':'')}
+
+/* ---------- 导航 ---------- */
+function renderNav(){var n=pending().length;
+  document.getElementById('nav').innerHTML=PAGES.map(function(p){return '<a href="#'+p[0]+'" class="'+(route===p[0]?'on':'')+'">'+IC[p[0]]+'<span>'+p[1]+'</span>'+(p[0]==='list'&&n?'<em>'+n+'</em>':'')+'</a>'}).join('');
+  document.getElementById('ttl').textContent=PAGES.filter(function(p){return p[0]===route})[0][1]}
+
+/* ---------- 工作台 ---------- */
+function renderDash(){
+  if(gen()){renderDashP();return}
+  var P=pending(),pq=P.filter(function(r){return r.f==='qj'}).length,today=S.recs.filter(function(r){return r.at.slice(0,10)===D.TODAY});
+  var away=S.recs.filter(function(r){return D.onLeave(r)||D.overdue(r)});away.sort(function(a,b){return D.overdue(b)-D.overdue(a)});
+  var over=away.filter(D.overdue).length;
+  var m30=D.addDays(D.TODAY,-29),mm=S.recs.filter(function(r){return r.at.slice(0,10)>=m30}),dec=0,ok=0;
+  mm.forEach(function(r){r.log.forEach(function(l){if(l.t==='pass'||l.t==='reject'){dec++;if(l.t==='pass')ok++}})});
+  var h=+((new Date()).getHours()),hi=h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好';
+  // 报送进度：最近要截止的事项
+  var bsF=D.form('bs'),items=(bsF.fields[0].opts||[]).filter(function(it){return D.DUE[it]!=null&&D.DUE[it]>=-3}).slice(0,3);
+  var prog=items.map(function(it){var units=it.indexOf('教研')===0?['语文组','数学组','英语组','理化生组']:D.CLASSES,
+    rs=S.recs.filter(function(r){return r.f==='bs'&&r.v.item===it}),a=0,p=0,j=0;
+    units.forEach(function(u){var x=rs.filter(function(r){return r.v.unit===u})[0];if(!x)return;if(x.st==='approved')a++;else if(x.st==='pending')p++;else j++});
+    var n=units.length,k=D.DUE[it];
+    return '<div><b>'+E(it)+'</b><small>'+(k<0?'已截止':k===0?'今天截止':D.mdd(D.addDays(D.TODAY,k))+' 截止')+' · 未交 '+(n-a-p-j)+'</small><div class="bar"><i style="width:'+a/n*100+'%;background:var(--ok)"></i><i style="width:'+p/n*100+'%;background:#d9a441"></i><i style="width:'+j/n*100+'%;background:var(--hot)"></i></div></div>'}).join('');
+  var feed=[];S.recs.forEach(function(r){r.log.forEach(function(l){if(l.t!=='submit')feed.push({r:r,l:l})})});feed.sort(function(a,b){return a.l.at<b.l.at?1:-1});
+  ct.innerHTML='<a class="mlink" href="../app/'+D.QS+'"><span>老师们用的是手机填报端<small>扫码填表、拿凭证、查进度</small></span><span>打开 →</span></a>'+
+   '<p class="hello">'+hi+'，<b>孟老师</b>。今天 '+D.md(D.TODAY)+' '+D.wk(D.TODAY)+'，待审 <b>'+P.length+'</b> 条，今天 <b>'+away.length+'</b> 位老师不在岗'+(over?'，<b style="color:var(--hot)">'+over+'</b> 位逾期没销假':'')+'。</p>'+
+   '<div class="kpis">'+
+    '<a class="kpi warn" href="#list" data-go-st="pending"><span>待审核</span><b>'+P.length+'</b><small>请假 '+pq+' · 报送 '+(P.length-pq)+'</small></a>'+
+    '<div class="kpi"><span>今天提交</span><b>'+today.length+'</b><small>截至 '+D.stamp().slice(11)+'</small></div>'+
+    '<div class="kpi"><span>今天不在岗</span><b>'+away.length+'</b><small>请假中、未销假</small></div>'+
+    '<a class="kpi alert" href="#list" data-go-st="over"><span>逾期未销假</span><b>'+over+'</b><small>假期过了还没登记返校</small></a>'+
+    '<div class="kpi"><span>近 30 天通过率</span><b>'+(dec?Math.round(ok/dec*100):0)+'%</b><small>审了 '+dec+' 次，驳回 '+(dec-ok)+' 次</small></div>'+
+   '</div><div class="cols"><div class="col">'+
+    '<section class="card"><h2>待我审核 <a href="#list" data-go-st="pending">全部 '+P.length+' 条 →</a></h2><div class="list">'+
+     (P.length?P.slice(0,8).map(function(r){return '<div class="row" data-open="'+r.code+'">'+ftag(r)+'<div><b>'+E(D.who(r))+' · '+E(D.title(r))+'</b><small>'+E(sub(r))+' · '+D.when(r.at)+(r.lv>1?' · 第 '+(r.step+1)+'/'+r.lv+' 级':'')+'</small></div>'+
+       '<div class="acts"><button class="btn btn--sm btn--line" type="button" data-rej="'+r.code+'">驳回</button><button class="btn btn--sm" type="button" data-pass="'+r.code+'">通过</button></div></div>'}).join(''):'<p class="empty">都审完了 👍</p>')+'</div></section>'+
+    '<section class="card"><h2>最近动态</h2><div class="feed">'+feed.slice(0,6).map(function(x){var l=x.l;return '<div><b>'+E(l.by)+'</b> '+E(D.logText(x.r,l))+' · '+E(D.who(x.r))+' '+E(D.title(x.r))+'　'+D.when(l.at)+'</div>'}).join('')+'</div></section>'+
+   '</div><div class="col">'+
+    '<section class="card"><h2>今天不在岗 <small>'+away.length+' 位</small></h2><div class="away">'+(away.length?away.map(function(r){var o=D.overdue(r);return '<div data-open="'+r.code+'" style="cursor:pointer"><b>'+E(r.v.name)+'</b><small>'+E(r.v.dept)+' · '+E(r.v.kind)+(r.v.sub?' · '+E(r.v.sub):'')+'</small><span class="'+(o?'over':'')+'">'+(o?'该 '+D.mdd(D.addDays(r.v.end,1))+' 回<br>未销假':D.mdd(r.v.end)+' 回')+'</span></div>'}).join(''):'<p class="empty">今天全员在岗</p>')+'</div></section>'+
+    '<section class="card"><h2>报送进度 <a href="#stats" data-go-sf="bs">看全部 →</a></h2><div class="leg"><span><i style="background:var(--ok)"></i>已通过</span><span><i style="background:#d9a441"></i>待审</span><span><i style="background:var(--hot)"></i>退回</span><span><i style="background:#eef0f2"></i>未交</span></div><div class="prog">'+prog+'</div></section>'+
+   '</div></div>'}
+
+// 带配置的工作台：没有「今天不在岗」「报送进度」，换成各表单进度 + 按分组（或单选字段）分布
+function groupBars(f,L,lim){var gf=f.fields.filter(function(x){return x.k===f.groupKey})[0];if(!gf)return '';
+  var opts=(gf.opts||[]).slice();L.forEach(function(r){var v=r.v[gf.k];if(v&&typeof v==='string'&&opts.indexOf(v)<0)opts.push(v)});
+  var G=opts.map(function(g){var rs=L.filter(function(r){return r.v[gf.k]===g});return {g:g,n:rs.length,a:rs.filter(function(r){return r.st==='approved'}).length,p:rs.filter(function(r){return r.st==='pending'}).length,j:rs.filter(function(r){return r.st==='rejected'}).length}}).filter(function(x){return x.n});
+  G.sort(function(a,b){return b.n-a.n});if(lim)G=G.slice(0,lim);var mx=Math.max.apply(null,G.map(function(x){return x.n}).concat([1]));
+  return G.length?'<div class="hb">'+G.map(function(x){return '<div><span title="'+E(x.g)+'">'+E(x.g)+'</span><i><s style="width:'+x.a/mx*100+'%;background:var(--ok)"></s><s style="width:'+x.p/mx*100+'%;background:#d9a441"></s><s style="width:'+x.j/mx*100+'%;background:var(--hot)"></s></i><em><b>'+x.n+'</b> 份</em></div>'}).join('')+'</div>':'<p class="empty">这段时间没有记录</p>'}
+function optBars(x,L){var n=L.length||1,rows=(x.opts||[]).map(function(o){return {o:o,c:L.filter(function(r){return r.v[x.k]===o}).length}}),mx=Math.max.apply(null,rows.map(function(y){return y.c}).concat([1]));
+  return '<div class="hb">'+rows.map(function(y){return '<div><span title="'+E(y.o)+'">'+E(y.o)+'</span><i><s style="width:'+y.c/mx*100+'%;background:var(--brand)"></s></i><em><b>'+y.c+'</b> '+Math.round(y.c/n*100)+'%</em></div>'}).join('')+'</div>'}
+var LEG='<div class="leg"><span><i style="background:var(--ok)"></i>已通过</span><span><i style="background:#d9a441"></i>待审</span><span><i style="background:var(--hot)"></i>驳回待重报</span></div>';
+function renderDashP(){
+  var FS=S.forms,o1=FS.length===1,f0=FS[0],P=pending(),today=S.recs.filter(function(r){return r.at.slice(0,10)===D.TODAY}),rj=S.recs.filter(function(r){return r.st==='rejected'});
+  var w7=S.recs.filter(function(r){return r.at.slice(0,10)>=D.addDays(D.TODAY,-6)}).length,m14=D.addDays(D.TODAY,-13),dec=0,ok=0;
+  S.recs.filter(function(r){return r.at.slice(0,10)>=m14}).forEach(function(r){r.log.forEach(function(l){if(l.t==='pass'||l.t==='reject'){dec++;if(l.t==='pass')ok++}})});
+  var h=+((new Date()).getHours()),hi=h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好',re=P.filter(function(r){return r.ver>1}).length;
+  var prog=FS.map(function(f){var rs=S.recs.filter(function(r){return r.f===f.id}),a=rs.filter(function(r){return r.st==='approved'}).length,p=rs.filter(function(r){return r.st==='pending'}).length,j=rs.filter(function(r){return r.st==='rejected'}).length,n=rs.length||1;
+    return '<div><b>'+E(f.name)+'</b><small>共 '+rs.length+' 份 · 待审 '+p+'</small><div class="bar"><i style="width:'+a/n*100+'%;background:var(--ok)"></i><i style="width:'+p/n*100+'%;background:#d9a441"></i><i style="width:'+j/n*100+'%;background:var(--hot)"></i></div></div>'}).join('');
+  var L0=S.recs.filter(function(r){return r.f===f0.id}),gf=f0.fields.filter(function(x){return x.k===f0.groupKey})[0],rf=f0.fields.filter(function(x){return x.type==='radio'})[0],dist='';
+  if(gf)dist='<section class="card"><h2>按'+E(gf.label)+' <a href="#stats">看统计 →</a></h2>'+LEG+groupBars(f0,L0,6)+'</section>';
+  else if(rf)dist='<section class="card"><h2>按'+E(rf.label)+' <a href="#stats">看统计 →</a></h2>'+optBars(rf,L0)+'</section>';
+  var feed=[];S.recs.forEach(function(r){r.log.forEach(function(l){if(l.t!=='submit')feed.push({r:r,l:l})})});feed.sort(function(a,b){return a.l.at<b.l.at?1:-1});
+  ct.innerHTML='<a class="mlink" href="../app/'+D.QS+'"><span>'+E(f0.who)+'用的是手机填报端<small>扫码填表、拿'+E(f0.voucher)+'、查进度</small></span><span>打开 →</span></a>'+
+   '<p class="hello">'+hi+'，<b>'+E(ORG.admin)+'</b>。今天 '+D.md(D.TODAY)+' '+D.wk(D.TODAY)+'，待审 <b>'+P.length+'</b> 条'+(rj.length?'，<b style="color:var(--hot)">'+rj.length+'</b> 条驳回的等'+E(f0.who)+'改好重报':'')+'。</p>'+
+   '<div class="kpis">'+
+    '<a class="kpi warn" href="#list" data-go-st="pending"><span>待审核</span><b>'+P.length+'</b><small>'+(o1?'其中重报的 '+re+' 条':FS.map(function(f){return E(f.name.slice(0,4))+' '+P.filter(function(r){return r.f===f.id}).length}).join(' · '))+'</small></a>'+
+    '<div class="kpi"><span>今天提交</span><b>'+today.length+'</b><small>截至 '+D.stamp().slice(11)+'</small></div>'+
+    '<div class="kpi"><span>近 7 天提交</span><b>'+w7+'</b><small>一共 '+S.recs.length+' 份</small></div>'+
+    '<a class="kpi alert" href="#list" data-go-st="rejected"><span>驳回待重报</span><b>'+rj.length+'</b><small>原因已发到'+E(f0.who)+'手机上</small></a>'+
+    '<div class="kpi"><span>近 14 天通过率</span><b>'+(dec?Math.round(ok/dec*100):0)+'%</b><small>审了 '+dec+' 次，驳回 '+(dec-ok)+' 次</small></div>'+
+   '</div><div class="cols"><div class="col">'+
+    '<section class="card"><h2>待我审核 <a href="#list" data-go-st="pending">全部 '+P.length+' 条 →</a></h2><div class="list">'+
+     (P.length?P.slice(0,8).map(function(r){return '<div class="row'+(o1?' nt':'')+'" data-open="'+r.code+'">'+ftag(r)+'<div><b>'+E(D.who(r))+' · '+E(D.title(r))+'</b><small>'+E([psub(r),D.when(r.at),r.lv>1?'第 '+(r.step+1)+'/'+r.lv+' 级 · '+D.nextRole(r):''].filter(Boolean).join(' · '))+'</small></div>'+
+       '<div class="acts"><button class="btn btn--sm btn--line" type="button" data-rej="'+r.code+'">驳回</button><button class="btn btn--sm" type="button" data-pass="'+r.code+'">'+(r.lv>r.step+1?'同意':'通过')+'</button></div></div>'}).join(''):'<p class="empty">都审完了 👍</p>')+'</div></section>'+
+    '<section class="card"><h2>最近动态</h2><div class="feed">'+feed.slice(0,6).map(function(x){var l=x.l;return '<div><b>'+E(l.by)+'</b> '+E(D.logText(x.r,l))+' · '+E(D.who(x.r))+' '+E(D.title(x.r))+'　'+D.when(l.at)+'</div>'}).join('')+'</div></section>'+
+   '</div><div class="col">'+
+    '<section class="card"><h2>处理进度 <a href="#list">看全部 →</a></h2>'+LEG+'<div class="prog">'+prog+'</div></section>'+dist+
+   '</div></div>'}
+
+/* ---------- 提交记录 ---------- */
+function inRange(r){var d=r.at.slice(0,10);
+  if(F.range==='today')return d===D.TODAY;if(F.range==='7')return D.dn(D.TODAY)-D.dn(d)<7;if(F.range==='30')return D.dn(D.TODAY)-D.dn(d)<30;
+  if(F.range==='custom'){if(F.from&&d<F.from)return false;if(F.to&&d>F.to)return false}return true}
+function matchQ(r){if(!F.q)return true;var q=F.q.toLowerCase(),v=r.v;
+  if(gen())return [r.code].concat(Object.keys(v).map(function(k){return typeof v[k]==='string'||typeof v[k]==='number'?v[k]:''})).join(' ').toLowerCase().indexOf(q)>=0;
+  return [r.code,v.name,v.phone,v.dept,v.unit,v.item,v.kind,v.reason].join(' ').toLowerCase().indexOf(q)>=0}
+function stMatch(r,st){if(st==='all')return true;var k=D.stKey(r);return st==='approved'?k==='approved':k===st}
+function filtered(skipSt){return S.recs.filter(function(r){return (F.form==='all'||r.f===F.form)&&(skipSt||stMatch(r,F.st))&&inRange(r)&&matchQ(r)&&(!F.grp||D.groupOf(r)===F.grp)})}
+function renderList(){
+  var base=filtered(true),L=filtered(false),pages=Math.max(1,Math.ceil(L.length/PER));if(F.page>pages)F.page=pages;
+  var page=L.slice((F.page-1)*PER,F.page*PER),cnt=function(st){return base.filter(function(r){return stMatch(r,st)}).length};
+  var sts=[['all','全部'],['pending','待审核'],['approved','已通过'],['rejected',gen()?'已驳回':'驳回 / 退回']];if(F.form!=='bs'&&!gen())sts.push(['done','已销假'],['over','逾期未销假']);
+  var fq=S.recs.filter(function(r){return r.f==='qj'}).length,fb=S.recs.length-fq,o1=one(),G=gen();
+  var tabs=G?(o1?[]:[['all','全部',S.recs.length]].concat(S.forms.map(function(f){return [f.id,f.name,S.recs.filter(function(r){return r.f===f.id}).length]}))):[['all','全部',S.recs.length],['qj','请假销假',fq],['bs','材料报送',fb]];
+  var hasG=F.form!=='all'&&!!D.form(F.form).groupKey;
+  var grpOpts=!hasG?[]:(D.form(F.form).fields.filter(function(x){return x.k===D.form(F.form).groupKey})[0]||{opts:[]}).opts||[];
+  var nsel=Object.keys(F.sel).filter(function(k){return F.sel[k]}).length,allOn=page.length&&page.every(function(r){return F.sel[r.code]});
+  ct.innerHTML='<div class="card">'+
+   (tabs.length?'<div class="ftabs" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" aria-selected="'+(F.form===t[0])+'" class="'+(F.form===t[0]?'on':'')+'" data-form="'+t[0]+'">'+E(t[1])+'<small>'+t[2]+'</small></button>'}).join('')+'</div>':'')+
+   '<div class="tabs">'+sts.map(function(s){var n=cnt(s[0]);return '<button type="button" class="'+(F.st===s[0]?'on':'')+'" data-st="'+s[0]+'">'+s[1]+(s[0]==='pending'||s[0]==='over'?(n?'<em>'+n+'</em>':''):' '+n)+'</button>'}).join('')+'</div>'+
+   '<div class="filt">'+
+    (!hasG?'':'<select id="fGrp" aria-label="按'+E(D.form(F.form).groupName)+'筛选"><option value="">全部'+E(D.form(F.form).groupName)+'</option>'+grpOpts.map(function(o){return '<option'+(o===F.grp?' selected':'')+'>'+E(o)+'</option>'}).join('')+'</select>')+
+    '<select id="fRange" aria-label="提交日期"><option value="all">全部日期</option><option value="today"'+(F.range==='today'?' selected':'')+'>今天</option><option value="7"'+(F.range==='7'?' selected':'')+'>近 7 天</option><option value="30"'+(F.range==='30'?' selected':'')+'>近 30 天</option><option value="custom"'+(F.range==='custom'?' selected':'')+'>自选日期…</option></select>'+
+    (F.range==='custom'?'<input type="date" id="fFrom" value="'+F.from+'" aria-label="从"><input type="date" id="fTo" value="'+F.to+'" aria-label="到">':'')+
+    (F.q?'<span class="pill s-done">搜「'+E(F.q)+'」 <a href="#" id="clrQ" style="margin-left:4px">×</a></span>':'')+
+    '<span class="sp"></span><button class="btn btn--line btn--sm" type="button" id="exp">'+IC.dl+'导出 Excel</button></div>'+
+   '<div class="tw big"><table><thead><tr><th><input class="ck" type="checkbox" id="ckAll" aria-label="全选本页"'+(allOn?' checked':'')+'></th><th>编号</th>'+(o1?'':'<th>类型</th>')+'<th>'+(G?E(whoHead()):'提交人 / 单位')+'</th><th>内容</th><th>提交时间</th><th>状态</th><th></th></tr></thead><tbody>'+
+    (page.length?page.map(function(r){if(G)return '<tr class="click'+(F.sel[r.code]?' sel':'')+'" data-open="'+r.code+'"><td><input class="ck" type="checkbox" data-ck="'+r.code+'"'+(F.sel[r.code]?' checked':'')+' aria-label="选择 '+r.code+'"></td><td class="code">'+r.code+'</td>'+(o1?'':'<td>'+ftag(r)+'</td>')+
+      '<td><b style="font-weight:600">'+E(D.who(r))+'</b><span class="sub">'+E(whoSub(r))+'</span></td><td class="cnt">'+E(D.title(r))+'<span class="sub">'+E(psub(r))+'</span></td>'+
+      '<td>'+D.when(r.at)+'</td><td>'+pill(r)+'</td><td>'+(r.st==='pending'?'<button class="btn btn--sm" type="button" data-open="'+r.code+'">审核</button>':'<button class="btn btn--sm btn--line" type="button" data-open="'+r.code+'">查看</button>')+'</td></tr>';
+      return '<tr class="click'+(F.sel[r.code]?' sel':'')+(flash===r.code?' new':'')+'" data-open="'+r.code+'"><td><input class="ck" type="checkbox" data-ck="'+r.code+'"'+(F.sel[r.code]?' checked':'')+' aria-label="选择 '+r.code+'"></td><td class="code">'+r.code+'</td><td>'+ftag(r)+'</td>'+
+      '<td><b style="font-weight:600">'+E(D.who(r))+'</b><span class="sub">'+E(r.f==='qj'?r.v.dept:r.v.name)+'</span></td><td class="cnt">'+E(D.title(r))+'<span class="sub">'+E(r.f==='qj'?D.mdd(r.v.start)+' 至 '+D.mdd(r.v.end)+' · '+r.v.reason:(r.v.files||[]).length+' 个附件'+((r.v.photos||[]).length?' · '+r.v.photos.length+' 张照片':''))+'</span></td>'+
+      '<td>'+D.when(r.at)+'</td><td>'+pill(r)+'</td><td>'+(r.st==='pending'?'<button class="btn btn--sm" type="button" data-open="'+r.code+'">审核</button>':'<button class="btn btn--sm btn--line" type="button" data-open="'+r.code+'">查看</button>')+'</td></tr>'}).join(''):'<tr><td colspan="'+(o1?7:8)+'" class="empty">没有符合条件的记录</td></tr>')+
+   '</tbody></table></div>'+
+   '<div class="cards">'+(page.length?page.map(function(r){return '<div class="rc" data-open="'+r.code+'"><input class="ck" type="checkbox" data-ck="'+r.code+'"'+(F.sel[r.code]?' checked':'')+' aria-label="选择 '+r.code+'"><div><b>'+(o1?'':ftag(r)+' ')+E(D.who(r))+' · '+E(D.title(r))+'</b><small>'+E(G?psub(r):sub(r))+'</small><code>'+r.code+' · '+D.when(r.at)+'</code></div>'+pill(r)+'</div>'}).join(''):'<p class="empty">没有符合条件的记录</p>')+'</div>'+
+   '<div class="pager"><span>共 '+L.length+' 条'+(L.length>PER?'，第 '+F.page+' / '+pages+' 页':'')+'</span><div>'+(pages>1?Array.apply(null,{length:pages}).map(function(_,i){return '<button type="button" class="'+(F.page===i+1?'on':'')+'" data-page="'+(i+1)+'">'+(i+1)+'</button>'}).join(''):'')+'</div></div>'+
+   (nsel?'<div class="batch"><span>已选 '+nsel+' 条</span><button class="btn btn--sm" type="button" id="bPass">批量通过</button><button class="btn btn--sm btn--line" type="button" id="bPrint">'+IC.pr+'打印凭证</button><button class="btn btn--sm btn--line" type="button" id="bExp">导出所选</button><button class="btn btn--sm btn--line" type="button" id="bClr">取消</button></div>':'')+
+  '</div>'}
+
+/* ---------- 详情抽屉 ---------- */
+function renderDrawer(){
+  var r=D.rec(openCode);if(!r){layer.innerHTML='';openCode=null;return}
+  var f=D.form(r.f),k=D.stKey(r);
+  var kv=f.fields.map(function(x){var v=r.v[x.k];if(v==null||v===''||(typeof v!=='string'&&!v.length))return '<dt>'+E(x.label)+'</dt><dd style="color:#a0a5ab">未填</dd>';
+    var h;if(x.type==='image')h='<div class="thumbs">'+v.map(function(im,i){return '<img src="'+im.u+'" alt="'+E(im.n)+'" data-view="'+x.k+':'+i+'">'}).join('')+'</div>';
+    else if(x.type==='file')h=v.map(function(fl,i){var ext=(fl.n.split('.').pop()||'').toLowerCase();return '<button class="fl" type="button" data-file="'+x.k+':'+i+'"><i class="x-'+E(ext)+'">'+E(ext.toUpperCase().slice(0,4))+'</i><b>'+E(fl.n)+'</b><small>'+D.fmtSize(fl.s)+'</small></button>'}).join('');
+    else h=E(gen()&&x.type==='phone'?D.maskPhone(String(v)):v)+(x.k==='end'?'　<small style="color:var(--muted)">共 '+D.nDays(r)+' 天</small>':'');
+    return '<dt>'+E(x.label)+'</dt><dd>'+h+'</dd>'}).join('');
+  var lv=r.f==='qj'||(f.gen&&r.lv>1)?f.levels.slice(0,r.lv).map(function(n,i){var c=r.st==='rejected'?'':i<r.step||r.st!=='pending'?'done':i===r.step?'now':'';return '<span class="'+c+'">'+(c==='done'?'✓ ':'')+E(n)+'</span>'}).join('<i>→</i>'):'';
+  var tl=r.log.map(function(l){return '<li class="'+(l.t==='reject'?'reject':l.t==='back'?'back':l.t==='pass'?'pass':'')+'"><b>'+E(D.logText(r,l))+'</b><small>'+E(l.by)+(l.role?' · '+E(l.role):'')+' · '+l.at+'</small>'+(l.note?'<p>'+E(l.note)+'</p>':'')+'</li>'}).join('')+
+    (r.st==='pending'?'<li class="wait"><b>等 '+E(D.nextRole(r))+' 审批</b><small>'+(r.lv>1?'第 '+(r.step+1)+' / '+r.lv+' 级':'演示里管理员可以代审每一级')+'</small></li>':'');
+  var foot='';
+  if(r.st==='pending')foot='<textarea id="opn" placeholder="审核意见（可不填，通过时填报人看得到）" aria-label="审核意见"></textarea><div class="r"><button class="btn btn--line" type="button" data-rej="'+r.code+'">'+(r.f==='bs'?'退回重报':'驳回')+'</button><button class="btn" type="button" data-pass="'+r.code+'" data-opn="1">'+(r.lv>r.step+1?'同意，转 '+E(f.levels[r.step+1]):'审核通过')+'</button></div>';
+  var tools='<div class="r"><button class="btn btn--line btn--sm" type="button" data-print="'+r.code+'">'+IC.pr+'打印凭证</button>'+(r.f==='qj'&&r.st==='approved'&&D.dn(r.v.start)<=D.dn(D.TODAY)?'<button class="btn btn--line btn--sm" type="button" data-back="'+r.code+'">代为销假</button>':'')+'</div>';
+  layer.innerHTML='<div class="mask" data-close></div><aside class="drawer" role="dialog" aria-label="提交详情"><div class="dh"><div><h3>'+E(D.who(r))+' · '+E(D.title(r))+'</h3><p>'+r.code+' · '+r.at+' 提交'+(r.ver>1?' · 第 '+r.ver+' 次':'')+'</p></div>'+pill(r)+'<button class="x" type="button" data-close aria-label="关闭">×</button></div>'+
+   '<div class="db">'+(lv?'<h4>审批层级（'+E(f.levelRule)+'）</h4><div class="lvl">'+lv+'</div>':'')+
+   '<h4>填写的内容</h4><dl class="kv">'+kv+'</dl>'+(r.back?'<h4>销假</h4><dl class="kv"><dt>返校日期</dt><dd>'+r.back.date+'</dd></dl>':'')+
+   '<h4>审批记录</h4><ol class="tl">'+tl+'</ol><h4>'+(f.gen?E(f.voucher)+'（'+E(f.who)+'手机上看到的）':'电子凭证（填报人手机上看到的）')+'</h4><div class="dvc">'+D.voucher(r)+'</div></div>'+
+   '<div class="df">'+foot+tools+'</div></aside>'}
+
+/* ---------- 驳回弹窗 ---------- */
+var QUICK={qj:['课务没安排好，先跟教务处定好代课老师再提交','病假超过 2 天要附医院证明，补上照片再提交','期末联考周原则上不批事假，能否换个日期？','日期填错了，请核对后重新提交'],
+  bs:['缺几户的照片，补齐后重新报送','用的是旧模板，请下载新模板重填','签字页没有签名，签好拍照重新上传','数据有空缺，补全后重新报送']};
+function rejectModal(code){var r=D.rec(code),bs=r.f==='bs';
+  modal.innerHTML='<div class="modal" data-mclose><div class="mbox" role="dialog" aria-label="'+(bs?'退回':'驳回')+'"><h3>'+(bs?'退回重报':'驳回')+' · '+E(D.who(r))+'</h3><p>写清楚哪里不行、怎么改，填报人手机上看得到，改好能直接重新提交。</p>'+
+   '<div class="qk">'+(D.quick(r.f)||QUICK[r.f]).map(function(q){return '<button type="button" data-qk>'+E(q)+'</button>'}).join('')+'</div>'+
+   '<textarea id="rjTxt" placeholder="'+(bs?'退回':'驳回')+'原因（必填）" aria-label="原因"></textarea><p class="err" id="rjErr">请写一下原因</p>'+
+   '<div class="ft"><button class="btn btn--line" type="button" data-mclose>取消</button><button class="btn btn--hot" type="button" id="rjOk" data-code="'+code+'">确认'+(bs?'退回':'驳回')+'</button></div></div></div>';
+  setTimeout(function(){var t=document.getElementById('rjTxt');if(t)t.focus()},50)}
+
+/* ---------- 表单设置 ---------- */
+var LOCK={phone:'查进度要用',name:'凭证上要用',start:'算天数要用',end:'算天数要用',dept:'统计按部门',unit:'统计按单位',item:'报送进度要用'};
+// 哪些字段不能删、手机号不能改选填（带配置的按认出来的姓名、手机号、分组字段）
+function lockOf(f,x){if(!f.gen)return LOCK[x.k];return x.k===f.phoneKey?'查进度要用':x.k===f.nameKey?'凭证上要用':x.k===f.groupKey?'统计要用':''}
+function isPh(f,x){return f.gen?x.k===f.phoneKey:x.k==='phone'}
+function renderForms(){
+  var f=D.form(SF.form),n=S.recs.filter(function(r){return r.f===f.id}).length;
+  ct.innerHTML='<div class="fset"><div class="col"><div class="card">'+
+   '<div class="ftabs">'+S.forms.map(function(x){return '<button type="button" class="'+(x.id===f.id?'on':'')+'" data-sform="'+x.id+'">'+E(x.name)+'<small>'+x.fields.length+' 个字段</small></button>'}).join('')+'</div>'+
+   '<dl class="fmeta"><dt>说明</dt><dd>'+E(f.desc)+'</dd><dt>编号</dt><dd><code>'+f.prefix+'</code> + 日期 + 当天序号，如 '+f.prefix+D.TODAY.replace(/-/g,'')+'-001</dd><dt>审批</dt><dd>'+f.levels.map(E).join(' → ')+'（'+E(f.levelRule)+'）</dd><dt>凭证</dt><dd>'+E(f.voucher)+'，已提交 '+n+' 份</dd></dl></div>'+
+   '<div class="card"><h2>字段 <small>改完填报端马上生效</small></h2>'+
+   '<div class="fld hd"><span></span><span>字段名</span><span>类型</span><span>必填</span><span style="text-align:right">操作</span></div>'+
+   f.fields.map(function(x,i){var lk=lockOf(f,x);return '<div class="fld'+(flash==='fld:'+x.k?' new':'')+'"><span class="no">'+(i+1)+'</span><span><b>'+E(x.label)+'</b>'+(lk?'<span class="lock">🔒 '+lk+'</span>':'')+(x.opts&&(x.type==='radio'||x.type==='select')?'<span class="opts">'+x.opts.map(E).join(' / ')+'</span>':x.tip?'<span class="opts">'+E(x.tip)+'</span>':'')+'</span>'+
+    '<span>'+D.TYPES[x.type]+'</span><span><button type="button" class="sw'+(x.req?' on':'')+'" role="switch" aria-checked="'+(!!x.req)+'" aria-label="'+E(x.label)+' 必填" data-req="'+i+'"'+(isPh(f,x)?' disabled':'')+'></button></span>'+
+    '<span class="acts"><button type="button" data-mv="'+i+':-1" aria-label="上移"'+(i===0?' disabled':'')+'>↑</button><button type="button" data-mv="'+i+':1" aria-label="下移"'+(i===f.fields.length-1?' disabled':'')+'>↓</button><button type="button" data-edit="'+i+'">编辑</button><button type="button" data-delf="'+i+'"'+(lk?' disabled title="'+lk+'，不能删"':'')+'>删除</button></span></div>'}).join('')+
+   '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" type="button" id="addF">＋ 加一个字段</button><button class="btn btn--line" type="button" id="rstF">恢复这张表的默认字段</button><a class="btn btn--line" href="../app/'+D.QS+'#fill/'+f.id+'" target="_blank" rel="noopener">在手机填报端打开</a></div></div></div>'+
+   '<div class="pv"><div class="phone"><iframe id="pvf" title="填报端预览" src="../app/'+D.QS+'#fill/'+f.id+'"></iframe></div><p>填报端预览 · 跟'+(f.gen?E(f.who):'老师')+'手机上看到的一样</p></div></div>'}
+function refreshPreview(){var fr=document.getElementById('pvf');if(fr)try{fr.contentWindow.location.reload()}catch(e){fr.src=fr.src}}
+function fieldModal(i){var f=D.form(SF.form),x=i==null?{label:'',type:'text',req:0,opts:[],tip:''}:f.fields[i],lk=i!=null&&lockOf(f,x);
+  modal.innerHTML='<div class="modal" data-mclose><div class="mbox" role="dialog" aria-label="字段"><h3>'+(i==null?'加一个字段':'编辑字段')+'</h3><p>'+E(f.name)+' · 加完填报端马上能看到</p>'+
+   '<div class="fr"><label for="fdL">字段名</label><input type="text" id="fdL" value="'+E(x.label)+'" placeholder="'+(f.gen?'如：备注':'如：是否离开本市')+'"></div>'+
+   '<div class="fr"><label for="fdT">类型</label><select id="fdT"'+(lk?' disabled':'')+'>'+Object.keys(D.TYPES).map(function(t){return '<option value="'+t+'"'+(t===x.type?' selected':'')+'>'+D.TYPES[t]+'</option>'}).join('')+'</select></div>'+
+   '<div class="fr" id="fdOw"><label for="fdO">选项（一行一个）</label><textarea id="fdO" placeholder="是&#10;否">'+E((x.opts||[]).join('\n'))+'</textarea></div>'+
+   '<div class="fr"><label for="fdP">填写提示（可不填）</label><input type="text" id="fdP" value="'+E(x.tip||'')+'" placeholder="显示在输入框下面的小字"></div>'+
+   '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="fdR" class="ck"'+(x.req?' checked':'')+(i!=null&&isPh(f,x)?' disabled':'')+'> 必填</label><p class="err" id="fdErr"></p>'+
+   '<div class="ft"><button class="btn btn--line" type="button" data-mclose>取消</button><button class="btn" type="button" id="fdOk" data-i="'+(i==null?'':i)+'">保存</button></div></div></div>';
+  syncOpt();setTimeout(function(){document.getElementById('fdL').focus()},50)}
+function syncOpt(){var t=document.getElementById('fdT');if(t)document.getElementById('fdOw').style.display=t.value==='radio'||t.value==='select'?'':'none'}
+function saveField(){var f=D.form(SF.form),iv=document.getElementById('fdOk').getAttribute('data-i'),i=iv===''?null:+iv;
+  var L=document.getElementById('fdL').value.trim(),T=document.getElementById('fdT').value,O=document.getElementById('fdO').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),err=document.getElementById('fdErr');
+  if(!L){err.textContent='写一下字段名';err.classList.add('show');return}
+  if((T==='radio'||T==='select')&&O.length<2){err.textContent='单选、下拉至少要两个选项';err.classList.add('show');return}
+  if(f.fields.some(function(x,j){return j!==i&&x.label===L})){err.textContent='已经有叫「'+L+'」的字段了';err.classList.add('show');return}
+  var x=i==null?{k:'c'+Date.now().toString(36)}:f.fields[i];x.label=L;x.type=T;x.opts=(T==='radio'||T==='select')?O:undefined;x.tip=document.getElementById('fdP').value.trim()||undefined;x.req=document.getElementById('fdR').checked?1:0;
+  if(i==null){var at=f.fields.length;for(var j=f.fields.length-1;j>=0;j--){if(f.fields[j].type==='image'||f.fields[j].type==='file')at=j;else break}f.fields.splice(at,0,x)}
+  D.save();modal.innerHTML='';flash='fld:'+x.k;renderForms();flash='';refreshPreview();toast(i==null?'加好了，填报端已经能看到「'+L+'」':'已保存')}
+
+/* ---------- 统计 ---------- */
+function renderStats(){
+  if(gen()){renderStatsP();return}
+  var f=D.form(ST.form),from=ST.range?D.addDays(D.TODAY,-(ST.range-1)):'',L=S.recs.filter(function(r){return r.f===f.id&&(!from||r.at.slice(0,10)>=from)});
+  var dec=[],ok=0,rj=0;L.forEach(function(r){var s=mins(r.at);for(var i=0;i<r.log.length;i++){var l=r.log[i];if(l.t==='pass'||l.t==='reject'){dec.push(mins(l.at)-s);if(l.t==='pass')ok++;else rj++;break}}});
+  var avg=dec.length?dec.reduce(function(a,b){return a+b},0)/dec.length:0,avgT=avg<60?Math.round(avg)+' 分钟':(avg/60).toFixed(1)+' 小时';
+  var keys=f.id==='qj'?[['pending','待审核','#d9a441'],['approved','已通过','#14825a'],['done','已销假','#8a929b'],['over','逾期未销假','#d0402f'],['rejected','已驳回','#e9a093']]:[['pending','待审核','#d9a441'],['approved','已通过','#14825a'],['rejected','已退回','#d0402f']];
+  var byK={};L.forEach(function(r){var k=D.stKey(r);byK[k]=(byK[k]||0)+1});var mxS=Math.max.apply(null,keys.map(function(k){return byK[k[0]]||0}).concat([1]));
+  // 按部门 / 报送单位
+  var gf=f.fields.filter(function(x){return x.k===f.groupKey})[0],groups=(gf&&gf.opts)||[],G=groups.map(function(g){var rs=L.filter(function(r){return r.v[f.groupKey]===g});
+    return {g:g,n:rs.length,a:rs.filter(function(r){return r.st==='approved'||r.st==='done'}).length,p:rs.filter(function(r){return r.st==='pending'}).length,j:rs.filter(function(r){return r.st==='rejected'}).length,d:rs.reduce(function(s,r){return s+(r.f==='qj'&&r.st!=='rejected'?D.nDays(r):0)},0)}});
+  G.sort(function(a,b){return b.n-a.n});var mxG=Math.max.apply(null,G.map(function(x){return x.n}).concat([1]));
+  // 每天提交
+  var nd=ST.range||30,daysArr=[];for(var i=nd-1;i>=0;i--){var d=D.addDays(D.TODAY,-i);daysArr.push({d:d,n:L.filter(function(r){return r.at.slice(0,10)===d}).length})}
+  var mxD=Math.max.apply(null,daysArr.map(function(x){return x.n}).concat([1]));
+  var extra='';
+  if(f.id==='qj'){var kinds=(f.fields.filter(function(x){return x.k==='kind'})[0]||{opts:[]}).opts.map(function(k){var rs=L.filter(function(r){return r.v.kind===k&&r.st!=='rejected'});return {k:k,n:rs.length,d:rs.reduce(function(s,r){return s+D.nDays(r)},0)}});
+    var mxK=Math.max.apply(null,kinds.map(function(x){return x.d}).concat([1]));
+    extra='<section class="card"><h2>按请假类型 <small>人次 · 天数（不含驳回）</small></h2><div class="hb">'+kinds.map(function(x){return '<div><span>'+E(x.k)+'</span><i><s style="width:'+x.d/mxK*100+'%;background:var(--brand)"></s></i><em><b>'+x.n+'</b> 次 '+x.d+' 天</em></div>'}).join('')+'</div></section>';
+  }else{var items=(f.fields.filter(function(x){return x.k==='item'})[0]||{opts:[]}).opts,units=D.UNITS;
+    extra='<section class="card" style="grid-column:1/-1"><h2>报送进度 <small>每个单位每个事项交了没有、过没过</small></h2><div class="leg"><span><i style="background:var(--ok)"></i>已通过</span><span><i style="background:#d9a441"></i>待审</span><span><i style="background:var(--hot)"></i>退回待重报</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #d5d9dd"></i>未交</span></div><div class="tw"><table class="mx"><thead><tr><th>报送单位</th>'+items.map(function(it){var k=D.DUE[it];return '<th>'+E(it.replace(/（11 月）/,''))+'<br><small style="color:var(--muted);font-weight:400">'+(k==null?'':k<0?'已截止':D.mdd(D.addDays(D.TODAY,k))+' 截止')+'</small></th>'}).join('')+'</tr></thead><tbody>'+
+     units.map(function(u){return '<tr><td>'+E(u)+'</td>'+items.map(function(it){var tj=it.indexOf('教研')===0,isCls=D.CLASSES.indexOf(u)>=0;if(tj===isCls)return '<td style="color:#c5cad0">—</td>';
+       var x=S.recs.filter(function(r){return r.f==='bs'&&r.v.item===it&&r.v.unit===u})[0];if(!x)return '<td><span class="dot n" title="未交"></span></td>';
+       var c=x.st==='approved'?'a':x.st==='pending'?'p':'r';return '<td><span class="dot '+c+'" data-open="'+x.code+'" style="cursor:pointer" title="'+E(D.stName(x))+'">'+(c==='a'?'✓':c==='r'?'!':'')+'</span></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></section>'}
+  ct.innerHTML='<div class="ftabs">'+S.forms.map(function(x){return '<button type="button" class="'+(x.id===f.id?'on':'')+'" data-stf="'+x.id+'">'+E(x.name)+'</button>'}).join('')+'</div>'+
+   '<div class="tabs">'+[[7,'近 7 天'],[30,'近 30 天'],[0,'全部']].map(function(x){return '<button type="button" class="'+(ST.range===x[0]?'on':'')+'" data-rg="'+x[0]+'">'+x[1]+'</button>'}).join('')+'<span style="flex:1"></span><button class="btn btn--line btn--sm" type="button" id="expS">'+IC.dl+'导出这些记录</button></div>'+
+   '<div class="kpis"><div class="kpi"><span>提交</span><b>'+L.length+'</b><small>'+(f.id==='qj'?'人次':'份')+'</small></div><div class="kpi"><span>通过率</span><b>'+(ok+rj?Math.round(ok/(ok+rj)*100):0)+'%</b><small>首次审核通过 '+ok+'，'+(f.id==='bs'?'退回':'驳回')+' '+rj+'</small></div>'+
+    '<div class="kpi"><span>平均多久审</span><b>'+avgT+'</b><small>从提交到第一次审核</small></div><div class="kpi warn"><span>还在等审</span><b>'+(byK.pending||0)+'</b><small>'+(f.id==='qj'?'逾期未销假 '+(byK.over||0)+' 人':'含重报的')+'</small></div></div>'+
+   '<div class="sgrid"><section class="card"><h2>按状态</h2><div class="hb">'+keys.map(function(k){var n=byK[k[0]]||0;return '<div><span>'+k[1]+'</span><i><s style="width:'+n/mxS*100+'%;background:'+k[2]+'"></s></i><em><b>'+n+'</b> '+(L.length?Math.round(n/L.length*100):0)+'%</em></div>'}).join('')+'</div></section>'+
+   '<section class="card"><h2>按'+E(f.groupName)+' <small>'+(f.id==='qj'?'请假人次 · 天数':'通过 / 待审 / 退回')+'</small></h2><div class="hb">'+G.filter(function(x){return x.n}).map(function(x){return '<div><span>'+E(x.g)+'</span><i><s style="width:'+x.a/mxG*100+'%;background:var(--ok)"></s><s style="width:'+x.p/mxG*100+'%;background:#d9a441"></s><s style="width:'+x.j/mxG*100+'%;background:var(--hot)"></s></i><em><b>'+x.n+'</b>'+(f.id==='qj'?' 次 '+x.d+' 天':' 份')+'</em></div>'}).join('')+'</div></section>'+
+   '<section class="card"><h2>每天提交 <small>'+(ST.range?'近 '+nd+' 天':'近 30 天')+'</small></h2><div class="vb">'+daysArr.map(function(x){return '<div data-t="'+D.mdd(x.d)+' · '+x.n+' 条"><s class="'+f.id+'" style="height:'+x.n/mxD*100+'%"></s></div>'}).join('')+'</div><div class="vbx"><span>'+D.mdd(daysArr[0].d)+'</span><span>今天</span></div></section>'+extra+'</div>'}
+
+// 带配置的统计：按状态、按分组、每天提交，再加单选 / 下拉字段的分布；没有请假类型、报送进度那些
+function renderStatsP(){
+  var f=D.form(ST.form)||S.forms[0],nd=ST.range||14,from=ST.range?D.addDays(D.TODAY,-(ST.range-1)):'',L=S.recs.filter(function(r){return r.f===f.id&&(!from||r.at.slice(0,10)>=from)});
+  var dec=[],ok=0,rj=0;L.forEach(function(r){var s=mins(r.at);for(var i=0;i<r.log.length;i++){var l=r.log[i];if(l.t==='pass'||l.t==='reject'){dec.push(mins(l.at)-s);if(l.t==='pass')ok++;else rj++;break}}});
+  var avg=dec.length?dec.reduce(function(a,b){return a+b},0)/dec.length:0,avgT=avg<60?Math.round(avg)+' 分钟':(avg/60).toFixed(1)+' 小时';
+  var keys=[['pending','待审核','#d9a441'],['approved','已通过','#14825a'],['rejected','驳回待重报','#d0402f']];
+  var byK={};L.forEach(function(r){var k=D.stKey(r);byK[k]=(byK[k]||0)+1});var mxS=Math.max.apply(null,keys.map(function(k){return byK[k[0]]||0}).concat([1]));
+  var daysArr=[];for(var i=nd-1;i>=0;i--){var d=D.addDays(D.TODAY,-i);daysArr.push({d:d,n:L.filter(function(r){return r.at.slice(0,10)===d}).length})}
+  var mxD=Math.max.apply(null,daysArr.map(function(x){return x.n}).concat([1]));
+  var gf=f.fields.filter(function(x){return x.k===f.groupKey})[0],ex=f.fields.filter(function(x){return (x.type==='radio'||x.type==='select')&&x.k!==f.groupKey}).slice(0,3);
+  var re=L.filter(function(r){return r.st==='pending'&&r.ver>1}).length;
+  // 数字字段（同行人数、数量、金额…）给个合计
+  var nums=f.fields.filter(function(x){return x.type==='number'}).slice(0,2).map(function(x){
+    var v=L.filter(function(r){return r.st!=='rejected'}).map(function(r){return parseFloat(r.v[x.k])}).filter(function(n){return !isNaN(n)}),sum=v.reduce(function(a,b){return a+b},0),r1=function(n){return Math.round(n*10)/10};
+    return '<section class="card"><h2>'+E(x.label)+' <small>不含驳回的</small></h2><div class="kpis" style="margin:0"><div class="kpi" style="background:#f6f7f8"><span>合计</span><b>'+r1(sum)+'</b><small>'+v.length+' 份里填了</small></div><div class="kpi" style="background:#f6f7f8"><span>平均每份</span><b>'+(v.length?r1(sum/v.length):0)+'</b><small>最多 '+(v.length?Math.max.apply(null,v):0)+'</small></div></div></section>'}).join('');
+  ct.innerHTML=(S.forms.length>1?'<div class="ftabs">'+S.forms.map(function(x){return '<button type="button" class="'+(x.id===f.id?'on':'')+'" data-stf="'+x.id+'">'+E(x.name)+'</button>'}).join('')+'</div>':'')+
+   '<div class="tabs">'+[[7,'近 7 天'],[14,'近 14 天'],[0,'全部']].map(function(x){return '<button type="button" class="'+(ST.range===x[0]?'on':'')+'" data-rg="'+x[0]+'">'+x[1]+'</button>'}).join('')+'<span style="flex:1"></span><button class="btn btn--line btn--sm" type="button" id="expS">'+IC.dl+'导出这些记录</button></div>'+
+   '<div class="kpis"><div class="kpi"><span>提交</span><b>'+L.length+'</b><small>份 · '+E(f.name)+'</small></div><div class="kpi"><span>通过率</span><b>'+(ok+rj?Math.round(ok/(ok+rj)*100):0)+'%</b><small>首次审核通过 '+ok+'，驳回 '+rj+'</small></div>'+
+    '<div class="kpi"><span>平均多久审</span><b>'+avgT+'</b><small>从提交到第一次审核</small></div><div class="kpi warn"><span>还在等审</span><b>'+(byK.pending||0)+'</b><small>其中重报的 '+re+' 条</small></div></div>'+
+   '<div class="sgrid"><section class="card"><h2>按状态</h2><div class="hb">'+keys.map(function(k){var n=byK[k[0]]||0;return '<div><span>'+k[1]+'</span><i><s style="width:'+n/mxS*100+'%;background:'+k[2]+'"></s></i><em><b>'+n+'</b> '+(L.length?Math.round(n/L.length*100):0)+'%</em></div>'}).join('')+'</div></section>'+
+   (gf?'<section class="card"><h2>按'+E(gf.label)+' <small>通过 / 待审 / 驳回</small></h2>'+groupBars(f,L,0)+'</section>':'')+
+   '<section class="card"><h2>每天提交 <small>近 '+nd+' 天</small></h2><div class="vb">'+daysArr.map(function(x){return '<div data-t="'+D.mdd(x.d)+' · '+x.n+' 条"><s class="'+f.id+'" style="height:'+x.n/mxD*100+'%"></s></div>'}).join('')+'</div><div class="vbx"><span>'+D.mdd(daysArr[0].d)+'</span><span>今天</span></div></section>'+
+   ex.map(function(x){return '<section class="card"><h2>按'+E(x.label)+' <small>份数 · 占比</small></h2>'+optBars(x,L)+'</section>'}).join('')+nums+'</div>'}
+
+/* ---------- 导出、打印 ---------- */
+function exportList(list,name){
+  if(!list.length){toast('没有可导出的记录');return}
+  if(D.inApp){toast('微信、闲鱼里下载不了文件：点右上角「…」用浏览器打开，或者在电脑上导出');return}
+  var rows,w;var forms={};list.forEach(function(r){forms[r.f]=1});var ks=Object.keys(forms);
+  if(ks.length===1){rows=D.exportRows(list,ks[0]);w=rows[0].map(function(h,i){return i===0?17:i===1?17:/事由|说明|原因|附件/.test(h)?30:12})}
+  else if(gen()){rows=[['编号','表单','提交时间','状态','提交人','内容','分组','手机号','最后审核人','驳回原因']];
+    list.forEach(function(r){var la=null,f=D.form(r.f);r.log.forEach(function(l){if(l.t==='pass'||l.t==='reject')la=l});var rj=r.st==='rejected'?D.lastReject(r):null;
+      rows.push([r.code,f.name,r.at,D.stName(r),D.who(r),D.title(r),f.groupKey?D.groupOf(r):'',D.maskPhone(D.phoneOf(r)||''),la?la.by:'',rj?rj.note:''])});w=[17,14,17,12,14,20,12,14,10,30]}
+  else{rows=[['编号','类型','提交时间','状态','提交人 / 单位','内容','部门 / 报送单位','手机号','最后审核人','驳回 / 退回原因']];
+    list.forEach(function(r){var la=null;r.log.forEach(function(l){if(l.t==='pass'||l.t==='reject')la=l});var rj=r.st==='rejected'?D.lastReject(r):null;
+      rows.push([r.code,D.form(r.f).name,r.at,D.stName(r),D.who(r),D.title(r),D.groupOf(r),r.v.phone,la?la.by:'',rj?rj.note:''])});w=[17,10,17,12,14,24,14,14,10,30]}
+  var fn=String(name).replace(/[\\\/:*?"<>|]/g,'')+'_'+D.TODAY+'.xlsx';D.download(fn,D.xlsx(name.slice(0,30),rows,w),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  toast('已导出 '+list.length+' 条：'+fn)}
+function printCodes(codes){var pr=document.getElementById('print');
+  pr.innerHTML=codes.map(function(c){var r=D.rec(c);return '<div class="pv">'+D.voucher(r)+'<div class="pv__sign"><span>审批人签字：__________</span><span>打印于 '+D.stamp()+'</span></div></div>'}).join('');
+  setTimeout(function(){window.print()},60)}
+
+/* ---------- 渲染 ---------- */
+function render(){
+  S=D.S;renderNav();
+  if(route==='list')renderList();else if(route==='forms')renderForms();else if(route==='stats')renderStats();else renderDash();
+  if(openCode)renderDrawer()}
+function setRoute(){var h=location.hash.slice(1);route=PAGES.some(function(p){return p[0]===h})?h:'dash';render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',setRoute);
+window.addEventListener('storage',function(e){if(e.key===D.KEY){D.reload();if(route!=='forms')render();else renderNav()}});
+
+/* ---------- 事件 ---------- */
+var sq=document.getElementById('srch'),sqT;
+sq.addEventListener('input',function(){clearTimeout(sqT);sqT=setTimeout(function(){F.q=sq.value.trim();F.page=1;if(route!=='list')location.hash='list';else renderList()},220)});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.id==='fGrp'){F.grp=t.value;F.page=1;renderList()}
+  else if(t.id==='fRange'){F.range=t.value;if(t.value==='custom'&&!F.from){F.from=D.addDays(D.TODAY,-6);F.to=D.TODAY}F.page=1;renderList()}
+  else if(t.id==='fFrom'){F.from=t.value;F.page=1;renderList()}else if(t.id==='fTo'){F.to=t.value;F.page=1;renderList()}
+  else if(t.id==='ckAll'){var L=filtered(false).slice((F.page-1)*PER,F.page*PER);L.forEach(function(r){F.sel[r.code]=t.checked});renderList()}
+  else if(t.hasAttribute('data-ck')){F.sel[t.getAttribute('data-ck')]=t.checked;renderList()}
+  else if(t.id==='fdT')syncOpt();
+});
+document.addEventListener('click',function(e){var t=e.target,b,c;
+  if(t.closest('.ck'))return;
+  if((b=t.closest('[data-go-st]'))){F.st=b.getAttribute('data-go-st');F.form=gen()?(one()?S.forms[0].id:'all'):F.st==='over'?'qj':'all';F.grp='';F.page=1;if(route==='list'){e.preventDefault();renderList()}return}
+  if((b=t.closest('[data-go-sf]'))){ST.form=b.getAttribute('data-go-sf');return}
+  if((b=t.closest('[data-pass]'))){e.stopPropagation();c=b.getAttribute('data-pass');var op=b.hasAttribute('data-opn')&&document.getElementById('opn');var r=D.pass(c,op?op.value.trim():'');
+    toast(r.st==='approved'?'已通过 · '+D.who(r)+'，填报人手机上马上能看到':'已同意，转 '+D.nextRole(r));render();return}
+  if((b=t.closest('[data-rej]'))){e.stopPropagation();rejectModal(b.getAttribute('data-rej'));return}
+  if((b=t.closest('[data-qk]'))){var ta=document.getElementById('rjTxt');ta.value=b.textContent;ta.focus();document.getElementById('rjErr').classList.remove('show');return}
+  if(t.id==='rjOk'){var txt=document.getElementById('rjTxt').value.trim();if(!txt){document.getElementById('rjErr').classList.add('show');return}
+    var r2=D.reject(t.getAttribute('data-code'),txt);modal.innerHTML='';render();toast((r2.f==='bs'?'已退回':'已驳回')+'，原因已发到填报人手机上');return}
+  if((b=t.closest('[data-print]'))){printCodes([b.getAttribute('data-print')]);return}
+  if((b=t.closest('[data-back]'))){D.back(b.getAttribute('data-back'),D.TODAY,'管理员代为销假');render();toast('已销假');return}
+  if((b=t.closest('[data-view]'))){var p=b.getAttribute('data-view').split(':'),im=D.rec(openCode).v[p[0]][+p[1]];modal.innerHTML='<div class="viewer" data-mclose><img src="'+im.u+'" alt="'+E(im.n)+'"></div>';return}
+  if((b=t.closest('[data-file]'))){var q=b.getAttribute('data-file').split(':'),fl=D.rec(openCode).v[q[0]][+q[1]];
+    if(fl.u)modal.innerHTML='<div class="viewer" data-mclose><img src="'+fl.u+'" alt="'+E(fl.n)+'"></div>';else toast('演示：附件只存了文件名，正式版点开就能预览、下载');return}
+  if((b=t.closest('[data-open]'))){openCode=b.getAttribute('data-open');renderDrawer();return}
+  if(t.closest('[data-close]')){openCode=null;layer.innerHTML='';return}
+  if(t.hasAttribute('data-mclose')){modal.innerHTML='';return}
+  if((b=t.closest('[data-form]'))){F.form=b.getAttribute('data-form');F.grp='';F.page=1;if(F.form==='bs'&&(F.st==='done'||F.st==='over'))F.st='all';renderList();return}
+  if((b=t.closest('[data-st]'))){F.st=b.getAttribute('data-st');F.page=1;renderList();return}
+  if((b=t.closest('[data-page]'))){F.page=+b.getAttribute('data-page');renderList();window.scrollTo(0,0);return}
+  if(t.id==='clrQ'){e.preventDefault();F.q='';sq.value='';renderList();return}
+  if(t.closest('#exp')){var nm=F.form==='all'?'提交记录':D.form(F.form).name;exportList(filtered(false),nm);return}
+  if(t.closest('#bExp')){exportList(S.recs.filter(function(r){return F.sel[r.code]}),'所选记录');return}
+  if(t.closest('#bPrint')){printCodes(S.recs.filter(function(r){return F.sel[r.code]}).map(function(r){return r.code}));return}
+  if(t.id==='bPass'){var n=0;S.recs.forEach(function(r){if(F.sel[r.code]&&r.st==='pending'){D.pass(r.code,'');if(D.rec(r.code).st==='approved')n++}});F.sel={};render();toast(n?'批量通过 '+n+' 条（多级审批的只过了当前这一级）':'所选里没有待审核的');return}
+  if(t.id==='bClr'){F.sel={};renderList();return}
+  if((b=t.closest('[data-sform]'))){SF.form=b.getAttribute('data-sform');renderForms();return}
+  if((b=t.closest('[data-req]'))){var fx=D.form(SF.form).fields[+b.getAttribute('data-req')];fx.req=fx.req?0:1;D.save();renderForms();refreshPreview();toast('「'+fx.label+'」'+(fx.req?'改成必填':'改成选填'));return}
+  if((b=t.closest('[data-mv]'))){var m=b.getAttribute('data-mv').split(':'),fs=D.form(SF.form).fields,i=+m[0],j=i+(+m[1]);var tmp=fs[i];fs[i]=fs[j];fs[j]=tmp;D.save();renderForms();refreshPreview();return}
+  if((b=t.closest('[data-edit]'))){fieldModal(+b.getAttribute('data-edit'));return}
+  if((b=t.closest('[data-delf]'))){var fs2=D.form(SF.form).fields,k=+b.getAttribute('data-delf'),lb=fs2[k].label;if(!confirm('删掉「'+lb+'」？已经提交的记录里这一项还留着。'))return;fs2.splice(k,1);D.save();renderForms();refreshPreview();toast('已删掉「'+lb+'」');return}
+  if(t.id==='addF'){fieldModal(null);return}
+  if(t.id==='fdOk'){saveField();return}
+  if(t.id==='rstF'){var df=D.defaultForms().filter(function(x){return x.id===SF.form})[0];S.forms[S.forms.indexOf(D.form(SF.form))]=df;D.save();renderForms();refreshPreview();toast('已恢复默认字段');return}
+  if((b=t.closest('[data-stf]'))){ST.form=b.getAttribute('data-stf');renderStats();return}
+  if((b=t.closest('[data-rg]'))){ST.range=+b.getAttribute('data-rg');renderStats();return}
+  if(t.closest('#expS')){var f=D.form(ST.form),fr=ST.range?D.addDays(D.TODAY,-(ST.range-1)):'';exportList(S.recs.filter(function(r){return r.f===f.id&&(!fr||r.at.slice(0,10)>=fr)}),f.name+'统计');return}
+  if(t.id==='reset'){D.reset();S=D.S;openCode=null;layer.innerHTML='';F.sel={};render();toast('演示数据已恢复');return}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(modal.innerHTML)modal.innerHTML='';else if(openCode){openCode=null;layer.innerHTML=''}}});
+setRoute();
+})();
+</script>
+</body>
+</html>

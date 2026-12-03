@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>栖木整装 · 案例库后台</title>
+<meta name="theme-color" content="#1f1d1a">
+<link rel="icon" href="/favicon.png">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1f1d1a;--ink-2:#4a463f;--muted:#8a8378;--line:#e8e3da;--line-2:#f0ece5;--side:#1f1d1a;--accent:#a9582f;--accent-soft:#f6e7dc;--ok:#3d6b4f;--ok-soft:#e6efe8;--blue:#3c5d94;--blue-soft:#e8eef8;--warn:#b26a1e;--warn-soft:#fff1e3;--red:#c4402b;--red-soft:#fbe9e6;
+  --font:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;--serif:'Songti SC','STSong','Noto Serif SC','Source Han Serif SC',serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font:14px/1.5 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.layout{display:flex;min-height:100vh}
+.side{width:216px;flex:none;background:var(--side);color:#d9d3c8;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side__brand{display:flex;gap:10px;align-items:center;padding:18px 16px 20px}
+.side__logo{width:34px;height:34px;border-radius:9px;background:#f5f2ed;color:var(--ink);display:flex;align-items:center;justify-content:center;font:600 17px/1 var(--serif);flex:none}
+.side__brand b{display:block;color:#fff;font:600 15px/1.25 var(--serif)}
+.side__brand small{font-size:11.5px;color:#9b948a}
+.nav{display:flex;flex-direction:column;gap:2px;padding:0 10px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:#c9c2b6;font-size:14px}
+.nav a svg{width:18px;height:18px;flex:none;opacity:.85}
+.nav a:hover{background:rgba(255,255,255,.06)}
+.nav a.on{background:#f5f2ed;color:var(--ink);font-weight:600}
+.nav .n{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.side__ft{margin-top:auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.side__ft a,.side__ft button{display:flex;align-items:center;gap:8px;color:#c9c2b6;background:rgba(255,255,255,.06);border:0;border-radius:9px;padding:9px 12px;text-align:left}
+.side__ft button.lnk{background:none;padding:2px 0;color:#8f887d;text-decoration:underline;text-underline-offset:3px}
+.side__ft svg{width:16px;height:16px}
+.main{flex:1;min-width:0;padding:22px 28px 60px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px;min-height:40px}
+.top h1{font:600 22px/1.3 var(--serif)}
+.top p{color:var(--muted);font-size:13px}
+.top__r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.user{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.user i{width:30px;height:30px;border-radius:50%;background:#e9dfd1;color:var(--accent);font-style:normal;font-weight:600;display:flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:#d3cbbe}
+.btn svg{width:15px;height:15px}
+.btn--dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn--dark:hover{background:#33302b}
+.btn--ac{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.btn--ghost{border-color:transparent;background:none;color:var(--ink-2)}
+.btn--danger{color:var(--red)}
+.card{background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:18px}
+.card h2{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:baseline;gap:8px}
+.card h2 span{font-weight:400;font-size:12.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.kpi small{color:var(--muted);font-size:12.5px}
+.kpi b{display:block;font-size:26px;font-weight:600;letter-spacing:-.01em;margin-top:4px;line-height:1.2}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi span em{font-style:normal;color:var(--ok);font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:16px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.bars i{display:block;width:100%;max-width:28px;border-radius:5px 5px 2px 2px;background:#e3d4c3;position:relative}
+.bars i.now{background:var(--accent)}
+.bars i b{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:var(--ink-2)}
+.bars small{font-size:11px;color:var(--muted);white-space:nowrap}
+.hbar{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13px}
+.hbar span{width:64px;flex:none;color:var(--ink-2)}
+.hbar div{flex:1;height:10px;border-radius:5px;background:var(--line-2);overflow:hidden}
+.hbar div i{display:block;height:100%;border-radius:5px;background:#c9a27c}
+.hbar b{width:36px;text-align:right;font-weight:600}
+.tbl-w{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;font-size:12.5px;color:var(--muted);padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fbfaf8}
+td{padding:10px 10px;border-bottom:1px solid var(--line-2);vertical-align:middle;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fcfbf9}
+.tcard{background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.cs{display:flex;align-items:center;gap:10px;min-width:240px}
+.th{width:72px;height:54px;border-radius:7px;overflow:hidden;flex:none;background:#ece6dc;position:relative}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;text-align:center;line-height:1.3}
+.cs b{display:block;font-weight:600;line-height:1.35;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs small{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+.nowrap{white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.p-visit{background:var(--accent-soft);color:var(--accent)}.p-quote{background:var(--blue-soft);color:var(--blue)}.p-wx{background:var(--ok-soft);color:var(--ok)}
+.p-new{background:var(--warn-soft);color:var(--warn)}.p-contacted{background:var(--blue-soft);color:var(--blue)}.p-deal{background:var(--ok-soft);color:var(--ok)}
+.p-off{background:#efedea;color:var(--muted)}.p-err{background:var(--red-soft);color:var(--red)}.p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}
+.sw{position:relative;display:inline-block;width:38px;height:22px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:11px;background:#d8d2c8;transition:background .2s;cursor:pointer}
+.sw span::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(16px)}
+.ord{display:flex;align-items:center;gap:2px}
+.ord button{width:24px;height:24px;border:0;border-radius:6px;background:none;color:var(--muted);font-size:12px}
+.ord button:hover{background:var(--line-2);color:var(--ink)}
+.ord span{width:24px;text-align:center;font-size:12.5px;color:var(--muted)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.inp,.sel{height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 11px;font-size:13.5px;outline:0}
+.inp:focus,.sel:focus{border-color:var(--ink)}
+.search{display:flex;align-items:center;gap:6px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;min-width:220px;color:var(--muted)}
+.search svg{width:15px;height:15px;flex:none}
+.search input{border:0;outline:0;flex:1;min-width:0;background:none;color:var(--ink);font-size:13.5px}
+.tools .sp{flex:1}
+.bulk{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.bulk .btn{height:28px;font-size:12.5px;background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
+.tabs{display:flex;gap:4px;background:#ebe6dd;border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;padding:6px 12px;border-radius:8px;font-size:13px;color:var(--ink-2)}
+.tabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs button em{font-style:normal;color:var(--muted);margin-left:4px;font-weight:400}
+.st-sel{height:30px;border-radius:8px;border:0;padding:0 8px;font-size:12.5px;font-weight:600;outline:0;cursor:pointer}
+.st-sel.s-new{background:var(--warn-soft);color:var(--warn)}.st-sel.s-contacted{background:var(--blue-soft);color:var(--blue)}.st-sel.s-deal{background:var(--ok-soft);color:var(--ok)}
+tr.fresh td{animation:fresh 2.4s ease-out 3}
+@keyframes fresh{0%{background:#fde9d6}100%{background:transparent}}
+.note{max-width:240px;color:var(--ink-2);font-size:13px;line-height:1.45}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+/* 抽屉 */
+.mask{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(20,15,10,.35);z-index:30}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:620px;max-width:100%;background:#fff;z-index:31;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px rgba(0,0,0,.3)}
+.drawer__h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer__h h2{font:600 18px/1.3 var(--serif);flex:1}
+.drawer__b{flex:1;overflow-y:auto;padding:18px 20px 30px}
+.drawer__f{display:flex;gap:10px;justify-content:flex-end;padding:12px 20px;border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.fg label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink-2)}
+.fg label.full{grid-column:1 / -1}
+.fg input,.fg select,.fg textarea{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 11px;font-size:14px;outline:0;background:#fff}
+.fg textarea{height:80px;padding:9px 11px;resize:vertical;line-height:1.55}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--ink)}
+.sect{font-size:13px;font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.sect span{font-weight:400;color:var(--muted);font-size:12px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.im{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#fff}
+.im .th{width:100%;height:auto;padding-top:75%;border-radius:0}
+.im .th img{position:absolute;top:0;left:0}
+.im .th em{position:absolute;left:6px;top:6px;background:var(--ink);color:#fff;font-style:normal;font-size:11px;padding:1px 6px;border-radius:5px}
+.im__b{display:flex;align-items:center;gap:2px;padding:5px}
+.im__b select{flex:1;min-width:0;height:26px;border:0;background:var(--line-2);border-radius:6px;font-size:12px;padding:0 4px}
+.im__b button{width:24px;height:24px;border:0;background:none;border-radius:6px;color:var(--muted)}
+.im__b button:hover{background:var(--line-2);color:var(--ink)}
+.add-im{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed #d3cbbe;border-radius:10px;min-height:128px;color:var(--muted);font-size:12.5px;cursor:pointer;background:#fcfbf9}
+.add-im svg{width:22px;height:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-size:13px;cursor:pointer;background:#fff}
+.chk input{margin:0}
+.chk.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.swatch{width:16px;height:16px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+/* 导入 */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.step b.no{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;align-items:center;justify-content:center;margin-right:8px}
+.step h2{align-items:center}
+.step p{color:var(--ink-2);font-size:13px;line-height:1.6;margin-bottom:12px}
+.step .acts{display:flex;gap:8px;flex-wrap:wrap}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed #d3cbbe;border-radius:12px;padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer;background:#fcfbf9;transition:border-color .2s,background .2s}
+.drop b{color:var(--ink);font-size:14px}
+.drop svg{width:26px;height:26px;color:#b8ad9d}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pool span{display:inline-flex;align-items:center;gap:6px;background:var(--line-2);border-radius:7px;padding:3px 8px 3px 3px;font-size:12px}
+.pool img{width:28px;height:21px;border-radius:4px;object-fit:cover}
+.banner{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;margin-bottom:14px;font-size:13.5px}
+.banner.ok{background:var(--ok-soft);color:#2d5440}
+.banner.err{background:var(--red-soft);color:#8c2c1d}
+.banner .btn{margin-left:auto}
+.issues{display:flex;flex-direction:column;gap:3px}
+.issues span{font-size:12px}
+.i-err{color:var(--red)}.i-warn{color:var(--warn)}
+tr.bad td{background:#fdf6f4}
+/* 设置 */
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:start}
+.cfg .card+.card{margin-top:14px}
+.li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line-2)}
+.li:last-child{border-bottom:0}
+.li input.inp{flex:1;min-width:0;height:32px}
+.li small{color:var(--muted);font-size:12px;white-space:nowrap;width:4.5em;text-align:right}
+.ibtn{width:30px;height:30px;border:0;border-radius:7px;background:none;color:var(--muted);flex:none;font-size:13px}
+.ibtn:hover{background:var(--line-2);color:var(--ink)}
+.ibtn.del:hover{color:var(--red);background:var(--red-soft)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow .inp{flex:1;min-width:0;height:34px}
+.fgrp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.fgrp__h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fgrp__h input.inp{width:120px;height:32px;font-weight:600}
+.fgrp__h small{color:var(--muted);font-size:12px}
+.fgrp__h label{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.ochip{display:inline-flex;align-items:center;gap:2px;padding:4px 4px 4px 10px;border-radius:8px;background:var(--line-2);font-size:13px}
+.ochip button{border:0;background:none;width:20px;height:20px;border-radius:5px;color:var(--muted);font-size:13px;line-height:1}
+.ochip button:hover{color:var(--red);background:var(--red-soft)}
+.ochip input{border:0;background:none;width:4.5em;font-size:13px;padding:0 2px;outline:0}
+.ochip input.lab{width:6.5em}
+.ochip input:focus{background:#fff;border-radius:4px}
+.ochip i{font-style:normal;color:var(--muted);font-size:12px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.tg:last-child{border-bottom:0}
+.tg small{display:block;color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:60;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90%}
+.toast.in{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:1360px){th,td{padding-left:8px;padding-right:8px}}
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .layout{display:block}
+  .side{width:auto;height:auto;position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;overflow-x:auto;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side__brand{padding:10px 10px 10px 12px}.side__brand div{display:none}
+  .nav{flex-direction:row;padding:0 6px 0 0}
+  .nav a{white-space:nowrap;padding:7px 10px;font-size:13px}.nav a svg{display:none}
+  .side__ft{display:none}
+  .main{padding:16px 14px 50px}
+  .top{flex-wrap:wrap}.top__r .user{display:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi b{font-size:22px}
+  .g2,.cfg{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .search{min-width:0;flex:1 1 100%}
+  .tools .sp{display:none}
+  .card{padding:14px}
+  .g2>*,.cfg>*{min-width:0}
+  .bars{gap:3px}.bars small{font-size:9.5px}.bars div:nth-child(even) small{visibility:hidden}
+  .tbl-w table{min-width:760px}.note{min-width:180px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo" id="logo">栖</span><div><b id="brand">栖木整装</b><small>案例库后台</small></div></div>
+    <nav class="nav" id="nav">
+      <a href="#dash" data-p="dash"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 16.5h14M5.5 13.5v-4M10 13.5v-8M14.5 13.5v-6" stroke-linecap="round"/></svg>概览</a>
+      <a href="#cases" data-p="cases"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>案例管理</a>
+      <a href="#import" data-p="import"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 13.5v2A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>批量导入</a>
+      <a href="#leads" data-p="leads"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4.5h12v9H8l-4 3v-12Z" stroke-linejoin="round"/></svg>询价线索<span class="n" id="newN" hidden></span></a>
+      <a href="#config" data-p="config"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h12M4 14h12" stroke-linecap="round"/><circle cx="8" cy="6" r="2" fill="#1f1d1a"/><circle cx="13" cy="14" r="2" fill="#1f1d1a"/></svg>分类与筛选</a>
+    </nav>
+    <div class="side__ft">
+      <a href="../app/" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 14.5h2" stroke-linecap="round"/></svg>打开客户端</a>
+      <button type="button" class="lnk" id="rst">恢复演示数据</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fImgs" accept="image/*" multiple hidden>
+<script src="../shared.js"></script>
+<script>
+(function(){
+var H=window.QM,E=H.esc,db=H.load();
+var $=function(id){return document.getElementById(id)};
+var S={page:'dash',cq:'',ccat:'',cstyle:'',cst:'',sel:{},lst:'all',lkind:'',ltime:'',lq:'',pool:[],rows:null,file:'',mode:'update',impSt:'on',lastImport:null};
+var PHC={'现代简约':'#8d939a,#5c636b','奶油风':'#e0cdb5,#bfa384','原木风':'#c9a77f,#8f6b47','北欧':'#b9c3c0,#7e8f8a','轻奢':'#857766,#3e3730','美式':'#a99a86,#6d5f4f','复古混搭':'#a0664a,#5b3a2b'};
+var ROOMS=['客厅','餐厅','主卧','次卧','儿童房','厨房','卫生间','书房','玄关','阳台','楼梯','实景'];
+var OWNERS=['小林','小周','小许'];
+var SWC={oak:'#d4b083',walnut:'#6b4a33',concrete:'#a8a59f',cream:'#efe4d4',latte:'#ceb597',white:'#f7f4ef',olive:'#7d8466',charcoal:'#34322f',marble:'#e9e6e0',blackmarble:'#2b2924',gold:'#d2b47c',black:'#1f1f1f',gun:'#55555a',linen:'#ddd0ba',rattan:'#bf9960',terrazzo:'#ddd7cc'};
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('in');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('in')},2200)}
+function save(msg){if(!H.save(db)){toast('浏览器存储满了，先删几张上传的图');return false}if(msg)toast(msg);return true}
+function th(c,i){var im=c.imgs&&c.imgs[i||0],s=im&&H.src(im.k,true);if(s)return '<div class="th"><img src="'+s+'" alt="" loading="lazy"></div>';var g=(PHC[c.style]||'#b6ab9c,#857a6c').split(',');return '<div class="th"><div class="ph" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+')">待传图</div></div>'}
+function leadsOf(id){return db.leads.filter(function(l){return l.caseId===id}).length}
+function styleOpts(){var f=db.cfg.filters.filter(function(x){return x.id==='style'})[0];return f?f.opts.map(function(o){return o.label}):H.STYLES}
+function layoutOpts(){var f=db.cfg.filters.filter(function(x){return x.id==='layout'})[0];return f?f.opts.map(function(o){return o.label}):[]}
+function opt(list,v,blank){return (blank!=null?'<option value="">'+blank+'</option>':'')+list.map(function(x){var val=typeof x==='object'?x[0]:x,lab=typeof x==='object'?x[1]:x;return '<option value="'+E(val)+'"'+(String(v)===String(val)?' selected':'')+'>'+E(lab)+'</option>'}).join('')}
+function newCount(){return db.leads.filter(function(l){return l.status==='new'}).length}
+function chrome(){var n=newCount(),b=$('newN');b.hidden=!n;b.textContent=n;$('brand').textContent=db.cfg.brand;$('logo').textContent=db.cfg.brand.charAt(0);
+  [].forEach.call(document.querySelectorAll('#nav a'),function(a){a.classList.toggle('on',a.getAttribute('data-p')===S.page)})}
+function top(t,sub,right){return '<div class="top"><div><h1>'+t+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div><div class="top__r">'+(right||'')+'<span class="user"><i>林</i>林悦 · 管理员</span></div></div>'}
+
+/* ---------- 概览 ---------- */
+function dash(){
+  var on=db.cases.filter(function(c){return c.status==='on'}).length,views=0,favs=0;db.cases.forEach(function(c){views+=c.views;favs+=c.favs});
+  var now=Date.now(),D=H.DAY,wk=db.leads.filter(function(l){return now-l.time<7*D}).length,pwk=db.leads.filter(function(l){return now-l.time>=7*D&&now-l.time<14*D}).length;
+  var deal=db.leads.filter(function(l){return l.status==='deal'}).length;
+  var days=[];for(var i=13;i>=0;i--){var d0=new Date(now-i*D);d0.setHours(0,0,0,0);var s=d0.getTime();days.push({lab:(d0.getMonth()+1)+'/'+d0.getDate(),n:db.leads.filter(function(l){return l.time>=s&&l.time<s+D}).length,today:i===0})}
+  var mx=Math.max.apply(null,days.map(function(d){return d.n}).concat([3]));
+  var hot=db.cases.slice().sort(function(a,b){return b.views-a.views}).slice(0,6);
+  var bySt={};db.leads.forEach(function(l){var c=H.find(db,l.caseId);if(c)bySt[c.style]=(bySt[c.style]||0)+1});
+  var sts=Object.keys(bySt).sort(function(a,b){return bySt[b]-bySt[a]}),smx=Math.max.apply(null,sts.map(function(k){return bySt[k]}).concat([1]));
+  return top('概览','客户在客户端看了什么、留了多少线索','<a class="btn" href="../app/" target="_blank" rel="noopener">打开客户端</a>')+
+    '<div class="kpis"><div class="card kpi"><small>上架案例</small><b>'+on+'</b><span>共 '+db.cases.length+' 个，'+(db.cases.length-on)+' 个下架</span></div>'+
+    '<div class="card kpi"><small>案例被浏览</small><b>'+views.toLocaleString()+'</b><span>次，累计</span></div>'+
+    '<div class="card kpi"><small>被收藏</small><b>'+favs.toLocaleString()+'</b><span>次，累计</span></div>'+
+    '<div class="card kpi"><small>近 7 天线索</small><b>'+wk+'</b><span>上周 '+pwk+' 条'+(wk>pwk?' · <em>多 '+(wk-pwk)+'</em>':'')+'</span></div>'+
+    '<div class="card kpi"><small>待联系</small><b style="color:var(--accent)">'+newCount()+'</b><span>已成交 '+deal+' 条</span></div></div>'+
+    '<div class="g2"><div class="card"><h2>每天新线索<span>近 14 天</span></h2><div class="bars">'+days.map(function(d){return '<div><i class="'+(d.today?'now':'')+'" style="height:'+Math.max(4,d.n/mx*130)+'px">'+(d.n?'<b>'+d.n+'</b>':'')+'</i><small>'+d.lab+'</small></div>'}).join('')+'</div></div>'+
+    '<div class="card"><h2>线索来自哪种风格<span>客户从哪个案例点进来的</span></h2>'+sts.map(function(k){return '<div class="hbar"><span>'+E(k)+'</span><div><i style="width:'+(bySt[k]/smx*100)+'%"></i></div><b>'+bySt[k]+'</b></div>'}).join('')+'</div></div>'+
+    '<div class="tcard"><div style="padding:16px 18px 4px"><h2 style="font-size:15px;font-weight:600">最受欢迎的案例</h2></div><div class="tbl-w"><table><thead><tr><th>案例</th><th>风格 · 面积</th><th>浏览</th><th>收藏</th><th>询价</th><th>收藏率</th></tr></thead><tbody>'+
+    hot.map(function(c){var n=leadsOf(c.id);return '<tr><td><div class="cs">'+th(c)+'<div><b>'+E(c.title)+'</b><small>'+E(c.code)+' · '+E(c.community)+'</small></div></div></td><td class="nowrap">'+E(c.style)+' · '+c.area+'㎡</td><td>'+c.views.toLocaleString()+'</td><td>'+c.favs+'</td><td>'+n+'</td><td>'+(c.favs/c.views*100).toFixed(1)+'%</td></tr>'}).join('')+'</tbody></table></div></div>';
+}
+
+/* ---------- 案例管理 ---------- */
+function caseList(){
+  var q=S.cq.trim().toLowerCase();
+  return db.cases.filter(function(c){
+    if(S.ccat&&c.cat!==S.ccat)return false;if(S.cstyle&&c.style!==S.cstyle)return false;if(S.cst&&c.status!==S.cst)return false;
+    if(q&&[c.title,c.code,c.community,c.style,c.layoutDesc].join(' ').toLowerCase().indexOf(q)<0)return false;return true}).sort(function(a,b){return a.sort-b.sort});
+}
+function cases(){
+  var list=caseList(),nsel=Object.keys(S.sel).filter(function(k){return S.sel[k]}).length,off=db.cases.filter(function(c){return c.status==='off'}).length;
+  return top('案例管理','共 '+db.cases.length+' 个案例，'+off+' 个下架 · 排序决定客户端「推荐」的顺序','<a class="btn" href="#import"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 13.5v2A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>Excel 导入</a><button class="btn btn--dark" type="button" data-new>+ 新增案例</button>')+
+    '<div class="tools"><label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5" stroke-linecap="round"/></svg><input id="cq" placeholder="搜案例名、编号、小区" value="'+E(S.cq)+'"></label>'+
+    '<select class="sel" id="ccat">'+opt(db.cfg.cats,S.ccat,'全部分类')+'</select><select class="sel" id="cstyle">'+opt(styleOpts(),S.cstyle,'全部风格')+'</select><select class="sel" id="cst">'+opt([['on','上架中'],['off','已下架']],S.cst,'全部状态')+'</select><span class="sp"></span><span class="muted">'+list.length+' 个</span></div>'+
+    (nsel?'<div class="bulk">已选 '+nsel+' 个<button class="btn" type="button" data-bulk="on">上架</button><button class="btn" type="button" data-bulk="off">下架</button><button class="btn" type="button" data-bulk="del">删除</button><button class="btn" type="button" data-bulk="none" style="margin-left:auto">取消选择</button></div>':'')+
+    '<div class="tcard"><div class="tbl-w"><table><thead><tr><th style="width:34px"><input type="checkbox" id="selAll" aria-label="全选"></th><th>排序</th><th>案例</th><th>分类 · 风格</th><th>预算</th><th>图</th><th>浏览 / 收藏 / 询价</th><th>上架</th><th></th></tr></thead><tbody>'+
+    (list.length?list.map(function(c){return '<tr><td><input type="checkbox" data-sel="'+c.id+'"'+(S.sel[c.id]?' checked':'')+' aria-label="选择"></td>'+
+      '<td><div class="ord"><button type="button" data-mv="'+c.id+':-1" aria-label="上移">▲</button><span>'+c.sort+'</span><button type="button" data-mv="'+c.id+':1" aria-label="下移">▼</button></div></td>'+
+      '<td><div class="cs">'+th(c)+'<div><b>'+E(c.title)+'</b><small>'+E(c.code)+' · '+E(c.community)+(c.featured?' · <span style="color:var(--accent)">精选</span>':'')+'</small></div></div></td>'+
+      '<td class="nowrap">'+E(c.cat)+'<br><small class="muted">'+E(c.style)+' · '+E(c.layout)+' · '+c.area+'㎡</small></td><td class="nowrap">'+H.money(c.budget)+'</td>'+
+      '<td class="nowrap">'+((c.imgs&&c.imgs.length)||'<span class="pill p-warn">0</span>')+(c.video?'<br><small class="muted">+视频</small>':'')+'</td>'+
+      '<td class="nowrap muted">'+c.views+' / '+c.favs+' / '+leadsOf(c.id)+'</td>'+
+      '<td><label class="sw"><input type="checkbox" data-st="'+c.id+'"'+(c.status==='on'?' checked':'')+' aria-label="上架"><span></span></label></td>'+
+      '<td class="nowrap"><button class="btn btn--sm" type="button" data-edit="'+c.id+'">编辑</button> <button class="btn btn--sm btn--ghost btn--danger" type="button" data-del="'+c.id+'">删除</button></td></tr>'}).join(''):'<tr><td colspan="9"><div class="empty">没有符合条件的案例</div></td></tr>')+
+    '</tbody></table></div></div>';
+}
+function renumber(){db.cases.sort(function(a,b){return a.sort-b.sort}).forEach(function(c,i){c.sort=i+1})}
+var ED=null;
+function editor(id){
+  var c=id?JSON.parse(JSON.stringify(H.find(db,id))):{id:'',code:'QM-'+(2400+db.cases.length+1+Math.floor(Math.random()*9)),title:'',cat:db.cfg.cats[0],style:styleOpts()[0],layout:layoutOpts()[2]||'',layoutDesc:'',area:'',budget:'',community:'',district:'',designer:'d1',duration:'',done:'',imgs:[],video:'',desc:'',hl:['','',''],mats:[],status:'off',featured:false};
+  ED=c;
+  var m=document.createElement('div');m.className='mask';var d=document.createElement('div');d.className='drawer';d.setAttribute('role','dialog');
+  d.innerHTML='<div class="drawer__h"><h2>'+(id?'编辑案例':'新增案例')+'</h2><button class="btn btn--sm btn--ghost" type="button" data-close>关闭</button></div><div class="drawer__b"><form id="ef" class="fg" autocomplete="off">'+
+    '<label class="full">案例名称（客户看到的标题）<input name="title" value="'+E(c.title)+'" placeholder="比如：给两只猫留了一面墙的家" required></label>'+
+    '<label>编号<input name="code" value="'+E(c.code)+'"></label><label>分类<select name="cat">'+opt(db.cfg.cats,c.cat)+'</select></label>'+
+    '<label>风格<select name="style">'+opt(styleOpts(),c.style)+'</select></label><label>户型<select name="layout">'+opt(layoutOpts(),c.layout)+'</select></label>'+
+    '<label>几室几厅<input name="layoutDesc" value="'+E(c.layoutDesc)+'" placeholder="三室两厅两卫"></label><label>面积（㎡）<input name="area" inputmode="decimal" value="'+E(c.area)+'"></label>'+
+    '<label>参考总价（万元）<input name="budget" inputmode="decimal" value="'+E(c.budget)+'"></label><label>工期（天）<input name="duration" inputmode="numeric" value="'+E(c.duration)+'"></label>'+
+    '<label>小区<input name="community" value="'+E(c.community)+'"></label><label>区域<input name="district" value="'+E(c.district)+'"></label>'+
+    '<label>设计师<select name="designer">'+opt(H.DESIGNERS.map(function(x){return [x.id,x.name]}),c.designer)+'</select></label><label>完工年月<input name="done" value="'+E(c.done)+'" placeholder="2026-09"></label>'+
+    '<label class="full">设计说明<textarea name="desc">'+E(c.desc)+'</textarea></label>'+
+    '<label class="full">三个亮点（客户端列成 1 2 3）<input name="hl0" value="'+E(c.hl[0]||'')+'"><input name="hl1" value="'+E(c.hl[1]||'')+'"><input name="hl2" value="'+E(c.hl[2]||'')+'"></label></form>'+
+    '<div class="sect">图片<span>第一张是封面；可以一次选多张</span></div><div class="imgs" id="eImgs"></div>'+
+    '<div class="sect">用到的材料<span>勾上的会出现在详情页</span></div><div class="chips" id="eMats">'+Object.keys(H.MAT).map(function(k){var mt=H.mat(k);return '<label class="chk'+(c.mats.indexOf(k)>=0?' on':'')+'"><input type="checkbox" value="'+k+'"'+(c.mats.indexOf(k)>=0?' checked':'')+'><span class="swatch" style="background:'+SWC[mt.sw]+'"></span>'+E(mt.name)+' · '+E(mt.spec.split(' · ')[0])+'</label>'}).join('')+'</div>'+
+    '<div class="sect">展示</div><div class="chips"><label class="chk'+(c.status==='on'?' on':'')+'"><input type="checkbox" id="eOn"'+(c.status==='on'?' checked':'')+'>上架（客户端能看到）</label><label class="chk'+(c.featured?' on':'')+'"><input type="checkbox" id="eFeat"'+(c.featured?' checked':'')+'>放进首页「本月精选」</label></div>'+
+    '</div><div class="drawer__f">'+(id?'<a class="btn btn--ghost" href="../app/#/c/'+c.id+'" target="_blank" rel="noopener" style="margin-right:auto">在客户端看</a>':'')+'<button class="btn" type="button" data-close>取消</button><button class="btn btn--dark" type="button" id="eSave">保存</button></div>';
+  document.body.appendChild(m);document.body.appendChild(d);
+  function close(){m.remove();d.remove();ED=null}
+  m.onclick=close;d.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close()});
+  d.addEventListener('change',function(e){var l=e.target.closest('.chk');if(l)l.classList.toggle('on',e.target.checked)});
+  function paintImgs(){$('eImgs').innerHTML=ED.imgs.map(function(im,i){return '<div class="im"><div class="th"><img src="'+H.src(im.k,true)+'" alt="">'+(i===0?'<em>封面</em>':'')+'</div><div class="im__b"><select data-room="'+i+'">'+opt(ROOMS,im.room)+'</select><button type="button" data-im="'+i+':-1" aria-label="前移">‹</button><button type="button" data-im="'+i+':1" aria-label="后移">›</button><button type="button" data-imdel="'+i+'" aria-label="删除">×</button></div></div>'}).join('')+
+    '<label class="add-im" id="addIm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>传图片<span style="font-size:11px">可多选</span></label>'}
+  paintImgs();
+  $('eImgs').addEventListener('click',function(e){
+    var a=e.target.closest('[data-im]');if(a){var p=a.getAttribute('data-im').split(':'),i=+p[0],j=i+(+p[1]);if(j<0||j>=ED.imgs.length)return;var t=ED.imgs[i];ED.imgs[i]=ED.imgs[j];ED.imgs[j]=t;paintImgs();return}
+    var x=e.target.closest('[data-imdel]');if(x){ED.imgs.splice(+x.getAttribute('data-imdel'),1);paintImgs();return}
+    if(e.target.closest('#addIm')){e.preventDefault();var f=$('fImgs');f.value='';f.onchange=function(){compressAll([].slice.call(f.files)).then(function(rs){var bad=0;rs.forEach(function(r){var k=H.putImg(r.data);if(k)ED.imgs.push({k:k,room:roomFrom(r.name)});else bad++});paintImgs();toast(bad?'有 '+bad+' 张没存下（浏览器空间满了）':'加了 '+rs.length+' 张图')})};f.click()}
+  });
+  $('eImgs').addEventListener('change',function(e){var s=e.target.closest('[data-room]');if(s)ED.imgs[+s.getAttribute('data-room')].room=s.value});
+  $('eSave').onclick=function(){
+    var f=$('ef');if(!f.title.value.trim()){f.title.focus();toast('案例名称要填');return}
+    ['title','code','cat','style','layout','layoutDesc','community','district','designer','done','desc'].forEach(function(k){ED[k]=f[k].value.trim()});
+    ED.area=parseFloat(f.area.value)||0;ED.budget=parseFloat(f.budget.value)||0;ED.duration=parseInt(f.duration.value,10)||'';
+    ED.hl=[f.hl0.value.trim(),f.hl1.value.trim(),f.hl2.value.trim()].filter(Boolean);
+    ED.mats=[].slice.call(d.querySelectorAll('#eMats input:checked')).map(function(x){return x.value});
+    ED.status=$('eOn').checked?'on':'off';ED.featured=$('eFeat').checked;
+    if(ED.id){for(var i=0;i<db.cases.length;i++)if(db.cases[i].id===ED.id)db.cases[i]=ED}
+    else{ED.id='c'+Date.now().toString(36);ED.sort=0;ED.views=0;ED.favs=0;ED.created=Date.now();db.cases.push(ED);renumber()}
+    if(save(id?'已保存，客户端刷新就是新的':'已新增案例'))close();render();
+  };
+}
+function roomFrom(name){var n=name.replace(/\.[^.]+$/,'');for(var i=0;i<ROOMS.length;i++)if(n.indexOf(ROOMS[i])>=0)return ROOMS[i];return '实景'}
+function compress(file){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){var img=new Image();img.onload=function(){var mx=960,r=Math.min(1,mx/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*r);cv.height=Math.round(img.height*r);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);ok({name:file.name,data:cv.toDataURL('image/jpeg',.72)})};img.onerror=function(){ok(null)};img.src=fr.result};fr.readAsDataURL(file)})}
+function compressAll(files){return Promise.all(files.filter(function(f){return /^image\//.test(f.type)||/\.(jpe?g|png|webp|gif)$/i.test(f.name)}).map(compress)).then(function(r){return r.filter(Boolean)})}
+
+/* ---------- 批量导入 ---------- */
+var COLS=[['code','编号',12,'QM-2501'],['title','案例名称',30,'奶油色的三口之家'],['cat','分类',12,'新房整装'],['style','风格',10,'奶油风'],['layout','户型',10,'三居'],['layoutDesc','几室几厅',14,'三室两厅两卫'],['area','面积(㎡)',10,118],['budget','参考总价(万元)',14,21.5],['community','小区',12,'金桂园'],['district','区域',10,'相城区'],['designer','设计师',10,'林悦'],['duration','工期(天)',10,72],['done','完工年月',10,'2026-11'],['desc','设计说明',40,'大面积暖白，转角做成圆弧，收纳都藏进墙里。'],['hl','亮点(用；隔开)',30,'弧形门洞；猫爬架嵌进墙里；全屋暖光'],['images','图片文件名(用；隔开)',30,'QM-2501-客厅.jpg；QM-2501-主卧.jpg'],['status','状态(上架/下架)',14,'上架']];
+var ALIAS={code:['编号','案例编号'],title:['案例名称','名称','标题','案例标题'],cat:['分类','类别'],style:['风格'],layout:['户型'],layoutDesc:['几室几厅','户型说明','房型'],area:['面积','面积(㎡)','面积（㎡）','面积㎡'],budget:['参考总价','预算','总价','参考总价(万元)','参考总价（万元）','预算(万)'],community:['小区','楼盘'],district:['区域','区'],designer:['设计师'],duration:['工期','工期(天)','工期（天）'],done:['完工年月','完工','完工时间'],desc:['设计说明','说明','描述'],hl:['亮点','亮点(用；隔开)'],images:['图片文件名','图片','图片(用；隔开)','图片文件名(用；隔开)'],status:['状态','状态(上架/下架)']};
+function norm(s){return String(s||'').replace(/\s/g,'').replace(/（/g,'(').replace(/）/g,')')}
+function template(sample){
+  var rows=[COLS.map(function(c){return c[1]})];
+  if(sample){rows=rows.concat(sampleRows())}else rows.push(COLS.map(function(c){return c[3]}));
+  var help=[['怎么填','说明'],['编号','每个案例一个，传图时图片文件名用编号开头就能自动挂上，比如 QM-2501-客厅.jpg'],['分类','现在有：'+db.cfg.cats.join('、')+'（填新的会自动加上）'],['风格','现在有：'+styleOpts().join('、')],['户型','现在有：'+layoutOpts().join('、')],['面积、参考总价','只填数字'],['图片文件名','多张用；隔开，第一张是封面；也可以不填，只要图片名用编号开头'],['状态','上架 / 下架，不填按导入时选的来']];
+  return H.xlsx([{name:'案例',rows:rows,widths:COLS.map(function(c){return c[2]})},{name:'填写说明',rows:help,widths:[16,80]}]);
+}
+function sampleRows(){
+  var base=[['QM-2501','奶油色的三口之家','新房整装','奶油风','三居','三室两厅两卫',118,21.5,'金桂园','相城区','林悦',72,'2026-11','大面积暖白，转角做成圆弧，收纳都藏进墙里。','弧形门洞；猫爬架嵌进墙里；全屋暖光','QM-2501-客厅.jpg；QM-2501-主卧.jpg；QM-2501-厨房.jpg','上架'],
+    ['QM-2502','40 年老房的第二次生命','老房翻新','原木风','两居','两室一厅一卫',76,14.2,'梧桐里','姑苏区','周慕白',85,'2026-10','保留了老房的木窗，墙面重新做了保温和找平。','老木窗修复；全屋水电重走；卫生间干湿分离','QM-2502-客厅.jpg；QM-2502-卫生间.jpg','上架'],
+    ['QM-2503','程序员的极简一居','小户型','现代简约','一居','一室一厅一卫',45,7.6,'绿洲公寓','工业园区','陈一凡',42,'2026-11','整面墙的书桌和收纳，灯光能切换工作和休息两种模式。','整墙书桌；投影代替电视；隐形床','','上架'],
+    ['QM-2504','给父母的无障碍两居','老房翻新','北欧','两居','两室一厅一卫',68,12.8,'南苑新村','姑苏区','许诺',66,'2026-09','全屋没有门槛，卫生间加了扶手和坐浴凳，夜里有感应灯。','全屋无门槛；卫生间扶手；感应夜灯','QM-2504-客厅.jpg','上架'],
+    ['QM-2505','湖景大平层','大平层 · 别墅','轻奢','四居及以上','四室两厅三卫',176,52,'澜岸','高新区','陈一凡',118,'2026-08','客厅和餐厅打通，留了一整面落地窗对着湖。','岩板电视墙；隐藏式空调；会客厅独立','QM-2505-客厅.jpg；QM-2505-餐厅.jpg；QM-2505-主卧.jpg','上架'],
+    ['QM-2506','只换软装的客厅改造','局部改造','复古混搭','三居','三室两厅一卫',102,3.8,'翡翠湾','吴江区','许诺',12,'2026-11','不拆不砸，换了墙漆、窗帘、地毯和灯。','墙面刷成墨绿；中古单椅；藤编灯','','下架'],
+    ['QM-2507','带花园的叠墅','大平层 · 别墅','美式','复式 / 别墅','四室三厅三卫',232,78,'白鹭湾','相城区','沈清',145,'2026-07','一层会客，二层家庭厅，三层主卧套间带衣帽间。','护墙板到顶；花园阳光房；主卧套间','QM-2507-客厅.jpg；QM-2507-楼梯.jpg','上架'],
+    ['QM-2508','','新房整装','侘寂风','三居','三室两厅一卫','约110','二十万','景和苑','吴中区','顾言',70,'2026-10','','','','上架']];
+  return base;
+}
+function parseRows(rows){
+  var hi=-1;for(var i=0;i<Math.min(rows.length,5);i++){if(rows[i].some(function(v){return /名称|标题/.test(v)})){hi=i;break}}
+  if(hi<0)throw new Error('没找到表头（要有「案例名称」这一列），用模板填最稳');
+  var map={};rows[hi].forEach(function(h,ci){var n=norm(h);Object.keys(ALIAS).forEach(function(k){ALIAS[k].forEach(function(a){if(norm(a)===n||n.indexOf(norm(a))===0&&map[k]==null)map[k]=ci})})});
+  var out=[];
+  rows.slice(hi+1).forEach(function(r,ri){
+    if(!r.some(function(v){return String(v).trim()}))return;
+    var o={line:hi+ri+2,err:[],warn:[]};Object.keys(map).forEach(function(k){o[k]=String(r[map[k]]==null?'':r[map[k]]).trim()});
+    if(!o.title)o.err.push('没填案例名称');
+    var a=parseFloat(String(o.area||'').replace(/[^\d.]/g,''));if(o.area&&(!isFinite(a)||!/^\s*[\d.]+\s*(㎡|平|平米)?\s*$/.test(o.area)))o.err.push('面积「'+o.area+'」不是数字');else o.areaN=a||0;
+    var b=parseFloat(String(o.budget||'').replace(/[万元\s]/g,''));if(o.budget&&(!isFinite(b)||!/^[\d.]+$/.test(String(o.budget).replace(/[万元\s]/g,''))))o.err.push('参考总价「'+o.budget+'」不是数字');else o.budgetN=b||0;
+    if(!o.code)o.warn.push('没填编号，会自动编一个');
+    if(o.cat&&db.cfg.cats.indexOf(o.cat)<0)o.warn.push('分类「'+o.cat+'」会新加');
+    if(o.style&&styleOpts().indexOf(o.style)<0)o.warn.push('风格「'+o.style+'」会加进筛选项');
+    if(o.layout&&layoutOpts().indexOf(o.layout)<0)o.warn.push('户型「'+o.layout+'」会加进筛选项');
+    if(o.designer&&!H.DESIGNERS.some(function(d){return d.name===o.designer}))o.warn.push('设计师「'+o.designer+'」不在名单，按名字显示');
+    o.exists=!!(o.code&&db.cases.some(function(c){return c.code===o.code}));
+    out.push(o);
+  });
+  return out;
+}
+function imgsFor(o){
+  var want=(o.images||'').split(/[;；,，\n]/).map(function(s){return s.trim()}).filter(Boolean);
+  var hit=[];want.forEach(function(w){S.pool.forEach(function(p){if(p.name===w&&hit.indexOf(p)<0)hit.push(p)})});
+  if(o.code)S.pool.forEach(function(p){if(p.name.indexOf(o.code)===0&&hit.indexOf(p)<0)hit.push(p)});
+  return {want:want.length,hit:hit};
+}
+function imp(){
+  var rows=S.rows,ok=rows?rows.filter(function(r){return !r.err.length}).length:0,bad=rows?rows.length-ok:0;
+  var hi=S.lastImport;
+  return top('批量导入','用 Excel 一次导入几十个案例，图片按文件名自动挂上')+
+    (hi?'<div class="banner ok"><b>导入好了</b>新增 '+hi.add+' 个、更新 '+hi.upd+' 个'+(hi.skip?'、跳过 '+hi.skip+' 行有问题的':'')+(hi.noimg?'，其中 '+hi.noimg+' 个还没有图（在客户端显示「图片整理中」）':'')+'<a class="btn btn--sm" href="#cases">去案例管理看</a></div>':'')+
+    '<div class="steps"><div class="card step"><h2><b class="no">1</b>下载模板</h2><p>一行一个案例，表头别改。第二页有每列怎么填。</p><div class="acts"><button class="btn btn--dark" type="button" id="dlTpl">下载 Excel 模板</button><button class="btn" type="button" id="dlSample">下载填好的示例</button></div></div>'+
+    '<div class="card step"><h2><b class="no">2</b>上传表格</h2><label class="drop" id="dropX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3.5h7l4 4v13H7z" stroke-linejoin="round"/><path d="M14 3.5v4h4M10 13h5M10 16.5h5" stroke-linecap="round"/></svg><b>'+(S.file?E(S.file):'选择或拖进 Excel 表格')+'</b>.xlsx 或 .csv，WPS 存的也行<input type="file" id="fX" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label><p style="margin:10px 0 0;font-size:12.5px"><button class="btn btn--sm btn--ghost" type="button" id="useSample" style="padding:0;height:auto;text-decoration:underline;text-underline-offset:3px">手边没表格？直接用示例数据试一下</button></p></div>'+
+    '<div class="card step"><h2><b class="no">3</b>批量传图</h2><label class="drop" id="dropI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4" stroke-linejoin="round"/></svg><b>选择或拖进图片，可一次选几十张</b>文件名用编号开头：QM-2501-客厅.jpg</label>'+
+    (S.pool.length?'<div class="pool">'+S.pool.slice(0,12).map(function(p){return '<span><img src="'+p.data+'" alt="">'+E(p.name)+'</span>'}).join('')+(S.pool.length>12?'<span>还有 '+(S.pool.length-12)+' 张</span>':'')+'</div><div class="acts" style="margin-top:10px"><button class="btn btn--sm" type="button" id="poolApply">按编号挂到已有案例</button><button class="btn btn--sm btn--ghost" type="button" id="poolClr">清空</button></div>':'')+'</div></div>'+
+    (rows?'<div class="tcard"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px"><h2 style="font-size:15px;font-weight:600">核对一下</h2><span class="pill p-ok">能导入 '+ok+' 行</span>'+(bad?'<span class="pill p-err">有问题 '+bad+' 行，会跳过</span>':'')+
+      '<span class="sp" style="flex:1"></span><label class="muted" style="font-size:13px">编号已存在时 <select class="sel" id="impMode" style="height:32px">'+opt([['update','更新原来的'],['skip','跳过']],S.mode)+'</select></label><label class="muted" style="font-size:13px">没写状态的 <select class="sel" id="impSt" style="height:32px">'+opt([['on','直接上架'],['off','先下架']],S.impSt)+'</select></label><button class="btn btn--ac" type="button" id="doImp"'+(ok?'':' disabled')+'>导入 '+ok+' 个案例</button></div>'+
+      '<div class="tbl-w"><table><thead><tr><th>行</th><th>编号</th><th>案例名称</th><th>分类 · 风格 · 户型</th><th>面积</th><th>总价</th><th>图片</th><th>检查结果</th></tr></thead><tbody>'+rows.map(function(o){var im=imgsFor(o);
+        return '<tr class="'+(o.err.length?'bad':'')+'"><td class="muted">'+o.line+'</td><td class="nowrap">'+E(o.code||'—')+(o.exists?' <span class="pill p-warn">已有</span>':'')+'</td><td>'+E(o.title||'—')+'</td><td class="nowrap">'+E([o.cat,o.style,o.layout].filter(Boolean).join(' · '))+'</td><td class="nowrap">'+E(o.area)+'</td><td class="nowrap">'+E(o.budget)+'</td>'+
+        '<td class="nowrap">'+(im.hit.length?'<span class="pill p-ok">'+im.hit.length+' 张</span>':im.want?'<span class="pill p-warn">缺 '+im.want+' 张</span>':'<span class="muted">—</span>')+'</td>'+
+        '<td><div class="issues">'+(o.err.length||o.warn.length?o.err.map(function(x){return '<span class="i-err">✕ '+E(x)+'</span>'}).join('')+o.warn.map(function(x){return '<span class="i-warn">! '+E(x)+'</span>'}).join(''):'<span class="pill p-ok">没问题</span>')+'</div></td></tr>'}).join('')+'</tbody></table></div></div>':tplPreview());
+}
+function tplPreview(){
+  var r=sampleRows().slice(0,3),show=[0,1,2,3,4,5,6,7,15];
+  return '<div class="tcard"><div style="padding:16px 18px 6px"><h2 style="font-size:15px;font-weight:600">表格长这样</h2><p class="muted" style="font-size:12.5px;margin-top:2px">模板里一共 '+COLS.length+' 列，下面是其中几列；只有「案例名称」必填，别的空着也能导</p></div><div class="tbl-w"><table><thead><tr>'+show.map(function(i){return '<th>'+E(COLS[i][1])+'</th>'}).join('')+'</tr></thead><tbody>'+
+    r.map(function(row){return '<tr>'+show.map(function(i){return '<td class="nowrap'+(i===15?' muted':'')+'">'+E(row[i]===''?'（不填，按编号找图）':row[i])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'+
+    '<div style="display:flex;gap:24px;flex-wrap:wrap;padding:14px 18px 18px;font-size:13px;color:var(--ink-2)"><div><b>图片怎么对上</b><br><span class="muted">文件名用编号开头，比如 QM-2501-客厅.jpg、QM-2501-主卧.jpg</span></div><div><b>空间名会自动认</b><br><span class="muted">文件名里带「客厅」「主卧」「厨房」的，详情页直接标好</span></div><div><b>编号重复</b><br><span class="muted">可以选更新原来的，或者跳过</span></div><div><b>新的分类、风格</b><br><span class="muted">表里写了新的，会自动加到筛选项里</span></div></div></div>';
+}
+function loadTable(file){
+  H.readTable(file).then(function(rows){S.rows=parseRows(rows);S.file=file.name;S.lastImport=null;render();toast('读到 '+S.rows.length+' 行')}).catch(function(e){S.rows=null;S.file='';render();toast('读不出来：'+(e.message||e))});
+}
+function addPool(files){compressAll(files).then(function(rs){rs.forEach(function(r){S.pool=S.pool.filter(function(p){return p.name!==r.name});S.pool.push(r)});render();toast('加了 '+rs.length+' 张图，按文件名自动对应')})}
+function doImport(){
+  var add=0,upd=0,skip=0,noimg=0,full=false,cfgChanged=false;
+  S.rows.forEach(function(o){
+    if(o.err.length){skip++;return}
+    var ex=o.code&&db.cases.filter(function(c){return c.code===o.code})[0];
+    if(ex&&S.mode==='skip'){skip++;return}
+    if(o.cat&&db.cfg.cats.indexOf(o.cat)<0){db.cfg.cats.push(o.cat);cfgChanged=true}
+    [['style',o.style],['layout',o.layout]].forEach(function(p){if(!p[1])return;var f=db.cfg.filters.filter(function(x){return x.id===p[0]})[0];if(f&&!f.opts.some(function(x){return x.label===p[1]})){f.opts.push({label:p[1]});cfgChanged=true}});
+    var dz=H.DESIGNERS.filter(function(d){return d.name===o.designer})[0];
+    var c=ex||{id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),imgs:[],video:'',mats:[],views:0,favs:0,featured:false,created:Date.now(),sort:0};
+    c.code=o.code||('QM-'+(2600+db.cases.length+add));c.title=o.title;c.cat=o.cat||c.cat||db.cfg.cats[0];c.style=o.style||c.style||styleOpts()[0];
+    c.layoutDesc=o.layoutDesc||c.layoutDesc||'';c.layout=o.layout||c.layout||guessLayout(c.layoutDesc);c.area=o.areaN||c.area||0;c.budget=o.budgetN||c.budget||0;
+    c.community=o.community||c.community||'';c.district=o.district||c.district||'';c.designer=dz?dz.id:(o.designer||c.designer||'');c.duration=parseInt(o.duration,10)||c.duration||'';c.done=o.done||c.done||'';
+    c.desc=o.desc||c.desc||'';if(o.hl)c.hl=o.hl.split(/[;；\n]/).map(function(s){return s.trim()}).filter(Boolean);else c.hl=c.hl||[];
+    if(!c.mats.length){var st=c.style;c.mats=({'现代简约':['tileGrey','paintWhite','stoneWhite','cabinetWhite','light'],'奶油风':['tileCream','paintCream','stoneWhite','curtain'],'原木风':['floorOak','cabinetWood','stoneWhite','curtain'],'北欧':['floorOak','paintWhite','cabinetWhite'],'轻奢':['stoneDark','metal','tileGrey'],'美式':['floorWalnut','panelWhite','stoneWhite'],'复古混搭':['floorWalnut','paintDark','rattan']})[st]||['paintWhite','floorOak']}
+    c.status=/下架/.test(o.status)?'off':/上架/.test(o.status)?'on':S.impSt;
+    imgsFor(o).hit.forEach(function(p){if(p.used&&p.used[c.code])return;var k=H.putImg(p.data);if(k){c.imgs.push({k:k,room:roomFrom(p.name)});p.used=p.used||{};p.used[c.code]=1}else full=true});
+    if(!c.imgs.length)noimg++;
+    if(ex)upd++;else{db.cases.push(c);add++}
+  });
+  renumber();save();S.lastImport={add:add,upd:upd,skip:skip,noimg:noimg};S.rows=null;S.file='';S.pool=[];render();window.scrollTo(0,0);
+  toast(full?'导入好了，但有图片没存下（浏览器空间满了）':'导入 '+(add+upd)+' 个案例'+(cfgChanged?'，筛选项也自动加上了':''));
+}
+function guessLayout(d){var m={'一':'一居','二':'两居','两':'两居','三':'三居'};var k=(d||'').charAt(0);return m[k]||((d||'').charAt(0)?'四居及以上':'')}
+
+/* ---------- 询价线索 ---------- */
+function leadList(){
+  var now=Date.now(),D=H.DAY,q=S.lq.trim().toLowerCase();
+  return db.leads.filter(function(l){
+    if(S.lst!=='all'&&l.status!==S.lst)return false;if(S.lkind&&l.kind!==S.lkind)return false;
+    if(S.ltime==='today'){var d0=new Date();d0.setHours(0,0,0,0);if(l.time<d0.getTime())return false}
+    else if(S.ltime&&now-l.time>(+S.ltime)*D)return false;
+    if(q){var c=H.find(db,l.caseId);if([l.name,l.phone,l.note,c?c.title:'',c?c.community:''].join(' ').toLowerCase().replace(/\s/g,'').indexOf(q.replace(/\s/g,''))<0)return false}
+    return true}).sort(function(a,b){return b.time-a.time});
+}
+function leads(){
+  var list=leadList(),cnt={all:db.leads.length,'new':0,contacted:0,deal:0};db.leads.forEach(function(l){cnt[l.status]++});
+  return top('询价线索','客户在客户端点「预约量房」「问报价」「加客服」留的电话，实时进来','<button class="btn btn--dark" type="button" id="exp"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 13.5v2A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>导出 Excel</button>')+
+    '<div class="tools"><div class="tabs" id="lst">'+[['all','全部'],['new','新线索'],['contacted','已联系'],['deal','已成交']].map(function(t){return '<button type="button" data-lst="'+t[0]+'" class="'+(S.lst===t[0]?'on':'')+'">'+t[1]+'<em>'+cnt[t[0]]+'</em></button>'}).join('')+'</div>'+
+    '<select class="sel" id="lkind">'+opt([['visit','预约量房'],['quote','询价'],['wx','加客服']],S.lkind,'全部意向')+'</select><select class="sel" id="ltime">'+opt([['today','今天'],['7','近 7 天'],['30','近 30 天']],S.ltime,'全部时间')+'</select>'+
+    '<label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5" stroke-linecap="round"/></svg><input id="lq" placeholder="搜姓名、电话、案例" value="'+E(S.lq)+'"></label><span class="sp"></span><span class="muted">'+list.length+' 条</span></div>'+
+    '<div class="tcard"><div class="tbl-w"><table><thead><tr><th>提交时间</th><th>客户</th><th>意向</th><th>看的哪个案例</th><th>面积 · 预算</th><th>留言</th><th>跟进人</th><th>状态</th></tr></thead><tbody>'+
+    (list.length?list.map(function(l){var c=H.find(db,l.caseId);return '<tr class="'+(l.fresh?'fresh':'')+'" data-lid="'+l.id+'"><td class="nowrap"><b style="font-weight:600">'+H.ago(l.time)+'</b><br><small class="muted">'+H.stamp(l.time)+'</small></td>'+
+      '<td class="nowrap"><b style="font-weight:600">'+E(l.name)+'</b><br><span class="muted">'+E(l.phone)+'</span></td><td><span class="pill p-'+l.kind+'">'+H.KIND[l.kind]+'</span><br><small class="muted">'+E(l.from||'')+'</small></td>'+
+      '<td>'+(c?'<div class="cs" style="min-width:200px">'+th(c)+'<div><b style="max-width:180px">'+E(c.title)+'</b><small>'+E(c.style)+' · '+c.area+'㎡</small></div></div>':'<span class="muted">直接咨询</span>')+'</td>'+
+      '<td class="nowrap">'+(l.area?l.area+'㎡':'—')+'<br><span class="muted">'+E(l.budget||'—')+'</span></td><td><div class="note">'+(E(l.note)||'<span class="muted">—</span>')+'</div></td>'+
+      '<td><select class="sel" style="height:30px;font-size:12.5px" data-owner="'+l.id+'">'+opt(OWNERS,l.owner,'未分配')+'</select></td>'+
+      '<td><select class="st-sel s-'+l.status+'" data-lst-sel="'+l.id+'">'+opt([['new','新线索'],['contacted','已联系'],['deal','已成交']],l.status)+'</select></td></tr>'}).join(''):'<tr><td colspan="8"><div class="empty">没有符合条件的线索</div></td></tr>')+
+    '</tbody></table></div></div>';
+}
+function exportLeads(){
+  var list=leadList(),rows=[['提交时间','姓名','电话','意向','参考案例','案例编号','面积(㎡)','预算','留言','来源','跟进人','状态']];
+  list.forEach(function(l){var c=H.find(db,l.caseId);rows.push([H.stamp(l.time),l.name,l.phone,H.KIND[l.kind],c?c.title:'',c?c.code:'',l.area||'',l.budget||'',l.note||'',l.from||'',l.owner||'',H.STATUS[l.status]])});
+  var d=new Date(),n=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  H.download(H.xlsx([{name:'询价线索',rows:rows,widths:[17,9,15,10,28,10,9,10,30,9,8,8]}]),'询价线索_'+n+'.xlsx');toast('导出 '+list.length+' 条');
+}
+
+/* ---------- 分类与筛选 ---------- */
+function config(){
+  var cfg=db.cfg,cnt={};db.cases.forEach(function(c){cnt[c.cat]=(cnt[c.cat]||0)+1});
+  var FL=[['layoutDesc','户型（几室几厅）'],['area','面积'],['style','风格'],['budget','参考总价'],['duration','工期'],['designer','设计师'],['done','完工时间'],['community','小区']];
+  return top('分类与筛选','改完客户端马上生效；客户端开着的话会自动刷新','<a class="btn" href="../app/" target="_blank" rel="noopener">打开客户端看效果</a>')+
+    '<div class="cfg"><div><div class="card"><h2>案例分类<span>客户端顶部那排</span></h2><div id="catList">'+cfg.cats.map(function(c,i){return '<div class="li"><input class="inp" data-cat="'+i+'" value="'+E(c)+'"><small>'+(cnt[c]||0)+' 个案例</small><button class="ibtn" type="button" data-catmv="'+i+':-1" aria-label="上移">▲</button><button class="ibtn" type="button" data-catmv="'+i+':1" aria-label="下移">▼</button><button class="ibtn del" type="button" data-catdel="'+i+'" aria-label="删除">✕</button></div>'}).join('')+
+    '</div><div class="addrow"><input class="inp" id="newCat" placeholder="新分类，比如：样板间"><button class="btn" type="button" id="addCat">添加</button></div></div>'+
+    '<div class="card"><h2>详情页显示的参数</h2><div class="chips">'+FL.map(function(f){return '<label class="chk'+(cfg.fields[f[0]]?' on':'')+'"><input type="checkbox" data-field="'+f[0]+'"'+(cfg.fields[f[0]]?' checked':'')+'>'+f[1]+'</label>'}).join('')+'</div></div>'+
+    '<div class="card"><h2>询价方式<span>详情页底部的按钮</span></h2>'+[['visit','预约量房','留电话和面积，顾问上门量尺寸'],['quote','问报价','按这套的做法给他算一份'],['wx','加客服','弹出顾问的企业微信']].map(function(a){return '<div class="tg"><div>'+a[1]+'<small>'+a[2]+'</small></div><label class="sw"><input type="checkbox" data-actn="'+a[0]+'"'+(cfg.actions[a[0]]?' checked':'')+'><span></span></label></div>'}).join('')+
+    '<div class="fg" style="margin-top:12px"><label>公司名<input data-cfg="brand" value="'+E(cfg.brand)+'"></label><label>城市<input data-cfg="city" value="'+E(cfg.city)+'"></label><label>客服微信<input data-cfg="wx" value="'+E(cfg.wx)+'"></label><label>多久回电（显示给客户）<input data-cfg="reply" value="'+E(cfg.reply)+'"></label></div></div></div>'+
+    '<div class="card"><h2>筛选项<span>客户端分类下面那排「风格 户型 面积 预算」</span></h2>'+cfg.filters.map(function(f,gi){
+      return '<div class="fgrp"><div class="fgrp__h"><input class="inp" data-fname="'+gi+'" value="'+E(f.name)+'"><small>'+(f.range?'按范围（填数字）':'按选项')+'</small><label>在客户端显示<span class="sw"><input type="checkbox" data-fon="'+gi+'"'+(f.on?' checked':'')+'><span></span></span></label></div><div class="chips">'+
+        f.opts.map(function(o,oi){var used=f.range?'':db.cases.filter(function(c){return c[f.field]===o.label}).length;
+          return f.range?'<span class="ochip"><input class="lab" data-olab="'+gi+':'+oi+'" value="'+E(o.label)+'"><i>从</i><input data-omin="'+gi+':'+oi+'" value="'+o.min+'" inputmode="decimal"><i>到</i><input data-omax="'+gi+':'+oi+'" value="'+(o.max>=99999?'':o.max)+'" placeholder="不限" inputmode="decimal"><button type="button" data-odel="'+gi+':'+oi+'" aria-label="删除">✕</button></span>'
+            :'<span class="ochip">'+E(o.label)+' <i>'+used+'</i><button type="button" data-odel="'+gi+':'+oi+'" aria-label="删除">✕</button></span>'}).join('')+'</div>'+
+        '<div class="addrow"><input class="inp" data-oadd-in="'+gi+'" placeholder="加一项，比如：'+({style:'新中式',layout:'loft',area:'200㎡以上',budget:'50万以上'}[f.id]||'')+'"><button class="btn btn--sm" type="button" data-oadd="'+gi+'">添加</button></div></div>'}).join('')+
+    '<p class="muted" style="font-size:12.5px">按选项的筛选项，删掉某一项不会改案例本身，只是客户端不再能按它筛；数字是用到它的案例数。</p></div></div>';
+}
+
+/* ---------- 路由、渲染、事件 ---------- */
+var PAGES={dash:dash,cases:cases,import:imp,leads:leads,config:config};
+function render(){
+  var y=window.scrollY;$('main').innerHTML=PAGES[S.page]();chrome();
+  if(S.keep){window.scrollTo(0,y);S.keep=false}
+  if(S.page==='leads'){db.leads.forEach(function(l){if(l.fresh)l.fresh=false})}
+  bindPage();
+}
+function bindPage(){
+  var m=$('main');
+  if(S.page==='cases'){
+    var cq=$('cq');cq.oninput=function(){S.cq=cq.value;clearTimeout(cq._t);cq._t=setTimeout(function(){render();var n=$('cq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+    $('ccat').onchange=function(){S.ccat=this.value;render()};$('cstyle').onchange=function(){S.cstyle=this.value;render()};$('cst').onchange=function(){S.cst=this.value;render()};
+    $('selAll').onchange=function(){var v=this.checked;caseList().forEach(function(c){S.sel[c.id]=v});S.keep=true;render()};
+  }
+  if(S.page==='leads'){
+    $('lkind').onchange=function(){S.lkind=this.value;render()};$('ltime').onchange=function(){S.ltime=this.value;render()};
+    var lq=$('lq');lq.oninput=function(){S.lq=lq.value;clearTimeout(lq._t);lq._t=setTimeout(function(){render();var n=$('lq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+    $('exp').onclick=exportLeads;
+  }
+  if(S.page==='import'){
+    $('dlTpl').onclick=function(){H.download(template(false),'案例导入模板.xlsx');toast('模板已下载')};
+    $('dlSample').onclick=function(){H.download(template(true),'案例导入示例.xlsx');toast('示例已下载，可以直接传回来试')};
+    $('useSample').onclick=function(){S.rows=parseRows([COLS.map(function(c){return c[1]})].concat(sampleRows().map(function(r){return r.map(String)})));S.file='案例导入示例.xlsx（示例数据）';S.lastImport=null;render()};
+    var fx=$('fX');fx.onchange=function(){if(fx.files[0])loadTable(fx.files[0])};
+    $('dropI').onclick=function(e){e.preventDefault();var f=$('fImgs');f.value='';f.onchange=function(){addPool([].slice.call(f.files))};f.click()};
+    [['dropX',function(fs){if(fs[0])loadTable(fs[0])}],['dropI',addPool]].forEach(function(p){var el=$(p[0]);
+      el.addEventListener('dragover',function(e){e.preventDefault();el.classList.add('over')});el.addEventListener('dragleave',function(){el.classList.remove('over')});
+      el.addEventListener('drop',function(e){e.preventDefault();el.classList.remove('over');p[1]([].slice.call(e.dataTransfer.files))})});
+    if($('poolClr'))$('poolClr').onclick=function(){S.pool=[];render()};
+    if($('poolApply'))$('poolApply').onclick=function(){var n=0,cs=0,miss=0;S.pool.forEach(function(p){var c=db.cases.filter(function(x){return p.name.indexOf(x.code)===0})[0];if(!c){miss++;return}var k=H.putImg(p.data);if(k){c.imgs.push({k:k,room:roomFrom(p.name)});n++}});
+      save();toast('挂上 '+n+' 张'+(miss?'，'+miss+' 张没找到对应编号':''));S.pool=S.pool.filter(function(p){return !db.cases.some(function(x){return p.name.indexOf(x.code)===0})});render()};
+    if($('impMode'))$('impMode').onchange=function(){S.mode=this.value};if($('impSt'))$('impSt').onchange=function(){S.impSt=this.value};
+    if($('doImp'))$('doImp').onclick=doImport;
+  }
+  if(S.page==='config'){
+    $('addCat').onclick=function(){var v=$('newCat').value.trim();if(!v)return;if(db.cfg.cats.indexOf(v)>=0){toast('已经有这个分类了');return}db.cfg.cats.push(v);save('已添加分类「'+v+'」');S.keep=true;render()};
+  }
+}
+document.addEventListener('click',function(e){
+  var t=e.target,b;
+  if((b=t.closest('[data-new]'))){editor(null);return}
+  if((b=t.closest('[data-edit]'))){editor(b.getAttribute('data-edit'));return}
+  if((b=t.closest('[data-del]'))){var c=H.find(db,b.getAttribute('data-del'));if(c&&confirm('删除「'+c.title+'」？删了客户端就看不到了')){db.cases=db.cases.filter(function(x){return x!==c});renumber();save('已删除');S.keep=true;render()}return}
+  if((b=t.closest('[data-mv]'))){var p=b.getAttribute('data-mv').split(':'),cs=db.cases.slice().sort(function(a,b2){return a.sort-b2.sort}),i=cs.indexOf(H.find(db,p[0])),j=i+(+p[1]);if(j<0||j>=cs.length)return;var s=cs[i].sort;cs[i].sort=cs[j].sort;cs[j].sort=s;save();S.keep=true;render();return}
+  if((b=t.closest('[data-bulk]'))){var k=b.getAttribute('data-bulk'),ids=Object.keys(S.sel).filter(function(x){return S.sel[x]});
+    if(k==='none'){S.sel={};S.keep=true;render();return}
+    if(k==='del'){if(!confirm('删除选中的 '+ids.length+' 个案例？'))return;db.cases=db.cases.filter(function(c){return !S.sel[c.id]});renumber()}else db.cases.forEach(function(c){if(S.sel[c.id])c.status=k});
+    S.sel={};save(k==='del'?'已删除 '+ids.length+' 个':'已'+(k==='on'?'上架':'下架')+' '+ids.length+' 个');S.keep=true;render();return}
+  if((b=t.closest('[data-lst]'))&&b.tagName==='BUTTON'){S.lst=b.getAttribute('data-lst');render();return}
+  if((b=t.closest('[data-catmv]'))){var q=b.getAttribute('data-catmv').split(':'),a=db.cfg.cats,x=+q[0],y=x+(+q[1]);if(y<0||y>=a.length)return;var tmp=a[x];a[x]=a[y];a[y]=tmp;save('顺序已改');S.keep=true;render();return}
+  if((b=t.closest('[data-catdel]'))){var ci=+b.getAttribute('data-catdel'),cn=db.cfg.cats[ci],used=db.cases.filter(function(c){return c.cat===cn}).length;
+    if(used){toast('还有 '+used+' 个案例在「'+cn+'」里，先把它们换个分类');return}db.cfg.cats.splice(ci,1);save('已删除分类');S.keep=true;render();return}
+  if((b=t.closest('[data-odel]'))){var r=b.getAttribute('data-odel').split(':'),g=db.cfg.filters[+r[0]];if(g.opts.length<=1){toast('至少留一项');return}g.opts.splice(+r[1],1);save('已删除');S.keep=true;render();return}
+  if((b=t.closest('[data-oadd]'))){var gi=+b.getAttribute('data-oadd'),inp=document.querySelector('[data-oadd-in="'+gi+'"]'),v=inp.value.trim(),gg=db.cfg.filters[gi];if(!v)return;
+    if(gg.range){var nums=v.match(/\d+(\.\d+)?/g)||[];var mn=nums.length?+nums[0]:0,mx=nums.length>1?+nums[1]:99999;if(/以下|以内/.test(v)){mx=mn;mn=0}gg.opts.push({label:v,min:mn,max:mx})}else gg.opts.push({label:v});
+    save('已添加「'+v+'」');S.keep=true;render();return}
+});
+document.addEventListener('change',function(e){
+  var t=e.target,a;
+  if((a=t.getAttribute('data-sel'))){S.sel[a]=t.checked;S.keep=true;render();return}
+  if((a=t.getAttribute('data-st'))){var c=H.find(db,a);c.status=t.checked?'on':'off';save(t.checked?'已上架':'已下架，客户端看不到了');return}
+  if((a=t.getAttribute('data-lst-sel'))){db.leads.forEach(function(l){if(l.id===a){l.status=t.value;l.fresh=false}});t.className='st-sel s-'+t.value;save('已改成「'+H.STATUS[t.value]+'」，客户那边也跟着变');chrome();return}
+  if((a=t.getAttribute('data-owner'))){db.leads.forEach(function(l){if(l.id===a)l.owner=t.value});save('已分给'+(t.value||'未分配'));return}
+  if((a=t.getAttribute('data-cat'))){var i=+a,old=db.cfg.cats[i],nv=t.value.trim();if(!nv||nv===old){t.value=old;return}db.cfg.cats[i]=nv;db.cases.forEach(function(c){if(c.cat===old)c.cat=nv});save('已改名，'+'原来的案例跟着换了');S.keep=true;render();return}
+  if((a=t.getAttribute('data-field'))){db.cfg.fields[a]=t.checked;t.parentNode.classList.toggle('on',t.checked);save('已保存');return}
+  if((a=t.getAttribute('data-actn'))){db.cfg.actions[a]=t.checked;save('已保存');return}
+  if((a=t.getAttribute('data-cfg'))){db.cfg[a]=t.value.trim();save('已保存');chrome();return}
+  if((a=t.getAttribute('data-fname'))){db.cfg.filters[+a].name=t.value.trim()||db.cfg.filters[+a].name;save('已保存');return}
+  if((a=t.getAttribute('data-fon'))){db.cfg.filters[+a].on=t.checked;save(t.checked?'客户端会显示':'客户端不显示了');return}
+  var r=t.getAttribute('data-olab')||t.getAttribute('data-omin')||t.getAttribute('data-omax');
+  if(r){var p=r.split(':'),o=db.cfg.filters[+p[0]].opts[+p[1]];if(t.hasAttribute('data-olab')){var ol=o.label,nl=t.value.trim()||o.label;o.label=nl}else if(t.hasAttribute('data-omin'))o.min=parseFloat(t.value)||0;else o.max=t.value.trim()===''?99999:(parseFloat(t.value)||99999);save('已保存');return}
+});
+$('rst').onclick=function(){if(!confirm('把案例、线索、设置都恢复成演示数据？'))return;db=H.reset();S.sel={};S.rows=null;S.pool=[];S.lastImport=null;toast('演示数据已恢复');render()};
+function route(){var h=(location.hash||'#dash').slice(1);S.page=PAGES[h]?h:'dash';render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+H.onChange(function(n){var before=db.leads.length,ids={};db.leads.forEach(function(l){ids[l.id]=1});db=n;
+  var fresh=db.leads.filter(function(l){return !ids[l.id]});
+  if(fresh.length&&db.leads.length>before){fresh.forEach(function(l){l.fresh=true});var l=fresh[0];toast('新线索：'+l.name+' · '+H.KIND[l.kind]);document.title='('+newCount()+') 新线索 · '+db.cfg.brand+' 后台'}
+  if(ED&&S.page==='cases'){chrome();return}
+  S.keep=true;render()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)document.title=db.cfg.brand+' · 案例库后台'});
+route();
+})();
+</script>
+</body>
+</html>
