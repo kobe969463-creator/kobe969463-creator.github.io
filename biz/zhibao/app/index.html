@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0f172a">
+  <script>document.documentElement.classList.add(new URLSearchParams(location.search).get("b") ? "m-buyer" : "m-pick")</script>
+  <title>Warranty Activation</title>
+
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%231976D2' d='M24 4L6 12v12c0 11.1 7.7 21.5 18 24 10.3-2.5 18-12.9 18-24V12L24 4z'/%3E%3Cpath fill='%232196F3' d='M24 7.2L9.5 13.6v9.6c0 8.9 6.2 17.2 14.5 19.3 8.3-2.1 14.5-10.4 14.5-19.3v-9.6L24 7.2z'/%3E%3Cpath fill='%23FFFFFF' d='M20.8 29.2l-5.6-5.6-2.4 2.4 8 8 16-16-2.4-2.4z'/%3E%3C/svg%3E">
+
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg-glass: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.94);   
+      --card-blur: 16px;
+      --border-glass: rgba(255, 255, 255, 0.5);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --radius-lg: 20px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 20px 88px;   
+      color: var(--text-main);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      z-index: 0;
+    }
+    .top-bar {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+    .lang-select {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .lang-select:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 38px 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 1;
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      backdrop-filter: blur(var(--card-blur));
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-align: center;
+      text-wrap: balance;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      font-family: inherit;
+      padding: 13px 16px;
+      font-size: 16px;   
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group textarea { resize: vertical; min-height: 84px; line-height: 1.45; }
+    .form-group [aria-invalid="true"] { border-color: #dc2626; }
+    .form-group [aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15); }
+    
+    .field-error { margin: 6px 2px 0; font-size: 13px; line-height: 1.45; color: #b91c1c; }
+    
+    input:-webkit-autofill { animation: autofill-seen 1ms; }
+    @keyframes autofill-seen { from { opacity: 1; } to { opacity: 1; } }
+    
+    .flow-message { margin: 0 0 18px; padding: 12px 14px; border: 1px solid #fecaca; border-radius: 12px; background: #fef2f2; color: #991b1b; font-size: 14px; font-weight: 500; line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: color 0.2s, box-shadow 0.2s, transform 0.1s;
+      margin-top: 10px;
+      touch-action: manipulation;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(15, 23, 42, 0.1), 0 10px 20px -12px rgba(15, 23, 42, 0.5);
+    }
+    .btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .btn:hover { background: linear-gradient(180deg, #2f6fef 0%, #1d4ed8 100%); }
+    
+    .btn-next { display: flex; align-items: center; justify-content: center; gap: 8px; --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E"); }
+    .btn-next::after { content: ""; flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    @media (prefers-reduced-motion: no-preference) { .btn-next:hover:not(:disabled)::after { transform: translateX(3px); } }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    
+    .btn:disabled, .btn:disabled:hover { background: #e2e8f0; color: #64748b; box-shadow: none; cursor: not-allowed; }
+
+    .privacy-notice-box {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .privacy-notice-box svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: #64748b;
+    }
+
+    .gift-options {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .gift-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      background: #ffffff;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+    .gift-card:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .gift-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .gift-card.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .gift-card > div { flex: 1; min-width: 0; }
+    .gift-desc { margin-top: 3px; font-size: 14px; line-height: 1.45; color: #475569; }
+    
+    .gift-card::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #cbd5e1; transition: background-color 0.2s, box-shadow 0.2s; }
+    .gift-card.selected::after { background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: none; }
+    .gift-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      margin-right: 16px;
+      background: #f8fafc;
+      padding: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .gift-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .success-badge {
+      width: 60px;
+      height: 60px;
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .success-badge svg { width: 30px; height: 30px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .success-badge svg path { stroke-dasharray: 24; animation: check-draw 0.5s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+      @keyframes check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+      .star-button:hover:not(:disabled) { transform: scale(1.08); }
+    }
+    .receipt-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    
+    .receipt-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: 12px;
+      row-gap: 2px;
+      margin-bottom: 8px;
+    }
+    .receipt-item:last-child { margin-bottom: 0; }
+    .receipt-label { flex: none; color: var(--text-muted); }
+    .receipt-value { margin-left: auto; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+    .help-float-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      z-index: 100;
+      transition: background-color 0.2s, transform 0.2s;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+    .help-float-btn:hover {
+      background: #0f172a;
+      transform: scale(1.04);
+    }
+    .hidden { display: none !important; }
+    .brand-header { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 24px; font-size: 16px; font-weight: 700; }
+    .brand-header img { width: 42px; height: 42px; object-fit: contain; }
+
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .container { animation: none; }
+      .gift-card:hover, .help-float-btn:hover { transform: none; }
+    }
+    @media (max-width: 480px) {
+      body { padding: 68px 16px 92px; }
+      .top-bar { position: absolute; top: 16px; right: 16px; }   
+      .container { padding: 24px 20px; }
+      .title { font-size: 21px; }
+      
+      .receipt-box { padding: 14px 16px; }
+      .receipt-item { display: block; margin-bottom: 10px; }
+      .receipt-label { display: block; font-size: 12.5px; }
+      .receipt-value { display: block; margin: 1px 0 0; text-align: left; }
+    }
+  .rating-stars{display:flex;justify-content:center;gap:8px;margin:28px 0}.star-button{padding:4px;background:none;border:0;border-radius:8px;line-height:0;color:#cbd5e1;cursor:pointer;transition:color .15s,transform .15s}.star-button svg{display:block;width:clamp(34px,9vw,44px);height:clamp(34px,9vw,44px)}.star-button.selected{color:#f59e0b}.star-button:focus-visible{outline:3px solid #2563eb;border-radius:6px}#screenshotUploadSection{margin:0;padding:0;background:transparent}#screenshotUploadSection input{max-width:100%}
+
+    .gift-notice{margin:2px 0 16px;padding:14px 16px;border:1px solid #bfdbfe;border-left:4px solid var(--primary);border-radius:12px;background:#eff6ff;color:#1e3a8a;font-size:15px;font-weight:500;line-height:1.55;text-align:left;overflow-wrap:anywhere}
+    
+    #step5View .btn.act{background:#fff;color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
+    #step5View .btn.act:hover{background:#eff6ff}
+    #step5View .btn.act:disabled{opacity:.55}
+    #step5View .btn.act .action-button-number{background:var(--primary);color:#fff}
+    #step5View .btn.act::after{content:"";grid-column:3;justify-self:center;width:18px;height:18px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+    #step5View .btn.act-share{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3C/svg%3E")}
+    #screenshotUploadButton{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='M17 8l-5-5-5 5'/%3E%3Cpath d='M12 3v12'/%3E%3C/svg%3E")}
+    
+    .completion-email{margin:14px 0 22px;padding:16px;border:1px solid #bfdbfe;border-radius:16px;background:#eff6ff;text-align:left}
+    .completion-email .mail-prompt{margin:0 0 12px;color:#1e3a8a;font-size:15px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
+    
+    .btn.btn-mail{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:42px;margin-top:0;padding:9px 18px;border-radius:10px;background:#fff;color:var(--primary);font-size:15px;box-shadow:inset 0 0 0 1.5px var(--primary)}
+    .btn.btn-mail:hover{background:#dbeafe}
+    .btn.btn-mail:disabled{opacity:.55}
+    .btn-mail svg{width:19px;height:19px;flex:none}
+    #payoutForm{margin-top:22px}#step6View .form-group{margin:0 0 14px}#step6View .btn{margin-top:8px}
+    
+    #step5View .btn.act{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;align-items:center;column-gap:10px;width:100%;min-height:46px;margin:10px 0 0;padding:10px 14px;text-align:center;text-decoration:none;font:inherit;font-size:15px;font-weight:600;line-height:1.35}
+    #step5View .action-button-number{grid-column:1;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:700}
+    #step5View .action-button-label{grid-column:2;min-width:0;overflow-wrap:anywhere}
+    #actionsNext{margin-top:22px}
+    
+    .shot-preview{margin:10px 0 0;padding:8px;border:1px dashed #bfdbfe;border-radius:12px;background:#f8fafc}
+    .shot-preview img{display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:8px;object-fit:contain}
+    @media(max-width:480px){#step5View .btn.act{column-gap:8px;padding:9px 12px}}
+    
+    .back-link{display:inline-flex;align-items:center;gap:2px;margin:-20px 0 4px -14px;padding:12px 12px 12px 6px;border:0;border-radius:12px;background:none;color:var(--text-muted);font:inherit;font-size:14px;font-weight:600;line-height:20px;cursor:pointer;touch-action:manipulation;transition:color .2s,background-color .2s}
+    .back-link svg{width:20px;height:20px;flex:none}
+    .back-link:hover{color:var(--text-main);background:rgba(15,23,42,.05)}
+    .back-link:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+    .back-link:disabled{opacity:.6;cursor:not-allowed}
+    @media(max-width:480px){.back-link{margin:-14px 0 2px -10px}}
+    .top-bar { display: flex; gap: 8px; }
+    .brand-bar { position: fixed; top: 20px; left: 20px; z-index: 10; }
+    .brand-bar .lang-select { max-width: 46vw; }
+    @media (max-width: 480px) { .brand-bar { position: absolute; top: 16px; left: 16px; } }
+    .m-pick body::before, .m-na body::before { display: none; }
+    .m-pick body, .m-na body { background: radial-gradient(circle at 12% 8%, #dbeafe, transparent 42%), radial-gradient(circle at 90% 90%, #e0e7ff, transparent 40%), #f1f5f9; }
+    .m-pick .top-bar, .m-pick .brand-bar, .m-pick .container, .m-pick #helpBtn, .m-na .top-bar, .m-na .brand-bar, .m-na .container, .m-na #helpBtn { display: none !important; }
+    .m-buyer #picker, .m-buyer #notAvailable, .m-pick #notAvailable, .m-na #picker { display: none; }
+    #picker { position: relative; z-index: 1; width: 100%; max-width: 560px; }
+    #picker h1 { font-size: 26px; letter-spacing: -.02em; text-align: center; }
+    #picker .sub { margin: 6px 0 22px; color: var(--text-muted); text-align: center; font-size: 15px; }
+    .pick-list { display: grid; gap: 12px; }
+    .pick { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid #e2e8f0; color: inherit; text-decoration: none; box-shadow: 0 6px 18px rgba(15, 23, 42, .06); transition: border-color .2s, transform .2s; }
+    .pick:hover { border-color: #93c5fd; transform: translateY(-1px); }
+    .pick:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .pick img { width: 48px; height: 48px; flex: none; object-fit: contain; }
+    .pick b { display: block; font-size: 17px; }
+    .pick span { display: block; color: var(--text-muted); font-size: 13.5px; margin-top: 2px; }
+    .pick i { margin-left: auto; font-style: normal; color: var(--primary); font-size: 22px; }
+    .pick-foot { margin-top: 22px; text-align: center; font-size: 14px; }
+    .pick-foot a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    #notAvailable { position: relative; z-index: 1; text-align: center; font-size: 16px; }
+    #notAvailable a { display: inline-block; margin-top: 14px; color: var(--primary); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="brand-bar"><select id="brandSelect" class="lang-select" aria-label="Brand"></select></div>
+  <main id="picker"><h1>选择品牌</h1><p class="sub">Choose a brand</p><div class="pick-list" id="pickList"></div>
+    <p class="pick-foot"><a href="../admin/">进入管理后台 →</a></p></main>
+  <div id="notAvailable"><p>This page is not available.</p><a href="./">← Brands</a></div>
+  <div class="top-bar">
+    <select id="langSelect" class="lang-select" aria-label="Language" onchange="changeLanguage(this.value)">
+      <option value="EN">English</option>
+      <option value="DE">Deutsch</option>
+      <option value="FR">Français</option>
+      <option value="IT">Italiano</option>
+      <option value="ES">Español</option>
+    </select>
+  </div>
+
+  <div class="container">
+    <button type="button" id="backButton" class="back-link hidden" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span data-flow-text="backButton">Back</span></button>
+    <div id="brandHeader" class="brand-header hidden"><img id="brandLogo" alt="" width="42" height="42" hidden><strong id="brandNameText" translate="no"></strong></div>
+    <p id="sessionStatus" class="flow-message hidden" role="alert"></p>
+    
+    <div id="step1View">
+      <h2 class="title" data-i18n="step1Title">Activate 3-Year Warranty</h2>
+      <p class="subtitle" data-i18n="step1Subtitle">Enter your details to extend coverage for 3 full years.</p>
+      <form id="step1Form" onsubmit="handleStep1Submit(event)">
+        <div class="form-group">
+          <label data-i18n="labelName">Full Name</label>
+          <input type="text" id="userName" name="name" autocomplete="name" required placeholder="e.g. John Doe" data-i18n-placeholder="placeholderName">
+        </div>
+        <div class="form-group">
+          <label data-i18n="labelEmail">Email Address</label>
+          <input type="email" id="userEmail" name="email" autocomplete="email" spellcheck="false" autocapitalize="off" required placeholder="e.g. john@example.com" data-i18n-placeholder="placeholderEmail">
+        </div>
+        <div class="form-group">
+          <label data-i18n="labelOrder">Amazon Order ID</label>
+          <input type="text" id="orderNumber" name="order" autocomplete="off" inputmode="numeric" spellcheck="false" required placeholder="XXX-XXXXXXX-XXXXXXX" data-i18n-placeholder="placeholderOrder" maxlength="19">
+        </div>
+        <button type="submit" id="btnStep1" class="btn btn-next" data-i18n="btnContinue">Activate & Continue</button>
+
+        <div class="privacy-notice-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span data-i18n="privacyNotice">We will not share your information with any third parties.</span>
+        </div>
+      </form>
+    </div>
+
+    
+    <div id="step2View" class="hidden">
+      <h2 class="title" id="giftHeading" data-i18n="step2Title">Choose Your Gift</h2>
+      <p class="subtitle" data-i18n="step2Subtitle">Your warranty registration is in progress. Please select one reward below.</p>
+
+      
+      <div class="gift-options" id="giftListContainer" role="radiogroup" aria-labelledby="giftHeading"></div>
+
+      <button type="button" id="btnStep2" class="btn btn-next" onclick="handleStep2Submit()" disabled data-i18n="btnConfirmGift">Confirm Selection</button>
+    </div>
+
+    
+    <div id="step6View" class="hidden">
+      <h2 class="title" id="formTitle">Please enter your PayPal information</h2>
+      <form id="payoutForm" onsubmit="submitPayout(event)" novalidate>
+        <div class="form-group" id="payoutGroup">
+          <input type="text" id="payoutInput" name="payout" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="300">
+        </div>
+        <div class="form-group hidden" id="addressGroup">
+          <textarea id="addressInput" name="address" autocomplete="street-address" rows="3" maxlength="300"></textarea>
+        </div>
+        <div class="form-group hidden" id="phoneGroup">
+          <input type="tel" id="phoneInput" name="phone" autocomplete="tel" inputmode="tel" maxlength="30">
+        </div>
+        <button type="submit" id="payoutNext" class="btn btn-next">Next</button>
+      </form>
+    </div>
+
+    <div id="step4View" class="hidden">
+      <h2 class="title" data-flow-text="ratingTitle">How was your experience?</h2>
+      <p class="subtitle" data-flow-text="ratingHint">Select 1–5 stars to continue.</p>
+      <div id="ratingStars" class="rating-stars" role="radiogroup" aria-label="Rating">
+        <button type="button" class="star-button" role="radio" aria-checked="false" data-star="1" aria-label="1 / 5" onclick="selectRating(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2.75l2.84 5.76 6.36.92-4.6 4.49 1.09 6.33L12 17.27l-5.69 2.98 1.09-6.33-4.6-4.49 6.36-.92z"/></svg></button>
+        <button type="button" class="star-button" role="radio" aria-checked="false" data-star="2" aria-label="2 / 5" onclick="selectRating(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2.75l2.84 5.76 6.36.92-4.6 4.49 1.09 6.33L12 17.27l-5.69 2.98 1.09-6.33-4.6-4.49 6.36-.92z"/></svg></button>
+        <button type="button" class="star-button" role="radio" aria-checked="false" data-star="3" aria-label="3 / 5" onclick="selectRating(3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2.75l2.84 5.76 6.36.92-4.6 4.49 1.09 6.33L12 17.27l-5.69 2.98 1.09-6.33-4.6-4.49 6.36-.92z"/></svg></button>
+        <button type="button" class="star-button" role="radio" aria-checked="false" data-star="4" aria-label="4 / 5" onclick="selectRating(4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2.75l2.84 5.76 6.36.92-4.6 4.49 1.09 6.33L12 17.27l-5.69 2.98 1.09-6.33-4.6-4.49 6.36-.92z"/></svg></button>
+        <button type="button" class="star-button" role="radio" aria-checked="false" data-star="5" aria-label="5 / 5" onclick="selectRating(5)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2.75l2.84 5.76 6.36.92-4.6 4.49 1.09 6.33L12 17.27l-5.69 2.98 1.09-6.33-4.6-4.49 6.36-.92z"/></svg></button>
+      </div>
+      <p id="ratingValue" class="subtitle" aria-live="polite"></p>
+      <button id="ratingNext" type="button" class="btn btn-next" onclick="submitRating()" disabled data-flow-text="ratingNext">Next</button>
+    </div>
+    <div id="step5View" class="hidden">
+      <h2 class="title" data-flow-text="actionsTitle">Share Your Experience</h2>
+      <div id="giftNotice" class="gift-notice hidden" role="note"></div>
+      <p class="subtitle" data-flow-text="actionsHint">Share your experience and upload a screenshot of it.</p>
+      <p id="screenshotUploadHint" class="subtitle hidden" data-flow-text="uploadHint">JPG, PNG, WebP, GIF, BMP, AVIF; maximum original size 10 MB.</p>
+      <div id="shareProductList"></div>
+      
+      <section id="screenshotUploadSection" class="hidden">
+        <button id="screenshotUploadButton" type="button" class="btn act" aria-live="polite" onclick="document.getElementById('registrationScreenshot').click()">Upload a screenshot</button>
+        <div id="screenshotPreview" class="shot-preview hidden"><img id="screenshotPreviewImg" alt="" decoding="async"></div>
+        <input id="registrationScreenshot" class="hidden" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" onchange="uploadScreenshot(this)">
+      </section>
+      <button id="actionsNext" type="button" class="btn btn-next" onclick="completeActivation()" data-flow-text="actionsNext">Next</button>
+    </div>
+
+    
+    <div id="step3View" class="hidden">
+      <div class="success-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+      <h2 class="title" data-i18n="step3Title">Activation Successful!</h2>
+      <p class="subtitle" id="step3Subtitle" data-i18n="step3Subtitle">Please check your inbox or spam folder to avoid missing important information.</p>
+      
+      <div id="completionEmail" class="completion-email hidden">
+        <p id="completionEmailPrompt" class="mail-prompt hidden"></p>
+        <button id="giftEmailButton" type="button" class="btn btn-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span id="giftEmailLabel">Send Email</span></button>
+      </div>
+      <div class="receipt-box">
+        <div class="receipt-item">
+          <span class="receipt-label" data-i18n="summaryOrder">Order Number:</span>
+          <span class="receipt-value" id="summaryOrderVal">-</span>
+        </div>
+        <div class="receipt-item">
+          <span class="receipt-label" data-i18n="summaryEmail">Email:</span>
+          <span class="receipt-value" id="summaryEmailVal">-</span>
+        </div>
+        <div class="receipt-item">
+          <span class="receipt-label" data-i18n="summaryGift">Selected Reward:</span>
+          <span class="receipt-value" style="color: var(--primary);" id="summaryGiftVal">-</span>
+        </div>
+      </div>
+      <button type="button" id="finishButton" class="btn" onclick="finishRegistration()" data-i18n="btnFinish">Complete activation</button>
+    </div>
+  </div>
+
+  
+  <a id="helpBtn" href="#" class="help-float-btn" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </svg>
+    <span id="helpBtnText">Help</span>
+  </a>
+
+  <script src="../assets/seed.js?v=1203"></script>
+  <script src="../assets/mock.js?v=1203"></script>
+  <script src="../assets/buyer/config.js?v=1203"></script>
+  <script src="../assets/buyer/flow-translations.js?v=1203"></script>
+  <script src="../assets/buyer/app.js?v=1203"></script>
+  <script src="../assets/buyer/activation-flow-ui.js?v=1203"></script>
+  <script src="../assets/buyer/nav.js?v=1203"></script>
+</body>
+</html>

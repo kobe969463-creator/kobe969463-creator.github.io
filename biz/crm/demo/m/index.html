@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>今天要跟 · A 公司（演示）</title>
+<title>今天要跟 · A 公司</title>
 <meta name="theme-color" content="#3446d1">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -287,7 +287,7 @@ function renderDetail(isNew){
 var callT=null;
 function startCall(id){var c=C.byId(id),sec=0;
   var el=document.createElement('div');el.className='call';el.setAttribute('role','dialog');
-  el.innerHTML='<div style="display:flex;flex-direction:column;align-items:center"><div class="av">'+E(c.contact.charAt(0))+'</div><h2>'+E(c.contact)+'</h2><p>'+E(c.name)+'</p><p>'+E(c.phone)+'</p><div class="st" id="cst">正在呼叫…</div><div class="demo">演示：不会真的打出去</div></div><div><button class="hang" type="button" id="hang" aria-label="挂断">'+IC.call+'</button><small>挂断后直接记一条</small></div>';
+  el.innerHTML='<div style="display:flex;flex-direction:column;align-items:center"><div class="av">'+E(c.contact.charAt(0))+'</div><h2>'+E(c.contact)+'</h2><p>'+E(c.name)+'</p><p>'+E(c.phone)+'</p><div class="st" id="cst">正在呼叫…</div></div><div><button class="hang" type="button" id="hang" aria-label="挂断">'+IC.call+'</button><small>挂断后直接记一条</small></div>';
   document.body.appendChild(el);
   var st=el.querySelector('#cst');
   setTimeout(function(){if(!el.isConnected)return;sec=0;st.textContent='通话中 00:00';callT=setInterval(function(){sec+=7;var m=Math.floor(sec/60),s=sec%60;st.textContent='通话中 0'+m+':'+(s<10?'0':'')+s},1000)},1100);

@@ -249,14 +249,14 @@
   });
   $('l-q').addEventListener('input', function () { L.q = this.value; L.renderGoods(); });
   $('l-filter').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { L.filter = b.dataset.f; L.renderResult(); } });
-  $('l-result').addEventListener('click', function (e) { var b = e.target.closest('[data-url]'); if (b) toast('演示数据，链接是编的：' + b.dataset.url.split('/')[0]); });
+  $('l-result').addEventListener('click', function (e) { var b = e.target.closest('[data-url]'); if (b) toast('商品链接：' + b.dataset.url); });
   $('l-export').onclick = L.exportCsv;
   $('l-rerun').onclick = function () {
     var f = L.results.filter(function (r) { return r.status === 'fail'; }).map(function (r) { return { g: r.g, s: r.s }; });
     if (!f.length) return; setView($('t-list'), isMobile() ? 'log' : 'goods'); L.start(f, true);
   };
   $('l-import').onclick = function () {
-    openModal('导入商品表', '<p>演示里已经放好 48 个商品（当作是从「商品资料_1121.xlsx」读进来的）。实际用的时候，拿你们现在的商品表直接拖进来，列名不一样也能认。</p>' +
+    openModal('导入商品表', '<p>已经放好 48 个商品（从「商品资料_1121.xlsx」读进来的）。换成你们的，把现在的商品表直接拖进来，列名不一样也能认。</p>' +
       '<div class="tbox"><table class="grid"><thead><tr><th>你们表里叫</th><th>对到</th></tr></thead><tbody>' +
       [['宝贝名称 / 商品名 / 标题', '标题'], ['货号 / 商家编码 / SKU', '商家编码'], ['一口价 / 售价', '价格'], ['可售库存 / 数量', '库存'], ['主图路径 / 图片文件夹', '主图'], ['分类 / 类目', '类目（按对照表换成各平台的类目）']].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') +
       '</tbody></table></div><div class="modal__btns"><button class="ghost ghost--dark" type="button" id="m-dl">下载现在这份商品表 csv</button><button class="ghost" type="button" id="m-ok">知道了</button></div>');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>销售日报 · A 公司</title>
-<meta name="description" content="工作流每天早上自动生成的门店销售日报（演示数据）">
+<meta name="description" content="工作流每天早上自动生成的门店销售日报">
 <meta name="theme-color" content="#f6f4ef">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -202,7 +202,7 @@ svg text{font-family:var(--font)}
     r+='</tbody><tfoot><tr><td>门店合计</td><td>'+m(st)+'</td><td>'+t.storeOrders.toLocaleString('en-US')+'</td><td>'+t.avg.toFixed(1)+'</td><td class="'+cls(st/sl-1)+'">'+p(st/sl-1)+'</td></tr></tfoot>';
     $('tbl').innerHTML=r})();
   $('grp').innerHTML=W.group.rows.map(function(g){return '<li>'+g.client+' · '+g.n+' 份<span>'+g.who+'　'+g.item+'</span><b>'+m(g.sum)+'</b></li>'}).join('');
-  $('foot').innerHTML='数据来自 6 家门店和 2 位业务员交的 7 份表格<br>由「门店销售日报」工作流每天 08:30 自动整理 · 演示数据';
+  $('foot').innerHTML='数据来自 6 家门店和 2 位业务员交的 7 份表格<br>由「门店销售日报」工作流每天 08:30 自动整理';
   if(/[?&]shot\b/.test(location.search))document.querySelectorAll('.back,.top a').forEach(function(e){e.style.display='none'});
 })();
 </script>

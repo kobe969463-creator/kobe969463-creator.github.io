@@ -27,6 +27,8 @@ var I = {
 };
 
 /* ---------- 外壳 ---------- */
+/* 「网站制作：智启代码」里的品牌名点了新标签页开官网（12-03 夜 Rick：logo 都跳官网）；样子靠 style.css 末尾 a.zq-home 那条，跟原来一样 */
+var ZQ = '<a class="zq-home" href="https://zhiqicode.com/" target="_blank" rel="noopener">智启代码</a>';
 var NAV = [['', '首页'], ['about', '关于我们'], ['products', '产品中心'], ['industry', '应用行业'], ['cases', '客户案例'], ['news', '新闻动态'], ['contact', '联系我们']];
 function navKey(p){ return {product: 'products', 'case': 'cases', article: 'news'}[p] || p; }
 function searchForm(cls){ return '<form class="hsearch ' + (cls || '') + '" role="search" data-search><input type="search" name="q" placeholder="搜索产品，如：封箱机" aria-label="搜索产品" enterkeyhint="search"><button type="submit" aria-label="搜索">' + I.search + '</button></form>'; }
@@ -34,7 +36,7 @@ function shell(route){
   var cur = navKey(route.split('/')[0]);
   function links(){ return NAV.map(function(n){ return '<a class="' + (cur === n[0] ? 'on' : '') + '" href="#/' + n[0] + '">' + n[1] + '</a>'; }).join(''); }
   $('#shell').innerHTML =
-    '<div class="demo"><div class="wrap"><span>演示</span><a href="../">返回案例介绍</a></div></div>' +
+    '<div class="demo"><div class="wrap"><span>网站制作：' + ZQ + '</span><a href="../">返回案例介绍</a></div></div>' +
     '<div class="topbar"><div class="wrap"><span>欢迎访问 ' + CO.name + ' · 专注后段包装设备 18 年</span><div class="r"><span>' + I.phone + '服务热线：<b>' + CO.tel + '</b></span><span>' + I.mail + CO.mail + '</span></div></div></div>' +
     '<header class="hd"><div class="wrap"><a class="logo" href="#/" aria-label="A 公司 首页">' + A.LOGO + '<span><b>A 公司</b><small>' + CO.en + '</small></span></a>' +
     '<nav class="nav" aria-label="主导航">' + links() + '</nav>' + searchForm() +
@@ -54,7 +56,7 @@ function footer(){
     '<div><h4>关于我们</h4><ul><li><a href="#/about">公司简介</a></li><li><a href="#/about?s=history">发展历程</a></li><li><a href="#/about?s=honor">资质荣誉</a></li><li><a href="#/about?s=plant">厂房车间</a></li><li><a href="#/industry">应用行业</a></li></ul></div>' +
     '<div class="ft__col3"><h4>案例与资讯</h4><ul><li><a href="#/cases">客户案例</a></li><li><a href="#/news?cat=company">公司新闻</a></li><li><a href="#/news?cat=industry">行业资讯</a></li><li><a href="#/news?cat=expo">展会活动</a></li></ul></div>' +
     '<div class="ft__c"><h4>联系我们</h4><ul><li>' + I.phone + '<span>服务热线：' + CO.tel + '</span></li><li>' + I.mail + '<span>邮箱：' + CO.mail + '</span></li><li>' + I.pin + '<span>地址：' + CO.addr + '</span></li><li>' + I.clock + '<span>' + CO.hours + '</span></li></ul></div>' +
-    '</div><div class="ft__bt"><div class="wrap"><span>© 2026 ' + CO.name + '（演示） 版权所有</span><span>演示 · <a href="../">返回案例介绍</a></span></div></div></footer>';
+    '</div><div class="ft__bt"><div class="wrap"><span>© 2026 ' + CO.name + ' 版权所有</span><span>网站制作：' + ZQ + ' · <a href="../">返回案例介绍</a></span></div></div></footer>';
 }
 
 /* ---------- 小部件 ---------- */
@@ -272,7 +274,7 @@ function about(params){
     '<section class="sec sec--g ab-sec" id="ab-history"><div class="wrap">' + st('发展历程', 'Milestones') + '<ol class="tl">' + window.HISTORY.map(function(h){ return '<li><b>' + h[0] + '</b><i></i><span>' + h[1] + '</span></li>'; }).join('') + '</ol></div></section>' +
     '<section class="sec ab-sec" id="ab-culture"><div class="wrap">' + st('企业文化', 'Culture') + '<ul class="cult">' +
     [['Mission', '使命', '让每一条包装线都少用人、少出错、少停机。'], ['Vision', '愿景', '成为中小工厂最信得过的包装设备伙伴。'], ['Values', '价值观', '务实、专注、守信。说到的参数做到，答应的工期守住。'], ['Quality', '质量方针', '每台设备出厂前满负荷试机 48 小时，问题不出厂。']].map(function(c){ return '<li><small>' + c[0] + '</small><b>' + c[1] + '</b><span>' + c[2] + '</span></li>'; }).join('') + '</ul></div></section>' +
-    '<section class="sec sec--g ab-sec" id="ab-honor"><div class="wrap">' + st('资质荣誉', 'Honors', '证书图片为示意，演示站不展示真实证书') + '<div class="certs">' + certs.map(function(c){ return '<figure><div class="cimg">' + A.cert(c[0], c[1]) + '</div><figcaption>' + c[0] + '</figcaption></figure>'; }).join('') + '</div></div></section>' +
+    '<section class="sec sec--g ab-sec" id="ab-honor"><div class="wrap">' + st('资质荣誉', 'Honors', '证书图片为示意') + '<div class="certs">' + certs.map(function(c){ return '<figure><div class="cimg">' + A.cert(c[0], c[1]) + '</div><figcaption>' + c[0] + '</figcaption></figure>'; }).join('') + '</div></div></section>' +
     '<section class="sec ab-sec" id="ab-plant"><div class="wrap">' + st('厂房车间', 'Our Plant') + '<div class="wsg">' + ws.map(function(w){ return '<figure>' + A.workshop(w[0]) + '<figcaption>' + w[1] + '<span>' + w[2] + '</span></figcaption></figure>'; }).join('') + '</div></div></section>';
 }
 function bindAbout(params){
@@ -303,8 +305,8 @@ function contact(params){
     '<div class="fld"><label for="f-co">公司名称</label><input id="f-co" name="co" autocomplete="organization" placeholder="选填" value="' + esc(f.co || '') + '"></div>' +
     '<div class="fld"><label for="f-prod">感兴趣的产品</label><select id="f-prod" name="prod">' + prodOptions(f.prod || (p ? p.id : '')) + '</select></div>' +
     '<div class="fld fld--w"><label for="f-msg">留言内容<i>*</i></label><textarea id="f-msg" name="msg" rows="5" placeholder="说说您要包装的产品、包装方式、每小时产量，有场地尺寸更好">' + esc(msg) + '</textarea><span class="er">请写几句您的需求（至少 5 个字）</span></div></div>' +
-    '<div class="form__ft"><button class="btn btn--acc" type="submit">提交留言</button><p>演示站不会真的发送，留言只存在您这台设备上。</p></div></form>' +
-    '<div><div class="cmap">' + A.mapArt() + '</div><div class="route"><h3>来厂看机</h3><ul><li><b>高铁</b>苏州站下车约 40 分钟车程（演示）</li><li><b>机场</b>上海虹桥机场约 1.5 小时车程（演示）</li><li><b>自驾</b>导航「A 公司」即可（演示）</li></ul></div></div></div></div></div>';
+    '<div class="form__ft"><button class="btn btn--acc" type="submit">提交留言</button><p>留言只保存在您这台设备上，不会发送出去。</p></div></form>' +
+    '<div><div class="cmap">' + A.mapArt() + '</div><div class="route"><h3>来厂看机</h3><ul><li><b>高铁</b>苏州站下车约 40 分钟车程</li><li><b>机场</b>上海虹桥机场约 1.5 小时车程</li><li><b>自驾</b>导航「A 公司」即可</li></ul></div></div></div></div></div>';
 }
 function bindContact(){
   var f = $('#lyForm'); if (!f) return;
@@ -344,7 +346,7 @@ function done(){
     '<div class="page"><div class="wrap"><div class="done"><div class="done__ic">' + I.check + '</div><h1>留言已提交，谢谢您的信任</h1><div class="done__no">留言编号 <b>' + r.no + '</b></div>' +
     '<p>我们会尽快联系您，工作日通常 2 小时内回电。如需加急，请拨打服务热线 ' + CO.tel + '。</p>' +
     '<table class="tbl"><tbody><tr><th>提交时间</th><td>' + r.time + '</td></tr><tr><th>联系人</th><td>' + esc(r.name) + (r.co ? '（' + esc(r.co) + '）' : '') + '</td></tr><tr><th>联系电话</th><td>' + esc(mask) + '</td></tr><tr><th>感兴趣的产品</th><td>' + esc(pn) + '</td></tr><tr><th>留言内容</th><td>' + esc(r.msg) + '</td></tr></tbody></table>' +
-    '<p class="done__note">演示站：这条留言只存在您这台设备的浏览器里，不会真的发出去。正式上线后可以通知到微信或邮箱。</p>' +
+    '<p class="done__note">这条留言保存在您这台设备的浏览器里。正式使用时，新留言可以通知到微信或邮箱。</p>' +
     '<div class="done__btns"><a class="btn btn--p" href="#/products">继续看产品</a><a class="btn btn--line" href="#/">返回首页</a></div></div></div></div>';
 }
 
@@ -376,7 +378,7 @@ function render(){
   var y = window.scrollY;
   shell(r.path);
   $('#app').innerHTML = html + footer();
-  document.title = (title ? title + ' - ' : '') + 'A 公司（演示站）' + (title ? '' : ' - 封箱机 缠绕机 打包机 码垛机');
+  document.title = (title ? title + ' - ' : '') + 'A 公司' + (title ? '' : ' - 封箱机 缠绕机 打包机 码垛机');
   window.scrollTo(0, keep ? y : 0);
   if (bind) bind(r.params);
   closeMenu();

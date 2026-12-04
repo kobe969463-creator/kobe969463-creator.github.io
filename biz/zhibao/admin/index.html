@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>售后管理后台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23295fdb' d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/admin/admin.css?v=1203">
+</head>
+<body>
+<div class="adm" id="adm" data-view="login">
+  <div class="login">
+    <form class="box" id="loginForm">
+      <h1>售后管理后台</h1>
+      <p class="m">选一个账号进入，不同账号看到的品牌和功能不一样。</p>
+      <input type="hidden" id="lgUser"><input type="hidden" id="lgPass">
+      <div class="roles" id="roles"></div>
+      <button type="submit" id="lgGo" hidden></button>
+      <p class="m" id="lgMsg" role="alert" style="margin:10px 0 0;color:#b32838"></p>
+      <button class="rst" type="button" data-reset>恢复初始数据</button>
+    </form>
+  </div>
+  <aside class="side" aria-label="后台导航">
+    <div class="logo"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></b><span>售后工作台<small>管理中心</small></span></div>
+    <div class="brandsel" id="brandSel">
+      <label for="brandPick">当前品牌</label>
+      <select id="brandPick"></select>
+    </div>
+    <nav id="nav"></nav>
+    <a class="help" id="helpLink" href="#" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/></svg>使用手册</a>
+    <button class="rst" type="button" data-reset>恢复初始数据</button>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div><h1 id="title">后台</h1><div class="who">当前登录：<b id="whoName"></b> · <span id="whoRole"></span></div></div>
+      <button class="btn s" type="button" id="logout">退出登录</button>
+    </div>
+    <div id="panel"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="../assets/seed.js?v=1203"></script>
+<script src="../assets/mock.js?v=1203"></script>
+<script src="../assets/qrcode.js?v=1203"></script>
+<script src="../assets/buyer/flow-translations.js?v=1203"></script>
+<script src="../assets/admin/login.js?v=1203"></script>
+<script src="../assets/admin/admin.js?v=1203"></script>
+</body>
+</html>

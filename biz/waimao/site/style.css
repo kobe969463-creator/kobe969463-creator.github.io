@@ -491,3 +491,5 @@ input,select,textarea{font:inherit;color:inherit}
 .ft .contact svg{color:#8fbf8a}
 .badge-n[hidden]{display:none}
 @media (max-width:899px){.mnav{box-shadow:none}.mnav.on{box-shadow:-20px 0 40px -20px rgba(0,0,0,.4)}}
+/* 「网站制作：智启代码」里去官网的链接：样子跟旁边的字一样（12-03 夜） */
+.strip a.zq-home,.ft__b a.zq-home{color:inherit;font-weight:inherit;white-space:inherit}

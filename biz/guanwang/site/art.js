@@ -444,7 +444,7 @@ function certInner(title, style){
   s += '<text x="150" y="146" fill="#3a2a1a" font-size="' + (title.length > 7 ? 21 : 24) + '" font-weight="700" text-anchor="middle">' + title + '</text>';
   s += '<text x="150" y="182" fill="#6d5d4a" font-size="13" text-anchor="middle">A 公司</text>';
   for (var i = 0; i < 5; i++) s += '<rect x="' + (52 + (i % 2) * 10) + '" y="' + (206 + i * 22) + '" width="' + (196 - (i % 2) * 20 - (i === 4 ? 60 : 0)) + '" height="5" rx="2.5" fill="#e3dccd"/>';
-  s += '<text x="150" y="340" fill="#9c8f7c" font-size="11" text-anchor="middle">证书编号：演示</text>';
+  s += '<text x="150" y="340" fill="#9c8f7c" font-size="11" text-anchor="middle">证书编号：12345678</text>';
   s += '<circle cx="222" cy="318" r="30" fill="none" stroke="#c9302c" stroke-width="2.5" opacity=".75"/><circle cx="222" cy="318" r="23" fill="none" stroke="#c9302c" stroke-width="1" opacity=".75"/><path d="M222 304l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#c9302c" opacity=".75"/>';
   return s;
 }
@@ -485,7 +485,7 @@ function mapArt(){
   s += '<rect x="214" y="122" width="60" height="44" rx="4" fill="' + B + '" opacity=".16"/>';
   s += '<path d="M244 136c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23z" transform="translate(0 -58)" fill="' + OR + '"/><circle cx="244" cy="100" r="8" fill="#fff"/>';
   s += '<rect x="178" y="146" width="132" height="28" rx="14" fill="#fff" stroke="#d5dce5"/><text x="244" y="165" font-size="13" text-anchor="middle" fill="#1d2735" font-weight="600">A 公司 · 地点 A</text>';
-  s += '<text x="466" y="288" font-size="11" text-anchor="end" fill="#8a95a5">示意图，非真实地图</text>';
+  s += '<text x="466" y="288" font-size="11" text-anchor="end" fill="#8a95a5">示意图</text>';
   return '<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="位置示意图">' + s + '</svg>';
 }
 

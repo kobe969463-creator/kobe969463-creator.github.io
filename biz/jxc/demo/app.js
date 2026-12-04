@@ -54,7 +54,7 @@ function route(){var h=location.hash.replace(/^#/,'')||'dash',parts=h.split('/')
   badge();window.scrollTo(0,0)}
 function badge(){var n=warns().length,b=$('#warnCount');b.hidden=!n;b.textContent=n}
 window.addEventListener('hashchange',route);
-$('#reset').onclick=function(){if(!confirm('把演示数据恢复成一开始的样子？'))return;try{localStorage.removeItem(KEY)}catch(e){}S=SEED.build();draft={out:null,in:null};route();toast('已恢复演示数据')};
+$('#reset').onclick=function(){if(!confirm('把数据恢复成一开始的样子？'))return;try{localStorage.removeItem(KEY)}catch(e){}S=SEED.build();draft={out:null,in:null};route();toast('已恢复初始数据')};
 
 /* ---------- 工作台 ---------- */
 function vDash(){
@@ -130,7 +130,7 @@ var outTab='all';
 function vOut(arg){if(!draft.out)draft.out=newDraft('out');var dr=draft.out;
   var outs=S.docs.filter(function(d){return d.type==='out'}),pend=outs.filter(function(d){return !d.signed}).length;
   var list=outTab==='pend'?outs.filter(function(d){return !d.signed}):outs;
-  $('#view').innerHTML='<div class="card"><h2>开出库单 <small>选客户、加商品，开单后库存自动扣</small><button class="btn btn--line btn--sm" type="button" id="sample">填一张示例</button></h2>'+
+  $('#view').innerHTML='<div class="card"><h2>开出库单 <small>选客户、加商品，开单后库存自动扣</small><button class="btn btn--line btn--sm" type="button" id="sample">一键填一张</button></h2>'+
     '<div class="form"><div class="f w2 w2m"><label for="fCust">客户</label><select class="sel" id="fCust" data-f="party"><option value="">选客户…</option>'+CUST.map(function(c){return '<option value="'+c.id+'"'+(c.id===dr.party?' selected':'')+'>'+E(c.name)+'</option>'}).join('')+'</select></div>'+
     '<div class="f"><label for="fDate">出库日期</label><input class="inp" id="fDate" type="date" data-f="date" value="'+dr.date+'"></div>'+
     '<div class="f"><label>单号（自动）</label><input class="inp" value="'+nextNo('CK')+'" readonly tabindex="-1"></div>'+
@@ -167,7 +167,7 @@ function vIn(arg){if(arg&&arg.indexOf('bh=')===0){fromBh(arg.slice(3));history.r
   if(!draft.in)draft.in=newDraft('in');var dr=draft.in;
   var ins=S.docs.filter(function(d){return d.type==='in'}),bhs=S.docs.filter(function(d){return d.type==='bh'&&!d.done});
   $('#view').innerHTML=(bhs.length?'<div class="alertbar" style="background:#fff4e0;color:#7a4a00"><span>有 <b style="color:#b26a00">'+bhs.length+'</b> 张补货单还没到货：'+bhs.map(function(b){return b.no+'（'+b.items.length+' 样）'}).join('、')+'</span><button class="btn btn--sm" id="useBh" data-no="'+bhs[0].no+'">到货了，带入 '+bhs[0].no+'</button></div>':'')+
-    '<div class="card"><h2>登记到货入库 <small>按供应商送货单点数验收，入库后库存自动加</small><button class="btn btn--line btn--sm" type="button" id="sample">填一张示例</button></h2>'+
+    '<div class="card"><h2>登记到货入库 <small>按供应商送货单点数验收，入库后库存自动加</small><button class="btn btn--line btn--sm" type="button" id="sample">一键填一张</button></h2>'+
     '<div class="form"><div class="f w2 w2m"><label for="fSup">供应商</label><select class="sel" id="fSup" data-f="party"><option value="">选供应商…</option>'+SUP.map(function(s){return '<option value="'+s.id+'"'+(s.id===dr.party?' selected':'')+'>'+E(s.name)+'</option>'}).join('')+'</select></div>'+
     '<div class="f"><label for="fDate">到货日期</label><input class="inp" id="fDate" type="date" data-f="date" value="'+dr.date+'"></div>'+
     '<div class="f"><label>入库单号（自动）</label><input class="inp" value="'+nextNo('RK')+'" readonly tabindex="-1"></div>'+

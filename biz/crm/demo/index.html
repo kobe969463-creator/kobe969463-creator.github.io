@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A 公司 · 客户管理后台（演示）</title>
+<title>A 公司 · 客户管理后台</title>
 <meta name="theme-color" content="#161a33">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -216,7 +216,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <nav class="nav" id="nav"></nav>
     <div class="side__ft">
       <a href="m/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>手机跟进页</a>
-      <button type="button" id="reset">重置演示数据</button>
+      <button type="button" id="reset">恢复初始数据</button>
     </div>
   </aside>
   <div class="main">
@@ -470,7 +470,7 @@ document.addEventListener('change',function(e){if(e.target.id==='scope'){custF.s
 document.addEventListener('input',function(e){if(e.target.id==='ftext'){e.target.classList.remove('err');var m=document.getElementById('fmsg');if(m)m.textContent=''}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.querySelector('.modal-m');if(m){m.remove();return}if(openId)closeDrawer()}});
 var sT;document.getElementById('srch').addEventListener('input',function(e){clearTimeout(sT);var v=e.target.value.trim();sT=setTimeout(function(){q=v;if(route!=='cust'&&route!=='pool'){custF={scope:'all',stage:'act',nx:'all'};route='cust';history.replaceState(null,'','#cust')}render()},200)});
-document.getElementById('reset').addEventListener('click',function(){C.reset();S=C.S;lastV={};form=null;openId=null;document.getElementById('layer').innerHTML='';render();toast('演示数据已重置')});
+document.getElementById('reset').addEventListener('click',function(){C.reset();S=C.S;lastV={};form=null;openId=null;document.getElementById('layer').innerHTML='';render();toast('已恢复初始数据')});
 window.addEventListener('hashchange',function(){var r=location.hash.slice(1);if(['dash','cust','pool','report'].indexOf(r)>=0&&r!==route){route=r;render()}});
 C.onExternal=function(){S=C.S;render();if(openId)renderDrawer()};
 var h=location.hash.slice(1);if(['dash','cust','pool','report'].indexOf(h)>=0)route=h;

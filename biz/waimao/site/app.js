@@ -7,6 +7,8 @@ var S = {lang: load('lang', 'en'), cart: load('cart', []), order: load('order', 
 if (!window.I18N[S.lang]) S.lang = 'en';
 function t(k, v){ var s = (window.I18N[S.lang][k] != null ? window.I18N[S.lang][k] : window.I18N.en[k]) || k; if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
 function L(o){ return o ? (o[S.lang] || o.en) : ''; }
+/* 「网站制作：智启代码」那句里的品牌名点了新标签页开官网（12-03 夜 Rick：logo 都跳官网）；样子靠 style.css 末尾 a.zq-home 那条，跟原来一样 */
+function byZq(s){ return s.replace(/智启代码|Zhiqi Code/, function(m){ return '<a class="zq-home" href="https://zhiqicode.com/" target="_blank" rel="noopener">' + m + '</a>'; }); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function money(n){ return 'US$ ' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
 function byId(id){ return P.filter(function(p){ return p.id === id; })[0]; }
@@ -50,7 +52,7 @@ function shell(route){
   var langs = [['en', 'EN'], ['zh', '中文'], ['es', 'ES']].map(function(l){ return '<button type="button" data-lang="' + l[0] + '" aria-pressed="' + (S.lang === l[0]) + '" lang="' + l[0] + '">' + l[1] + '</button>'; }).join('');
   var n = cartCount();
   $('#shell').innerHTML =
-    '<div class="strip"><div class="wrap"><span>' + t('demoStrip') + '</span><a href="../">' + t('backCase') + '</a></div></div>' +
+    '<div class="strip"><div class="wrap"><span>' + byZq(t('demoStrip')) + '</span><a href="../">' + t('backCase') + '</a></div></div>' +
     '<header class="hd"><div class="wrap"><a class="logo" href="#/" aria-label="Brand A home">' + LOGO + '<span><b>BRAND A</b><small>OUTDOOR LIVING</small></span></a>' +
     '<nav class="nav" aria-label="Main">' + links('') + '</nav>' +
     '<div class="hd__r"><div class="lang" role="group" aria-label="Language">' + langs + '</div>' +
@@ -66,7 +68,7 @@ function footer(){
     '<div><a class="logo" href="#/">' + LOGO + '<span><b>BRAND A</b><small>OUTDOOR LIVING</small></span></a><p>' + t('footAbout') + '</p></div>' +
     '<div><h4>' + t('footLinks') + '</h4><ul><li><a href="#/products?cat=furniture">' + t('cat_furniture') + '</a></li><li><a href="#/products?cat=lighting">' + t('cat_lighting') + '</a></li><li><a href="#/products?cat=pet">' + t('cat_pet') + '</a></li><li><a href="#/factory">' + t('nav_factory') + '</a></li><li><a href="#/inquiry">' + t('nav_contact') + '</a></li></ul></div>' +
     '<div><h4>' + t('footContact') + '</h4><ul class="contact"><li>' + I.pin + '<span>' + t('footAddr') + '</span></li><li>' + I.mail + '<span>a@example.com</span></li><li>' + I.phone + '<span>+86 12345678 (WhatsApp)</span></li><li>' + I.clock + '<span>' + t('footHours') + '</span></li></ul></div>' +
-    '</div><div class="ft__b"><span>© 2026 Brand A Outdoor · ' + t('footNote') + '</span><span>' + t('demoStrip') + '</span></div></div></footer>';
+    '</div><div class="ft__b"><span>© 2026 Brand A Outdoor · ' + t('footNote') + '</span><span>' + byZq(t('demoStrip')) + '</span></div></div></footer>';
 }
 
 /* ---------- cards ---------- */
@@ -262,7 +264,7 @@ function inquiry(params){
   var main;
   if (S.inqDone) {
     var d = S.inqDone;
-    main = '<div class="card-p"><div class="ok"><div class="ok__ic">' + I.check + '</div><h2>' + t('inqOkTitle', {name: esc(d.name)}) + '</h2><p>' + t('inqOkSub', {no: d.no, email: esc(d.email)}) + '</p><span class="demo-pill">' + t('inqOkDemo') + '</span>' +
+    main = '<div class="card-p"><div class="ok"><div class="ok__ic">' + I.check + '</div><h2>' + t('inqOkTitle', {name: esc(d.name)}) + '</h2><p>' + t('inqOkSub', {no: d.no, email: esc(d.email)}) + '</p>' +
       '<dl class="sum">' + [[t('fName'), d.name], [t('fCompany'), d.company], [t('fCountry'), country(d.country)], [t('fProducts'), d.products.join(', ') || '—'], [t('fQty'), d.qty || '—'], [t('fMessage'), d.message]].map(function(r){ return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]).replace(/\n/g, '<br>') + '</dd></div>'; }).join('') + '</dl>' +
       '<div class="btns"><button class="btn btn--ghost" type="button" data-act="inq-again">' + t('inqAgain') + '</button><a class="btn" href="#/products">' + t('backShop') + '</a></div></div></div>';
   } else {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A 公司订货 · 客户端试玩</title>
+<title>A 公司订货 · 客户端</title>
 <meta name="theme-color" content="#0d5c56">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -251,8 +251,8 @@ function payPage(id){
   var o=H.find(db.orders,id);if(!o)return go('orders');
   app.innerHTML='<div class="pg" style="padding-bottom:90px"><div class="ttl"><button class="back" onclick="location.hash=\'#/order/'+o.id+'\'" aria-label="返回">‹</button>付款</div>'+
    '<div class="box" style="text-align:center"><div style="color:var(--muted);font-size:13px">订单 '+o.no+' 应付</div><div style="font-size:30px;font-weight:700;color:var(--hot)">'+M(o.total)+'</div></div>'+
-   '<div class="box"><h3>转到公司对公账户</h3><div class="acct"><div><span>户名</span>A 公司</div><div><span>开户行</span>示例银行 城东支行</div><div><span>账号</span>1234 5678 9012 3456</div><div><span>备注</span>'+o.no+'</div></div></div>'+
-   '<div class="box"><h3>上传付款截图</h3><p class="hint" style="margin-top:0">转好账截个图传上来，仓库看到就确认收款。</p><div id="shot" class="pics" style="margin-top:10px"></div><div class="upl"><label>从相册选<input type="file" accept="image/*" id="file"></label><button id="demo">用示例截图</button></div></div></div>'+
+   '<div class="box"><h3>转到公司对公账户</h3><div class="acct"><div><span>户名</span>A 公司</div><div><span>开户行</span>A 银行 城东支行</div><div><span>账号</span>1234 5678 9012 3456</div><div><span>备注</span>'+o.no+'</div></div></div>'+
+   '<div class="box"><h3>上传付款截图</h3><p class="hint" style="margin-top:0">转好账截个图传上来，仓库看到就确认收款。</p><div id="shot" class="pics" style="margin-top:10px"></div><div class="upl"><label>从相册选<input type="file" accept="image/*" id="file"></label><button id="demo">用现成截图</button></div></div></div>'+
    '<div class="foot nontab"><div class="t">传了截图才能提交</div><button class="btn" id="ok" disabled>提交给仓库</button></div>';
   var shot=null;
   function show(){document.getElementById('shot').innerHTML=shot?'<div class="pic pay">'+H.imgOf(shot,'pay',o)+'</div>':'';document.getElementById('ok').disabled=!shot}
@@ -304,11 +304,11 @@ function mePage(sub){
   var pend=db.customers.filter(function(c){return c.status==='pending'&&c.mine});
   app.innerHTML='<div class="pg"><div class="me"><b>'+E(me.name)+'</b><span>'+E(me.contact)+' · '+E(me.addr)+'</span><div class="me__g"><div>发货仓<b>'+H.br(me.branch).name+'</b></div><div>拿货价<b>'+(me.disc<1?(me.disc*100).toFixed(0).replace(/0$/,'')+' 折':'标准价')+'</b></div><div>近 30 天<b>'+M(month.reduce(function(s,o){return s+o.total},0))+'</b></div></div></div>'+
    '<div class="box"><a class="li" href="#/me/msg"><span>活动消息 <small>'+db.notices.length+' 条</small></span><span class="go">›</span></a><div class="li"><span>专属业务员</span><small>'+E(H.staff(me.sales).name)+' · 有事直接找他</small></div><a class="li" href="../admin/" target="_blank" rel="noopener"><span>打开后台看看 <small>新开一页，两边一起点</small></span><span class="go">›</span></a></div>'+
-   '<div class="box"><h3>换个演示客户看看</h3><p class="hint" style="margin:-4px 0 10px">不同仓的客户看到的商品和价格不一样</p><div class="cs">'+ok.map(function(c){return '<button data-c="'+c.id+'" class="'+(c.id===me.id?'on':'')+'">'+E(c.name)+'<small>'+H.br(c.branch).name+(c.disc<1?' · '+(c.disc*100).toFixed(0).replace(/0$/,'')+'折':'')+'</small></button>'}).join('')+'</div></div>'+
+   '<div class="box"><h3>换个客户看看</h3><p class="hint" style="margin:-4px 0 10px">不同仓的客户看到的商品和价格不一样</p><div class="cs">'+ok.map(function(c){return '<button data-c="'+c.id+'" class="'+(c.id===me.id?'on':'')+'">'+E(c.name)+'<small>'+H.br(c.branch).name+(c.disc<1?' · '+(c.disc*100).toFixed(0).replace(/0$/,'')+'折':'')+'</small></button>'}).join('')+'</div></div>'+
    (pend.length?'<div class="box"><h3>你注册的新店</h3>'+pend.map(function(c){return '<div class="li"><span>'+E(c.name)+'</span><small style="color:var(--hot)">等后台审核</small></div>'}).join('')+'</div>':'')+
-   '<div class="box"><a class="li" href="#/register"><span>注册一个新客户 <small>提交后在后台审核</small></span><span class="go">›</span></a><button class="li" id="rst"><span>重置演示数据</span><span class="go">›</span></button></div></div>';
+   '<div class="box"><a class="li" href="#/register"><span>注册一个新客户 <small>提交后在后台审核</small></span><span class="go">›</span></a><button class="li" id="rst"><span>恢复初始数据</span><span class="go">›</span></button></div></div>';
   app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){me=H.find(db.customers,b.dataset.c);try{localStorage.setItem(meKey,me.id)}catch(e){}cat='全部';toast('已切到 '+me.name);mePage()}});
-  document.getElementById('rst').onclick=function(){db=H.reset();carts={};me=getMe();toast('演示数据已重置');render()};
+  document.getElementById('rst').onclick=function(){db=H.reset();carts={};me=getMe();toast('已恢复初始数据');render()};
 }
 function regPage(){
   app.innerHTML='<div class="pg"><div class="ttl"><button class="back" onclick="history.back()" aria-label="返回">‹</button>注册成为批发客户</div><div class="box"><p class="hint" style="margin:0 0 12px">填好提交，公司审核通过后分配发货仓和专属业务员，就能看价下单。</p>'+

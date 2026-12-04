@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="renderer" content="webkit">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.png">
+<title>呼吸科影像考试</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6M10.5 8v5M8 10.5h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
+</svg>
+
+<div id="net-bar" class="net-bar hide">连不上考试服务器，答案先存在这台电脑上，网络恢复后会自动保存</div>
+
+<!-- 1 开始页 -->
+<main id="v-start" class="scr-start hide">
+  <div class="start">
+    <div class="start-intro">
+      <h1>呼吸科影像考试</h1>
+      <p class="sub">规培出科考试 · 影像学诊断</p>
+      <p class="facts num"><span id="f-count">10 道题</span><i></i><span>每题 10 分</span><i></i><span id="f-min">40 分钟</span></p>
+      <ul class="rules">
+        <li>每道题看片子，填写影像学诊断；片子可以点开放大</li>
+        <li>可以前后翻题修改，答完点「交卷」</li>
+        <li id="r-min">40 分钟到了自动交卷</li>
+        <li>交卷后马上出分，每道题显示正确答案和分析</li>
+      </ul>
+    </div>
+    <form class="start-form" id="start-form" autocomplete="off">
+      <div class="resume hide" id="resume">
+        <h3>这台电脑上有一场还没交卷的考试</h3>
+        <p class="resume-t" id="resume-t"></p>
+        <button class="btn btn-primary btn-lg btn-block" type="button" id="resume-btn">接着考</button>
+        <button class="btn btn-lg btn-block" type="button" id="notme-btn">不是我，重新开始</button>
+        <p class="resume-note">点「不是我」不会影响那场考试，它到时间会自动交卷。</p>
+      </div>
+      <div id="start-fields">
+        <h3>填写信息后开始</h3>
+        <div class="field"><label class="lbl" for="nm">姓名</label><input class="input" id="nm" maxlength="20" placeholder="填写真实姓名" autocomplete="off"></div>
+        <div class="field"><label class="lbl" for="gr">年级</label>
+          <input class="input" id="gr" list="gr-list" maxlength="20" placeholder="填写年级，比如 2023级" autocomplete="off"><datalist id="gr-list"></datalist>
+        </div>
+        <p class="err-txt hide" id="start-err"></p>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="start-btn">开始考试</button>
+        <p class="empty-bank hide" id="empty-bank">题库里还没有题，请老师先在后台加题。</p>
+        <p class="last-done hide" id="last-done"><span id="last-done-t"></span><a href="javascript:;" id="last-view">查看成绩</a></p>
+        <a class="back-home" href="../admin/">老师后台</a>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- 2 答题 -->
+<div id="v-exam" class="hide">
+  <header class="ex-top">
+    <div class="ex-brand">呼吸科影像考试</div>
+    <div class="ex-progress">第 <b class="num" id="e-cur">1</b> 题 / 共 <span id="e-total">10</span> 题</div>
+    <div class="ex-who" id="e-who"></div>
+    <div class="ex-timer" id="e-timer"><svg class="ic" aria-hidden="true"><use xlink:href="#i-clock"></use></svg>剩余<b id="e-left">40:00</b></div>
+  </header>
+  <main class="ex-body">
+    <div class="ex-q">
+      <p class="ex-ask">请根据影像学表现填写影像学诊断</p>
+      <p class="ex-hint hide" id="e-hint"></p>
+    </div>
+    <div class="film" id="e-film"></div>
+    <div class="ex-answer">
+      <label for="ans">影像学诊断</label>
+      <div class="ans-row">
+        <input class="input" id="ans" maxlength="200" placeholder="在这里填写诊断" autocomplete="off">
+        <div class="ex-actions">
+          <button class="btn" type="button" id="e-prev"></button>
+          <button class="btn" type="button" id="e-next"></button>
+          <button class="btn btn-primary" type="button" id="e-submit">交卷</button>
+        </div>
+      </div>
+      <small id="save-msg">自动保存，翻到别的题再回来还在</small>
+    </div>
+    <div class="ex-foot">
+      <div class="sheet-head"><b>答题卡</b><span class="legend"><i class="done"></i>已填 <span id="e-done">0</span></span><span class="legend"><i></i>未填 <span id="e-todo">10</span></span><span class="legend"><i class="cur"></i>当前</span></div>
+      <ol class="sheet" id="e-sheet" aria-label="答题卡"></ol>
+    </div>
+  </main>
+</div>
+
+<!-- 4 成绩 -->
+<div id="v-result" class="hide">
+  <header class="ex-top">
+    <div class="ex-brand">呼吸科影像考试</div>
+    <div class="ex-who" id="r-who"></div>
+  </header>
+  <main class="scr-result">
+    <div class="inner">
+      <div class="score-band">
+        <div class="score-big"><span class="lbl">总分</span><b id="r-score">0</b><span class="of" id="r-total">/ 100 分</span></div>
+        <div class="score-meta">
+          <div class="kvs"><span><em>交卷时间</em><b id="r-time"></b></span><span><em>用时</em><b id="r-used"></b></span></div>
+          <div class="tally" id="r-tally"></div>
+        </div>
+      </div>
+      <ol class="qlist" id="r-list"></ol>
+      <div class="res-actions"><button class="btn btn-lg" type="button" id="r-home">回到首页</button><a class="btn btn-lg btn-primary" href="../admin/#/scores">去老师后台看成绩</a></div>
+    </div>
+  </main>
+</div>
+
+<div id="v-loading" class="loading">正在打开…</div>
+
+<!-- 交卷确认 -->
+<div class="mask hide" id="m-submit" role="dialog" aria-modal="true" aria-labelledby="m-submit-h">
+  <div class="modal">
+    <h3 id="m-submit-h">确认交卷？</h3>
+    <div id="m-submit-body"></div>
+    <p>交卷后不能再修改。</p>
+    <div class="row"><button class="btn" type="button" id="m-submit-back">回去检查</button><button class="btn btn-primary" type="button" id="m-submit-ok">确认交卷</button></div>
+  </div>
+</div>
+
+<!-- 时间到 -->
+<div class="mask hide" id="m-timeup" role="dialog" aria-modal="true" aria-labelledby="m-timeup-h" data-esc="no">
+  <div class="modal">
+    <h3 id="m-timeup-h"><svg class="ic ic-bad" aria-hidden="true"><use xlink:href="#i-clock"></use></svg>考试时间到</h3>
+    <p id="m-timeup-p1">时间已到，系统已自动交卷。</p>
+    <p id="m-timeup-p2"></p>
+    <div class="row"><button class="btn btn-primary" type="button" id="m-timeup-ok">查看成绩</button></div>
+  </div>
+</div>
+
+<!-- 正在交卷 -->
+<div class="mask hide" id="m-busy" role="dialog" aria-modal="true" data-esc="no">
+  <div class="modal">
+    <h3>正在交卷…</h3>
+    <p id="m-busy-p">请稍等，不要关闭页面。</p>
+  </div>
+</div>
+
+<script src="../assets/seed.js"></script>
+<script src="../assets/mock.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

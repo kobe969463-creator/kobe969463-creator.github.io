@@ -441,8 +441,8 @@ function mePage(){
     mine.map(function(l){var c=H.find(db,l.caseId);return '<a class="mylead" href="'+(c?'#/c/'+c.id:'#/')+'">'+(c?'<div class="r43">'+pic(c,0,true)+'</div>':'')+'<div><b>'+E(H.KIND[l.kind])+(c?' · '+E(c.title):'')+'</b><small>'+H.stamp(l.time)+' · '+E(l.name)+' '+E(l.phone)+'</small><span class="st st-'+l.status+'">'+STXT[l.status]+'</span></div></a>'}).join('')+
     (mine.length?'':'<div class="empty" style="padding-top:20px">'+ICON.emptyBox+'<b>还没有咨询记录</b><div class="btns"><a class="btn btn--dark" href="#/">去看案例</a></div></div>')+
     '<div class="card"><h3>直接找顾问</h3><div class="wxc" style="margin-top:0;background:none;padding:0"><span class="wxc__ic">'+ICON.wx+'</span><div><b>'+E(db.cfg.wx)+'</b><small>企业微信 · 9:00–21:00 在线</small></div><button class="btn" type="button" data-copy="'+E(db.cfg.wx)+'">复制</button></div></div>'+
-    '<div class="demo-ft"><a href="../admin/" target="_blank" rel="noopener">打开后台看线索</a><button type="button" id="rst">恢复演示数据</button></div>';
-  var r=$('rst');if(r)r.onclick=function(){db=H.reset();me=H.me();S.pick={};S.cat='全部';S.q='';$('q').value='';toast('演示数据已恢复');route()};
+    '<div class="demo-ft"><a href="../admin/" target="_blank" rel="noopener">打开后台看线索</a><button type="button" id="rst">恢复初始数据</button></div>';
+  var r=$('rst');if(r)r.onclick=function(){db=H.reset();me=H.me();S.pick={};S.cat='全部';S.q='';$('q').value='';toast('已恢复初始数据');route()};
 }
 /* ---------- 弹层：留资、加客服、分享卡片 ---------- */
 function sheet(html,onOpen){

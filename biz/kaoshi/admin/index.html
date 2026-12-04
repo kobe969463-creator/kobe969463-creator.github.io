@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="renderer" content="webkit">
+<meta name="theme-color" content="#1f2a35">
+<link rel="icon" href="/favicon.png">
+<title>老师后台 · 呼吸科影像考试</title>
+<link rel="stylesheet" href="../assets/app.css">
+<script src="../assets/seed.js"></script>
+<script src="../assets/mock.js"></script>
+<script>if (!KaoshiAPI.authed()) { location.replace('login/'); }</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6M10.5 8v5M8 10.5h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19.5h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5h4l10-10-4-4-10 10v4zM13 7l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 12.5h9l1-12.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4.5h4a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-4M10 16l-4-4 4-4M6 12h9"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+</svg>
+
+<header class="ad-top">
+  <div class="ad-brand">呼吸科影像考试<span>老师后台</span></div>
+  <nav class="ad-tabs" id="tabs"><a href="#/scores" data-tab="scores">成绩</a><a href="#/bank" data-tab="bank">题库</a><a href="#/status" data-tab="status">运行状态</a></nav>
+  <div class="ad-user"><a href="../exam/"><svg class="ic" aria-hidden="true"><use xlink:href="#i-exam"></use></svg><span class="lbl">考试页</span></a><a href="javascript:;" id="btn-pwd"><svg class="ic" aria-hidden="true"><use xlink:href="#i-lock"></use></svg><span class="lbl">修改密码</span></a><a href="javascript:;" id="btn-logout"><svg class="ic" aria-hidden="true"><use xlink:href="#i-logout"></use></svg><span class="lbl">退出</span></a></div>
+</header>
+<main class="ad-body"><div class="ad-wrap" id="main"><div class="loading">正在打开…</div></div></main>
+
+<!-- 删题 / 删成绩确认 -->
+<div class="mask hide" id="m-del" role="dialog" aria-modal="true" aria-labelledby="m-del-h">
+  <div class="modal">
+    <h3 id="m-del-h"><svg class="ic ic-bad" aria-hidden="true"><use xlink:href="#i-alert"></use></svg><span id="m-del-title">删除？</span></h3>
+    <p id="m-del-p"></p>
+    <div class="row"><button class="btn" type="button" id="m-del-no">取消</button><button class="btn btn-danger" type="button" id="m-del-ok">删除</button></div>
+  </div>
+</div>
+
+<!-- 修改密码 -->
+<div class="mask hide" id="m-pwd" role="dialog" aria-modal="true" aria-labelledby="m-pwd-h">
+  <form class="modal" id="pwd-form" autocomplete="off">
+    <h3 id="m-pwd-h">修改密码</h3>
+    <div class="field"><label class="lbl" for="p0">原密码</label><input class="input" id="p0" type="password" autocomplete="current-password"></div>
+    <div class="field"><label class="lbl" for="p1">新密码 <small>至少 6 位</small></label><input class="input" id="p1" type="password" autocomplete="new-password"></div>
+    <div class="field"><label class="lbl" for="p2">再输一次新密码</label><input class="input" id="p2" type="password" autocomplete="new-password"></div>
+    <p class="err-txt hide" id="pwd-err" role="alert"></p>
+    <div class="row"><button class="btn" type="button" id="pwd-cancel">取消</button><button class="btn btn-primary" type="submit" id="pwd-ok">保存</button></div>
+  </form>
+</div>
+
+<!-- 导出预览（微信里下载不了文件时） -->
+<div class="mask hide" id="m-xl" role="dialog" aria-modal="true" aria-labelledby="m-xl-h">
+  <div class="modal modal-wide">
+    <h3 id="m-xl-h">导出的 Excel</h3>
+    <p><b id="m-xl-name"></b><br><span id="m-xl-sum"></span></p>
+    <div class="xl-wrap" id="m-xl-body"></div>
+    <p class="xl-tip">微信里不能下载文件，在手机或电脑的浏览器里打开这个页面，点「导出 Excel」就会下载。</p>
+    <div class="row"><button class="btn btn-primary" type="button" id="m-xl-ok">知道了</button></div>
+  </div>
+</div>
+
+<script src="../assets/xlsx.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/admin.js"></script>
+</body>
+</html>

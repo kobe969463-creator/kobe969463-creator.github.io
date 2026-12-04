@@ -237,7 +237,7 @@ tr.bad td{background:#fdf6f4}
     </nav>
     <div class="side__ft">
       <a href="../app/" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 14.5h2" stroke-linecap="round"/></svg>打开客户端</a>
-      <button type="button" class="lnk" id="rst">恢复演示数据</button>
+      <button type="button" class="lnk" id="rst">恢复初始数据</button>
     </div>
   </aside>
   <main class="main" id="main"></main>
@@ -414,8 +414,8 @@ function imp(){
   var hi=S.lastImport;
   return top('批量导入','用 Excel 一次导入几十个案例，图片按文件名自动挂上')+
     (hi?'<div class="banner ok"><b>导入好了</b>新增 '+hi.add+' 个、更新 '+hi.upd+' 个'+(hi.skip?'、跳过 '+hi.skip+' 行有问题的':'')+(hi.noimg?'，其中 '+hi.noimg+' 个还没有图（在客户端显示「图片整理中」）':'')+'<a class="btn btn--sm" href="#cases">去案例管理看</a></div>':'')+
-    '<div class="steps"><div class="card step"><h2><b class="no">1</b>下载模板</h2><p>一行一个案例，表头别改。第二页有每列怎么填。</p><div class="acts"><button class="btn btn--dark" type="button" id="dlTpl">下载 Excel 模板</button><button class="btn" type="button" id="dlSample">下载填好的示例</button></div></div>'+
-    '<div class="card step"><h2><b class="no">2</b>上传表格</h2><label class="drop" id="dropX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3.5h7l4 4v13H7z" stroke-linejoin="round"/><path d="M14 3.5v4h4M10 13h5M10 16.5h5" stroke-linecap="round"/></svg><b>'+(S.file?E(S.file):'选择或拖进 Excel 表格')+'</b>.xlsx 或 .csv，WPS 存的也行<input type="file" id="fX" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label><p style="margin:10px 0 0;font-size:12.5px"><button class="btn btn--sm btn--ghost" type="button" id="useSample" style="padding:0;height:auto;text-decoration:underline;text-underline-offset:3px">手边没表格？直接用示例数据试一下</button></p></div>'+
+    '<div class="steps"><div class="card step"><h2><b class="no">1</b>下载模板</h2><p>一行一个案例，表头别改。第二页有每列怎么填。</p><div class="acts"><button class="btn btn--dark" type="button" id="dlTpl">下载 Excel 模板</button><button class="btn" type="button" id="dlSample">下载填好的表格</button></div></div>'+
+    '<div class="card step"><h2><b class="no">2</b>上传表格</h2><label class="drop" id="dropX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3.5h7l4 4v13H7z" stroke-linejoin="round"/><path d="M14 3.5v4h4M10 13h5M10 16.5h5" stroke-linecap="round"/></svg><b>'+(S.file?E(S.file):'选择或拖进 Excel 表格')+'</b>.xlsx 或 .csv，WPS 存的也行<input type="file" id="fX" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label><p style="margin:10px 0 0;font-size:12.5px"><button class="btn btn--sm btn--ghost" type="button" id="useSample" style="padding:0;height:auto;text-decoration:underline;text-underline-offset:3px">手边没表格？直接用填好的表格试一下</button></p></div>'+
     '<div class="card step"><h2><b class="no">3</b>批量传图</h2><label class="drop" id="dropI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4" stroke-linejoin="round"/></svg><b>选择或拖进图片，可一次选几十张</b>文件名用编号开头：QM-2501-客厅.jpg</label>'+
     (S.pool.length?'<div class="pool">'+S.pool.slice(0,12).map(function(p){return '<span><img src="'+p.data+'" alt="">'+E(p.name)+'</span>'}).join('')+(S.pool.length>12?'<span>还有 '+(S.pool.length-12)+' 张</span>':'')+'</div><div class="acts" style="margin-top:10px"><button class="btn btn--sm" type="button" id="poolApply">按编号挂到已有案例</button><button class="btn btn--sm btn--ghost" type="button" id="poolClr">清空</button></div>':'')+'</div></div>'+
     (rows?'<div class="tcard"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px"><h2 style="font-size:15px;font-weight:600">核对一下</h2><span class="pill p-ok">能导入 '+ok+' 行</span>'+(bad?'<span class="pill p-err">有问题 '+bad+' 行，会跳过</span>':'')+
@@ -533,8 +533,8 @@ function bindPage(){
   }
   if(S.page==='import'){
     $('dlTpl').onclick=function(){H.download(template(false),'案例导入模板.xlsx');toast('模板已下载')};
-    $('dlSample').onclick=function(){H.download(template(true),'案例导入示例.xlsx');toast('示例已下载，可以直接传回来试')};
-    $('useSample').onclick=function(){S.rows=parseRows([COLS.map(function(c){return c[1]})].concat(sampleRows().map(function(r){return r.map(String)})));S.file='案例导入示例.xlsx（示例数据）';S.lastImport=null;render()};
+    $('dlSample').onclick=function(){H.download(template(true),'案例导入_已填好.xlsx');toast('填好的表格已下载，可以直接传回来试')};
+    $('useSample').onclick=function(){S.rows=parseRows([COLS.map(function(c){return c[1]})].concat(sampleRows().map(function(r){return r.map(String)})));S.file='案例导入_已填好.xlsx';S.lastImport=null;render()};
     var fx=$('fX');fx.onchange=function(){if(fx.files[0])loadTable(fx.files[0])};
     $('dropI').onclick=function(e){e.preventDefault();var f=$('fImgs');f.value='';f.onchange=function(){addPool([].slice.call(f.files))};f.click()};
     [['dropX',function(fs){if(fs[0])loadTable(fs[0])}],['dropI',addPool]].forEach(function(p){var el=$(p[0]);
@@ -584,7 +584,7 @@ document.addEventListener('change',function(e){
   var r=t.getAttribute('data-olab')||t.getAttribute('data-omin')||t.getAttribute('data-omax');
   if(r){var p=r.split(':'),o=db.cfg.filters[+p[0]].opts[+p[1]];if(t.hasAttribute('data-olab')){var ol=o.label,nl=t.value.trim()||o.label;o.label=nl}else if(t.hasAttribute('data-omin'))o.min=parseFloat(t.value)||0;else o.max=t.value.trim()===''?99999:(parseFloat(t.value)||99999);save('已保存');return}
 });
-$('rst').onclick=function(){if(!confirm('把案例、线索、设置都恢复成演示数据？'))return;db=H.reset();S.sel={};S.rows=null;S.pool=[];S.lastImport=null;toast('演示数据已恢复');render()};
+$('rst').onclick=function(){if(!confirm('把案例、线索、设置都恢复成初始数据？'))return;db=H.reset();S.sel={};S.rows=null;S.pool=[];S.lastImport=null;toast('已恢复初始数据');render()};
 function route(){var h=(location.hash||'#dash').slice(1);S.page=PAGES[h]?h:'dash';render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 H.onChange(function(n){var before=db.leads.length,ids={};db.leads.forEach(function(l){ids[l.id]=1});db=n;

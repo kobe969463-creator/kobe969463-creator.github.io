@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="renderer" content="webkit">
+<meta name="theme-color" content="#f4f6f8">
+<link rel="icon" href="/favicon.png">
+<title>老师后台登录 · 呼吸科影像考试</title>
+<link rel="stylesheet" href="../../assets/app.css">
+<script src="../../assets/seed.js"></script>
+<script src="../../assets/mock.js"></script>
+<script>if (KaoshiAPI.authed()) { location.replace('../'); }</script>
+</head>
+<body>
+<main class="scr-login">
+  <form class="login" id="login-form" autocomplete="off">
+    <h3>老师后台</h3>
+    <p class="sub">呼吸科影像考试</p>
+    <div class="field"><label class="lbl" for="pw">密码</label><input class="input" id="pw" type="password" autocomplete="current-password"></div>
+    <p class="err-txt hide" id="err" role="alert"></p>
+    <button class="btn btn-primary btn-lg btn-block" type="submit" id="btn">登录</button>
+    <a class="back-home" href="../../exam/">去学生考试页</a>
+  </form>
+</main>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/login.js"></script>
+</body>
+</html>
