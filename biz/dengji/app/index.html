@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A 学校 · 教职工登记（演示）</title>
+<title>A 学校 · 教职工登记</title>
 <meta name="theme-color" content="#1f7a6d">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../shared.css">
@@ -214,10 +214,10 @@ function home(){
     '<a class="ent ent--bs" href="#fill/bs"><i>'+IC.bs+'</i><b>材料报送</b><small>各班、教研组交材料，教务处审核，退回可重报</small><em>去报送 →</em></a>'+
    '</div>'+
    '<section class="card"><h2>查进度 <small>编号或手机号</small></h2><form class="q" id="qf"><input id="qi" type="search" inputmode="text" placeholder="如 QJ'+D.TODAY.replace(/-/g,'')+'-001 或手机号" value="'+E(lastQ)+'" aria-label="编号或手机号"><button type="submit">查询</button></form>'+
-    '<p class="hint">演示：试试小明老师的手机号 <button type="button" data-q="'+D.DEMO.phone+'">'+D.DEMO.phone+'</button>，有一条被退回的</p></section>'+
+    '<p class="hint">试试小明老师的手机号 <button type="button" data-q="'+D.DEMO.phone+'">'+D.DEMO.phone+'</button>，有一条被退回的</p></section>'+
    (mine.length?'<section class="card"><h2>我提交过的 <small>'+mine.length+' 条</small></h2><div class="mine">'+mine.map(function(r){return '<a class="it" href="#r/'+r.code+'"><b>'+E(ltitle(r))+'</b>'+pill(r)+'<small>'+r.code+' · '+D.when(r.at)+'</small></a>'}).join('')+'</div></section>':'')+
    '<section class="card"><h2>近期报送截止 <small>教务处通知</small></h2><div class="dl">'+dues.join('')+'</div></section>'+
-   '<p class="foot">演示<br><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复演示数据</button></p></div>';
+   '<p class="foot"><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复初始数据</button></p></div>';
   document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('qi').value.trim();if(!v){toast('输入编号或手机号');return}go('q/'+encodeURIComponent(v))});
 }
 
@@ -230,11 +230,11 @@ function homeP(){
    '<h1>要办什么？</h1><p>填完马上有编号和'+E(F.length>1?'电子凭证':f0.voucher)+'，审核到哪一步随时查。</p></header>'+
    '<div class="wrap"><div class="entry'+(F.length>1?'':' one')+'">'+F.map(function(f,i){return '<a class="ent ent--'+(i?'bs':'qj')+'" href="#fill/'+f.id+'"><i>'+(i?IC.bs:IC.form)+'</i><b>'+E(f.name)+'</b><small>'+E(f.levels.join(' → '))+'审核，通过后发'+E(f.voucher)+'</small><em>去填写 →</em></a>'}).join('')+'</div>'+
    '<section class="card"><h2>查进度 <small>'+qw+'</small></h2><form class="q" id="qf"><input id="qi" type="search" inputmode="text" placeholder="如 '+f0.prefix+D.TODAY.replace(/-/g,'')+'-001'+(anyPh?' 或手机号':'')+'" value="'+E(lastQ)+'" aria-label="'+qw+'"><button type="submit">查询</button></form>'+
-    (dm?'<p class="hint">演示：试试'+(f0.phoneKey?'手机号':'编号')+' <button type="button" data-q="'+E(dm)+'">'+E(dm)+'</button>，有一条被驳回的</p>':'')+'</section>'+
+    (dm?'<p class="hint">试试'+(f0.phoneKey?'手机号':'编号')+' <button type="button" data-q="'+E(dm)+'">'+E(dm)+'</button>，有一条被驳回的</p>':'')+'</section>'+
    (mine.length?'<section class="card"><h2>我提交过的 <small>'+mine.length+' 条</small></h2><div class="mine">'+mine.map(function(r){return '<a class="it" href="#r/'+r.code+'"><b>'+E(ltitle(r))+'</b>'+pill(r)+'<small>'+r.code+' · '+D.when(r.at)+'</small></a>'}).join('')+'</div></section>':'')+
    '<section class="card"><h2>怎么办理</h2>'+F.map(function(f){return (F.length>1?'<p class="hint" style="margin:0 0 6px;color:var(--ink);font-weight:600">'+E(f.name)+'</p>':'')+'<div class="flow" style="margin:0 0 10px">'+flowChips(f)+'</div>'}).join('')+
     '<p class="hint" style="margin-top:0">被驳回的会写明原因，在原单上改好就能重新提交，不用从头填。</p></section>'+
-   '<p class="foot">演示<br><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复演示数据</button></p></div>';
+   '<p class="foot"><a href="../admin/'+D.QS+'" style="color:var(--brand);font-weight:600">去电脑后台审核 →</a>　<button type="button" id="rst">恢复初始数据</button></p></div>';
   document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('qi').value.trim();if(!v){toast('输入'+qw);return}go('q/'+encodeURIComponent(v))});
 }
 
@@ -271,7 +271,7 @@ function fillPage(fid,code){
   var flow=f.gen?flowChips(f):fid==='qj'?'<span>填写</span><i>→</i><span>部门负责人</span><i>→</i><span>超 3 天：分管校长</span><i>→</i><span>回校销假</span>':'<span>填写上传</span><i>→</i><span>教务处审核</span><i>→</i><span>通过 / 退回重报</span>';
   app.className='ph';
   app.innerHTML=navBar(code?'修改后重新提交':f.name,code?'#r/'+code:'#')+
-   '<div class="intro"><p>'+E(f.desc)+'</p><div class="flow">'+flow+'</div>'+(code?'':'<button class="fill" type="button" id="demoFill">演示：帮我填好 →</button>')+'</div>'+
+   '<div class="intro"><p>'+E(f.desc)+'</p><div class="flow">'+flow+'</div>'+(code?'':'<button class="fill" type="button" id="demoFill">一键填好 →</button>')+'</div>'+
    (rj?'<div class="rjb"><b>'+(fid==='bs'?'退回原因':'驳回原因')+'（'+E(rj.role)+' '+E(rj.by)+'）</b>'+E(rj.note)+'</div>':'')+
    '<div class="grp" id="grp">'+f.fields.map(fieldHtml).join('')+'</div>'+
    '<div class="bar"><button class="btn" type="button" id="sub">'+(code?'重新提交':'提交')+'</button></div>';
@@ -290,7 +290,7 @@ function doSubmit(){
   var f=D.form(draft._f);if(!check(f))return;
   var v=JSON.parse(JSON.stringify(draft)),code=v._c;delete v._f;delete v._c;
   var r=code?D.resubmit(code,v):D.submit(f.id,v);
-  if(!r){toast('浏览器存不下了（图片太多），先点首页底下「恢复演示数据」');return}
+  if(!r){toast('浏览器存不下了（图片太多），先点首页底下「恢复初始数据」');return}
   var ph=f.gen?(f.phoneKey?v[f.phoneKey]:''):v.phone;if(ph)rememberPhone(ph);draft=null;go('done/'+r.code)}
 
 /* ---------- 提交成功 ---------- */
@@ -310,7 +310,7 @@ function query(q){lastQ=q;var list=D.byPhoneOrCode(q);
   document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('qi').value.trim();if(v)go('q/'+encodeURIComponent(v))})}
 
 /* ---------- 单条进度 ---------- */
-function detail(code){var r=D.rec(code);if(!r){app.innerHTML=navBar('查进度','#')+'<div class="empty"><b>没有这条记录</b>可能是恢复了演示数据</div>';return}
+function detail(code){var r=D.rec(code);if(!r){app.innerHTML=navBar('查进度','#')+'<div class="empty"><b>没有这条记录</b>可能是恢复了初始数据</div>';return}
   var f=D.form(r.f),k=D.stKey(r),rj=D.lastReject(r),msg;
   if(r.st==='pending')msg='等 '+(D.nextRole(r)||'审核')+' 审批'+(r.lv>1?'（共 '+r.lv+' 级，现在第 '+(r.step+1)+' 级）':'');
   else if(r.st==='rejected')msg=(r.f==='bs'?'退回':'驳回')+'原因：'+rj.note;
@@ -352,7 +352,7 @@ function render(){
   if(!inFrame&&D.PERR)app.insertAdjacentHTML('afterbegin','<div class="pnote err" role="note">页面没加载完整，先显示默认样子</div>');
   window.scrollTo(0,0);
 }
-if(D.P){document.title=ORG.name+' · '+(S.forms.length>1?'登记':S.forms[0].name)+'（演示）';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',D.THEMES[D.P.theme].b)}
+if(D.P){document.title=ORG.name+' · '+(S.forms.length>1?'登记':S.forms[0].name);var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',D.THEMES[D.P.theme].b)}
 window.addEventListener('hashchange',render);
 // 后台在别的标签页审核了，这边跟着变
 window.addEventListener('storage',function(e){if(e.key===D.KEY){D.reload();var h=location.hash;if(h.indexOf('#fill')!==0&&h.indexOf('#edit')!==0)render()}});
@@ -370,7 +370,7 @@ app.addEventListener('change',function(e){var t=e.target,k=t.getAttribute('data-
 function rerenderForm(){var y=window.pageYOffset;var p=decodeURIComponent(location.hash.slice(1)).split('/');fillPage(p[0]==='edit'?D.rec(p[1]).f:p[1],p[0]==='edit'?p[1]:null);window.scrollTo(0,y)}
 document.addEventListener('click',function(e){var t=e.target,b;
   if((b=t.closest('[data-q]'))){go('q/'+b.getAttribute('data-q'));return}
-  if(t.id==='rst'){D.reset();S=D.S;try{localStorage.removeItem(D.PHKEY)}catch(x){}draft=null;lastQ='';render();toast('演示数据已恢复');return}
+  if(t.id==='rst'){D.reset();S=D.S;try{localStorage.removeItem(D.PHKEY)}catch(x){}draft=null;lastQ='';render();toast('已恢复初始数据');return}
   if(t.id==='demoFill'){var fid=draft._f;draft=sample(fid);draft._f=fid;draft._c='';rerenderForm();toast('已填好，看一眼再点提交');return}
   if(t.id==='sub'){doSubmit();return}
   if((b=t.closest('.chips button'))&&draft){draft[b.getAttribute('data-k')]=b.getAttribute('data-v');[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});var fe=b.closest('.f');fe.classList.remove('bad');return}

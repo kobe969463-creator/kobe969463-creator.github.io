@@ -145,7 +145,8 @@ if(PRESET){
   seed=PSEED^0x2f6b;var used={};
   PRESET.forms.forEach(function(f,i){PPL['f'+(i+1)]=f.levels.map(function(){var n,k=0;do{n=pname()}while(used[n]&&++k<9);used[n]=1;return n})});
   var lv0=PRESET.forms[0].levels;
-  ORG={name:PRESET.org,short:PRESET.short,sub:PRESET.sub,admin:PPL.f1[lv0.length-1],adminRole:lv0[lv0.length-1]};
+  // 12-03 夜以前配的链接，没说单位名时单位简称写的是「演示」：左上角换成单位名去掉「你们」的两个字（「你们单位」→「单位」），PRESET 不动（种子、存的数据照旧）
+  ORG={name:PRESET.org,short:PRESET.short==='演示'?(PRESET.org.replace(/^你们/,'').slice(0,2)||PRESET.org.charAt(0)):PRESET.short,sub:PRESET.sub,admin:PPL.f1[lv0.length-1],adminRole:lv0[lv0.length-1]};
   (function(){var t=THEMES[PRESET.theme],st=document.documentElement.style,m={'--brand':t.b,'--brand-2':t.b2,'--brand-soft':t.s,'--blue':t.a,'--blue-soft':t.as,
     '--side':t.sd,'--side-2':t.sd2,'--side-tx':t.tx,'--side-mute':t.mu,'--side-hi':t.hi,'--side-link':t.lk,'--brand-tx2':t.t2},k;for(k in m)st.setProperty(k,m[k])})();
 }
@@ -237,11 +238,11 @@ function gtext(L,day){
   return pick(['常规','标准','已核对','A 类','B 类'])}
 var DOC_RE=/凭证|发票|小票|收据|票据|单据|证明|证书|执照|合同|报告|证件|资质|授权|说明书|保修卡/;
 function gimg(L){var n=rnd()<.7?1:2,a=[],doc=DOC_RE.test(L);
-  for(var j=0;j<n;j++)a.push({n:L+(n>1?' '+(j+1):'')+'.jpg',u:doc?docImg(L,'示意图 · 演示用',/发票/.test(L)?'发票专用章':/凭证|小票|收据|票据|单据/.test(L)?'收讫':'专用章'):photoImg(j+ri(0,3),L+' '+(j+1))});
+  for(var j=0;j<n;j++)a.push({n:L+(n>1?' '+(j+1):'')+'.jpg',u:doc?docImg(L,'示意图',/发票/.test(L)?'发票专用章':/凭证|小票|收据|票据|单据/.test(L)?'收讫':'专用章'):photoImg(j+ri(0,3),L+' '+(j+1))});
   return a}
 function gfile(L,fname){var nm=L.replace(/附件|文件|上传/g,'')||'附件';if(nm.length<=2&&fname)nm=fname.slice(0,2)+nm;
   var ext=/表|清单|明细|台账|名单/.test(L)?'xlsx':/方案|说明|材料|申请/.test(L)?'docx':'pdf';
-  return [{n:nm+'-'+ri(100,999)+'.'+ext,s:ri(80,2400)*1024,u:docImg(nm,'示意图 · 演示用')}]}
+  return [{n:nm+'-'+ri(100,999)+'.'+ext,s:ri(80,2400)*1024,u:docImg(nm,'示意图')}]}
 function sval(f,x,day){
   if(x.type==='phone')return pphone();
   if(x.type==='radio'||x.type==='select')return wopt(x.opts||[''],x.label);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A 学校 · 登记审批后台（演示）</title>
+<title>A 学校 · 登记审批后台</title>
 <meta name="theme-color" content="#0f2e2a">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../shared.css">
@@ -302,7 +302,7 @@ td.cnt{max-width:260px;overflow:hidden;text-overflow:ellipsis}
     <nav class="nav" id="nav" aria-label="后台菜单"></nav>
     <div class="side__ft">
       <a href="../app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>手机填报端</a>
-      <button type="button" id="reset">恢复演示数据</button>
+      <button type="button" id="reset">恢复初始数据</button>
     </div>
   </aside>
   <div class="main">
@@ -327,7 +327,7 @@ var F={form:'all',st:'all',grp:'',range:'all',from:'',to:'',q:'',page:1,sel:{}};
 var SF={form:'qj'},ST={form:'qj',range:30};
 var PER=15,FS=S.forms;
 if(D.P){
-  document.title=ORG.name+' · 审核后台（演示）';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',D.THEMES[D.P.theme].sd);
+  document.title=ORG.name+' · 审核后台';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',D.THEMES[D.P.theme].sd);
   var bi=document.querySelector('.brand i');bi.textContent=ORG.short;if(ORG.short.length>1)bi.className='two';
   document.querySelector('.brand b').textContent=ORG.name;document.querySelector('.brand span').textContent='审核后台';
   document.querySelector('.me i').textContent=ORG.admin.charAt(0);document.querySelector('.me>span').innerHTML='<b>'+E(ORG.admin)+'</b> · '+E(ORG.adminRole)+' · 管理员';
@@ -486,7 +486,7 @@ function renderDrawer(){
     return '<dt>'+E(x.label)+'</dt><dd>'+h+'</dd>'}).join('');
   var lv=r.f==='qj'||(f.gen&&r.lv>1)?f.levels.slice(0,r.lv).map(function(n,i){var c=r.st==='rejected'?'':i<r.step||r.st!=='pending'?'done':i===r.step?'now':'';return '<span class="'+c+'">'+(c==='done'?'✓ ':'')+E(n)+'</span>'}).join('<i>→</i>'):'';
   var tl=r.log.map(function(l){return '<li class="'+(l.t==='reject'?'reject':l.t==='back'?'back':l.t==='pass'?'pass':'')+'"><b>'+E(D.logText(r,l))+'</b><small>'+E(l.by)+(l.role?' · '+E(l.role):'')+' · '+l.at+'</small>'+(l.note?'<p>'+E(l.note)+'</p>':'')+'</li>'}).join('')+
-    (r.st==='pending'?'<li class="wait"><b>等 '+E(D.nextRole(r))+' 审批</b><small>'+(r.lv>1?'第 '+(r.step+1)+' / '+r.lv+' 级':'演示里管理员可以代审每一级')+'</small></li>':'');
+    (r.st==='pending'?'<li class="wait"><b>等 '+E(D.nextRole(r))+' 审批</b><small>'+(r.lv>1?'第 '+(r.step+1)+' / '+r.lv+' 级':'管理员可以代审每一级')+'</small></li>':'');
   var foot='';
   if(r.st==='pending')foot='<textarea id="opn" placeholder="审核意见（可不填，通过时填报人看得到）" aria-label="审核意见"></textarea><div class="r"><button class="btn btn--line" type="button" data-rej="'+r.code+'">'+(r.f==='bs'?'退回重报':'驳回')+'</button><button class="btn" type="button" data-pass="'+r.code+'" data-opn="1">'+(r.lv>r.step+1?'同意，转 '+E(f.levels[r.step+1]):'审核通过')+'</button></div>';
   var tools='<div class="r"><button class="btn btn--line btn--sm" type="button" data-print="'+r.code+'">'+IC.pr+'打印凭证</button>'+(r.f==='qj'&&r.st==='approved'&&D.dn(r.v.start)<=D.dn(D.TODAY)?'<button class="btn btn--line btn--sm" type="button" data-back="'+r.code+'">代为销假</button>':'')+'</div>';
@@ -651,7 +651,7 @@ document.addEventListener('click',function(e){var t=e.target,b,c;
   if((b=t.closest('[data-back]'))){D.back(b.getAttribute('data-back'),D.TODAY,'管理员代为销假');render();toast('已销假');return}
   if((b=t.closest('[data-view]'))){var p=b.getAttribute('data-view').split(':'),im=D.rec(openCode).v[p[0]][+p[1]];modal.innerHTML='<div class="viewer" data-mclose><img src="'+im.u+'" alt="'+E(im.n)+'"></div>';return}
   if((b=t.closest('[data-file]'))){var q=b.getAttribute('data-file').split(':'),fl=D.rec(openCode).v[q[0]][+q[1]];
-    if(fl.u)modal.innerHTML='<div class="viewer" data-mclose><img src="'+fl.u+'" alt="'+E(fl.n)+'"></div>';else toast('演示：附件只存了文件名，正式版点开就能预览、下载');return}
+    if(fl.u)modal.innerHTML='<div class="viewer" data-mclose><img src="'+fl.u+'" alt="'+E(fl.n)+'"></div>';else toast('这个文件不能在线预览');return}
   if((b=t.closest('[data-open]'))){openCode=b.getAttribute('data-open');renderDrawer();return}
   if(t.closest('[data-close]')){openCode=null;layer.innerHTML='';return}
   if(t.hasAttribute('data-mclose')){modal.innerHTML='';return}
@@ -675,7 +675,7 @@ document.addEventListener('click',function(e){var t=e.target,b,c;
   if((b=t.closest('[data-stf]'))){ST.form=b.getAttribute('data-stf');renderStats();return}
   if((b=t.closest('[data-rg]'))){ST.range=+b.getAttribute('data-rg');renderStats();return}
   if(t.closest('#expS')){var f=D.form(ST.form),fr=ST.range?D.addDays(D.TODAY,-(ST.range-1)):'';exportList(S.recs.filter(function(r){return r.f===f.id&&(!fr||r.at.slice(0,10)>=fr)}),f.name+'统计');return}
-  if(t.id==='reset'){D.reset();S=D.S;openCode=null;layer.innerHTML='';F.sel={};render();toast('演示数据已恢复');return}
+  if(t.id==='reset'){D.reset();S=D.S;openCode=null;layer.innerHTML='';F.sel={};render();toast('已恢复初始数据');return}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(modal.innerHTML)modal.innerHTML='';else if(openCode){openCode=null;layer.innerHTML=''}}});
 setRoute();
