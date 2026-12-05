@@ -373,7 +373,7 @@ function placeOrder(){
   if (!ok) { $('#formErr').classList.add('on'); var first = $('.f.err input,.f.err select', f) || $('#pays'); first.scrollIntoView({block: 'center'}); return; }
   var now = new Date(), sub = subtotal(), sc = shipCost() || 0;
   S.order = {no: 'SV-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + (100 + Math.floor(Math.random() * 900)),
-    date: now.toISOString().slice(0, 10), items: S.cart.slice(), sub: sub, ship: sc, method: S.co.ship, pay: S.co.pay, addr: JSON.parse(JSON.stringify(S.co))};
+    date: now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'), items: S.cart.slice(), sub: sub, ship: sc, method: S.co.ship, pay: S.co.pay, addr: JSON.parse(JSON.stringify(S.co))};
   save('order', S.order); S.cart = []; save('cart', S.cart); S.co = {pay: null}; updateBadge();
   location.hash = '#/order';
 }
